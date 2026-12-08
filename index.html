@@ -140,6 +140,9 @@
       <span class="pt">Full Stack · IA · Automação</span>
       <span class="en">Full Stack · AI · Automation</span>
     </p>
+    <p class="splash-progress" id="splashProgress">
+      <span class="pt">carregando</span><span class="en">loading</span> · <span id="splashPct">00</span>%
+    </p>
   </div>
 
 </div>
@@ -177,6 +180,8 @@
 <section id="home">
   <div class="hero-blob blob-1" aria-hidden="true"></div>
   <div class="hero-blob blob-2" aria-hidden="true"></div>
+  <!-- cena WebGL (hero-webgl.js); a <picture> abaixo é o fallback -->
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
       <div class="hero-label fade-up d1">
@@ -184,7 +189,16 @@
         <!-- EN-REVISAR -->
         <span class="en">Hi, I'm Lucas Lara</span>
       </div>
-      <h1 class="hero-title fade-up d2">Full Stack <span>Developer</span></h1>
+      <h1 class="hero-title fade-up d2" id="heroTitle">
+        <span class="title-l1">Full Stack</span>
+        <span class="title-l2">Developer</span>
+        <!-- 3ª linha: troca com o scroll só no modo WebGL -->
+        <span class="title-l3" aria-hidden="true">
+          <span class="title-stage" data-stage="1"><span class="pt">+ Automação</span><span class="en">+ Automation</span></span>
+          <!-- EN-REVISAR -->
+          <span class="title-stage" data-stage="2"><span class="pt">+ Agentes de IA</span><span class="en">+ AI Agents</span></span>
+        </span>
+      </h1>
       <p class="hero-desc fade-up d3">
         <span class="pt">5 anos construindo aplicações web com React, Next.js e TypeScript. Hoje coloco IA para trabalhar dentro do produto: agentes no WhatsApp, automações com n8n e LLMs.</span>
         <!-- EN-REVISAR -->
@@ -216,10 +230,11 @@
       <div class="hero-photo-wrap">
         <div class="photo-corner corner-tl" aria-hidden="true"></div>
         <div class="photo-corner corner-br" aria-hidden="true"></div>
+        <div class="scan-label" id="scanLabel" aria-hidden="true">scan · <span id="scanPct">000</span>%</div>
         <div class="hero-photo">
           <picture>
-            <source type="image/avif" srcset="Images/home-480.avif 480w, Images/home-800.avif 800w" sizes="(max-width: 600px) 80vw, 340px" />
-            <source type="image/webp" srcset="Images/home-480.webp 480w, Images/home-800.webp 800w" sizes="(max-width: 600px) 80vw, 340px" />
+            <source type="image/avif" srcset="Images/home-480.avif 480w, Images/home-800.avif 800w" sizes="(max-width: 768px) 62vw, 340px" />
+            <source type="image/webp" srcset="Images/home-480.webp 480w, Images/home-800.webp 800w" sizes="(max-width: 768px) 62vw, 340px" />
             <img src="Images/home.png" width="1024" height="1536" fetchpriority="high" alt="Retrato de Lucas Lara em preto e branco" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </picture>
         </div>
@@ -497,5 +512,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
+<script type="module" src="hero-webgl.js"></script>
 </body>
 </html>

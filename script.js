@@ -180,21 +180,51 @@ function runLogoAnimation() {
     }
   }, 2900);
 
-  // fase 4 — tagline aparece
-  setTimeout(() => { tag.classList.add('show'); }, 3400);
-
-  // fase 5 — splash sai
-  setTimeout(() => { dismissSplash(); }, 4400);
+  // fase 4 — tagline aparece (a splash sai quando o hero estiver pronto, ver LOADER)
+  setTimeout(() => { tag.classList.add('show'); }, 2600);
 }
 
+// visitas repetidas e reduced-motion: logo já desenhada, sem animação
+function showLogoStatic() {
+  document.querySelectorAll('.logo-fill').forEach((f) => { f.style.opacity = '1'; });
+  document.querySelectorAll('.logo-stroke, #wm-stroke').forEach((el) => { el.style.opacity = '0'; });
+  document.getElementById('splashTag').classList.add('show');
+}
+
+let splashDismissed = false;
 function dismissSplash() {
+  if (splashDismissed) return;
+  splashDismissed = true;
   const splash = document.getElementById('splash');
   document.body.classList.remove('no-scroll');
   document.body.classList.remove('splash-active');
   splash.classList.add('fade-out');
   if (typeof window.runHeroReveal === 'function') window.runHeroReveal();
+  window.splashDone = true;
+  window.dispatchEvent(new Event('splash:done'));
   setTimeout(() => splash.remove(), 700);
 }
+
+/* 3b. LOADER — a splash mostra "carregando · 00%" e espera a cena do hero
+   (hero-webgl.js chama progress/done) ou a decisão pelo fallback */
+const heroLoader = (() => {
+  let resolveReady;
+  let last = 0;
+  const ready = new Promise((resolve) => { resolveReady = resolve; });
+  const pctEl = document.getElementById('splashPct');
+  const progress = (p) => {
+    last = Math.max(last, Math.min(100, Math.round(p * 100)));
+    if (pctEl) pctEl.textContent = String(last).padStart(2, '0');
+  };
+  return {
+    ready,
+    progress,
+    done() { progress(1); resolveReady(); },
+  };
+})();
+window.heroLoader = heroLoader;
+
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 /* 4. TOGGLES */
 /* eslint-disable no-unused-vars -- chamadas pelos onclick do index.html */
@@ -503,13 +533,20 @@ function renderProjects() {
 window.addEventListener('load', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const splashSeen = sessionStorage.getItem('splashSeen');
-  if (prefersReducedMotion || splashSeen) {
-    dismissSplash();
-  } else {
+  const animateLogo = !prefersReducedMotion && !splashSeen;
+  if (animateLogo) {
     sessionStorage.setItem('splashSeen', '1');
     document.body.classList.add('splash-active');
     runLogoAnimation();
+  } else {
+    showLogoStatic();
   }
+  // sai quando o hero estiver pronto (e a logo tiver tempo de aparecer na 1ª visita);
+  // teto de 6s caso o módulo do hero não carregue
+  Promise.race([
+    Promise.all([heroLoader.ready, wait(animateLogo ? 3200 : 0)]),
+    wait(6000),
+  ]).then(dismissSplash);
   renderProjects();
   if (typeof window.initGsapScrollReveals === 'function') window.initGsapScrollReveals();
 });
