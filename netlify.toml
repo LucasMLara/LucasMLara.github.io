@@ -1,3 +1,110 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+
+# Arquivos de trabalho e de desenvolvimento que ficam no repo mas não devem ir ao ar.
+# force = true faz a regra valer mesmo com o arquivo existindo no deploy.
+
+# documentos internos
+[[redirects]]
+  from = "/AGENTS.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/copy_audit_bylara.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/copy_draft_trafego_pago.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/implementation_plan.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/onboarddornelles.md"
+  to = "/404"
+  status = 404
+  force = true
+
+# configuração, dependências e código-fonte de backend
+[[redirects]]
+  from = "/package.json"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.eslintrc.json"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/schema-cli.sql"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.history/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.vscode/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404"
+  status = 404
+  force = true
