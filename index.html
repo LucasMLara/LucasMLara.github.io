@@ -420,13 +420,220 @@
         <span class="en">// projects</span>
       </div>
       <h2 class="services-heading">
-        <span class="pt">Cases <em>reais.</em></span>
-        <span class="en">Real <em>cases.</em></span>
+        <span class="pt">O que eu <em>construí.</em></span>
+        <!-- EN-REVISAR -->
+        <span class="en">What I've <em>built.</em></span>
       </h2>
     </div>
 
-    <!-- renderizado dinamicamente pelo JS -->
-    <div id="projects-list"></div>
+    <div class="proj-grid">
+
+      <!-- 1. Beaufy -->
+      <article class="proj-card proj-card--wide" data-mini="agenda">
+        <div class="proj-ui" aria-hidden="true">
+          <div class="mini-agenda">
+            <div class="ma-top">
+              <span class="ma-title"><span class="pt">agenda · semana</span><span class="en">schedule · week</span></span>
+              <span class="ma-dot"></span>
+            </div>
+            <div class="ma-grid">
+              <span class="ma-h"></span>
+              <span class="ma-h"><span class="pt">seg</span><span class="en">mon</span></span>
+              <span class="ma-h"><span class="pt">ter</span><span class="en">tue</span></span>
+              <span class="ma-h"><span class="pt">qua</span><span class="en">wed</span></span>
+              <span class="ma-h"><span class="pt">qui</span><span class="en">thu</span></span>
+              <span class="ma-h"><span class="pt">sex</span><span class="en">fri</span></span>
+              <span class="ma-t" style="grid-row:2">09h</span>
+              <span class="ma-t" style="grid-row:3">10h</span>
+              <span class="ma-t" style="grid-row:4">11h</span>
+              <span class="ma-t" style="grid-row:5">14h</span>
+              <span class="ma-t" style="grid-row:6">15h</span>
+              <span class="ma-t" style="grid-row:7">16h</span>
+              <span class="ma-slot c1" style="grid-column:2;grid-row:2 / span 2"></span>
+              <span class="ma-slot c2" style="grid-column:3;grid-row:3"></span>
+              <span class="ma-slot c3" style="grid-column:5;grid-row:2"></span>
+              <span class="ma-slot c2" style="grid-column:4;grid-row:4 / span 2"></span>
+              <span class="ma-slot c1" style="grid-column:6;grid-row:3 / span 2"></span>
+              <span class="ma-slot c3" style="grid-column:2;grid-row:5"></span>
+              <span class="ma-slot c1" style="grid-column:3;grid-row:6 / span 2"></span>
+              <span class="ma-slot c2" style="grid-column:5;grid-row:6"></span>
+              <span class="ma-slot c3" style="grid-column:6;grid-row:7"></span>
+              <span class="ma-slot ma-new" style="grid-column:4;grid-row:7"></span>
+            </div>
+            <div class="ma-toast">
+              <span class="ma-check">✓</span>
+              <span><span class="pt">confirmado · via WhatsApp</span><span class="en">confirmed · via WhatsApp</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="proj-status proj-status--live"><span class="pt">● no ar</span><span class="en">● live</span></span>
+            <span>SaaS · 2026</span>
+          </div>
+          <h3 class="proj-title">Beaufy</h3>
+          <p class="proj-desc">
+            <span class="pt">SaaS multi-tenant de gestão para salões, do zero à produção em cerca de 2,5 meses: agenda, profissionais, estoque, financeiro, comissões em cascata, assinaturas, fila por QR code e atendente virtual de IA no WhatsApp.</span>
+            <!-- EN-REVISAR -->
+            <span class="en">Multi-tenant management SaaS for salons, taken from zero to production in about 2.5 months: scheduling, staff, inventory, finances, cascading commissions, subscriptions, a QR-code walk-in queue and an AI receptionist on WhatsApp.</span>
+          </p>
+          <ul class="proj-tags">
+            <li>Next.js 15</li><li>Hono</li><li>Drizzle</li><li>Supabase (RLS)</li><li>Redis</li><li>n8n</li><li>Claude</li>
+          </ul>
+          <div class="proj-links">
+            <a class="proj-link" href="https://beaufy.com.br" target="_blank" rel="noopener noreferrer">beaufy.com.br ↗</a>
+            <a class="proj-link" href="/beaufy/"><span class="pt">Ver case técnico →</span><span class="en">Read the technical case →</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Automação jurídica -->
+      <article class="proj-card" data-mini="juridico">
+        <div class="proj-ui" aria-hidden="true">
+          <div class="mini-juri">
+            <div class="mj-pdf">
+              <span class="mj-tag">PDF</span>
+              <span class="mj-line"></span><span class="mj-line w2"></span><span class="mj-line"></span>
+              <span class="mj-line w3"></span><span class="mj-line"></span><span class="mj-line w2"></span>
+              <span class="mj-line w3"></span><span class="mj-line"></span>
+              <span class="mj-scan"></span>
+            </div>
+            <span class="mj-arrow">→</span>
+            <div class="mj-sheet">
+              <div class="mj-row mj-head">
+                <span><span class="pt">processo</span><span class="en">case</span></span>
+                <span><span class="pt">situação</span><span class="en">status</span></span>
+                <span><span class="pt">acordo</span><span class="en">settlement</span></span>
+              </div>
+              <div class="mj-row"><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-ok">✓</span></div>
+              <div class="mj-row"><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-ok">✓</span></div>
+              <div class="mj-row"><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-ok">✓</span></div>
+              <div class="mj-row"><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-ok">✓</span></div>
+              <div class="mj-row"><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-cell"></span><span class="mj-ok">✓</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="proj-status proj-status--done"><span class="pt">entregue</span><span class="en">delivered</span></span>
+            <span><span class="pt">Automação · 2026</span><span class="en">Automation · 2026</span></span>
+          </div>
+          <h3 class="proj-title"><span class="pt">Automação jurídica com IA</span><span class="en">AI legal automation</span></h3>
+          <p class="proj-desc">
+            <span class="pt">Um escritório atualizava manualmente, todo mês, a planilha de cerca de 54 processos trabalhistas consultando o PJe. A automação lê os PDFs dos processos e atualiza a planilha no formato original: depósitos, acordos, parcelamentos, situação e partes.</span>
+            <!-- EN-REVISAR -->
+            <span class="en">A law firm updated its spreadsheet of about 54 labor cases by hand every month, checking each one in PJe (Brazil's e-court system). The automation reads the case PDFs and updates the spreadsheet in its original format: deposits, settlements, installments, status and parties.</span>
+          </p>
+          <ul class="proj-tags">
+            <li>LLM (Claude)</li><li><span class="pt">extração de PDF</span><span class="en">PDF extraction</span></li><li>Excel</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 3. ByLink -->
+      <article class="proj-card" data-mini="bylink">
+        <div class="proj-ui" aria-hidden="true">
+          <div class="mini-link">
+            <div class="ml-field">
+              <span class="ml-long">https://seusite.com.br/promo/natal?utm_source=instagram&amp;utm_medium=bio</span>
+            </div>
+            <div class="ml-action">
+              <span class="ml-btn"><span class="pt">encurtar</span><span class="en">shorten</span></span>
+              <span class="ml-result">lucaslara.dev/r/natal</span>
+            </div>
+            <div class="ml-stats">
+              <div class="ml-count"><span class="ml-num">0</span> <span class="ml-unit"><span class="pt">cliques</span><span class="en">clicks</span></span></div>
+              <div class="ml-bars">
+                <span style="height:30%"></span><span style="height:55%"></span><span style="height:40%"></span>
+                <span style="height:75%"></span><span style="height:60%"></span><span style="height:90%"></span><span style="height:70%"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="proj-status proj-status--live"><span class="pt">● no ar</span><span class="en">● live</span></span>
+            <span>ByLink · 2026</span>
+          </div>
+          <h3 class="proj-title">ByLink</h3>
+          <p class="proj-desc">
+            <span class="pt">Encurtador de links multi-tenant: dashboard, Supabase Edge Function (Deno) e proxy de redirect.</span>
+            <!-- EN-REVISAR -->
+            <span class="en">Multi-tenant link shortener: dashboard, a Supabase Edge Function (Deno) and a redirect proxy.</span>
+          </p>
+          <ul class="proj-tags">
+            <li>Supabase</li><li>Edge Function (Deno)</li><li>PostgreSQL</li><li>Netlify</li>
+          </ul>
+          <div class="proj-links">
+            <a class="proj-link" href="/encurtador/"><span class="pt">Abrir o ByLink →</span><span class="en">Open ByLink →</span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="proj-subhead"><span class="pt">// sites para clientes</span><span class="en">// client websites</span></h3>
+    <div class="proj-grid proj-grid--small">
+
+      <article class="proj-card proj-card--small">
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="proj-status proj-status--live"><span class="pt">● no ar</span><span class="en">● live</span></span>
+            <span><span class="pt">Site institucional</span><span class="en">Company website</span></span>
+          </div>
+          <h4 class="proj-title">Teuller Moraes Adv</h4>
+          <p class="proj-desc">
+            <span class="pt">Site para escritório de advocacia com blog que o próprio cliente atualiza, contato por WhatsApp e SEO on-page.</span>
+            <!-- EN-REVISAR -->
+            <span class="en">Website for a law office, with a blog the client updates on his own, WhatsApp contact and on-page SEO.</span>
+          </p>
+          <ul class="proj-tags"><li>HTML/CSS/JS</li><li>WhatsApp</li><li>SEO</li></ul>
+          <div class="proj-links">
+            <a class="proj-link" href="https://teuller.com.br/" target="_blank" rel="noopener noreferrer">teuller.com.br ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card proj-card--small">
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="proj-status proj-status--live"><span class="pt">● no ar</span><span class="en">● live</span></span>
+            <span>Landing page</span>
+          </div>
+          <h4 class="proj-title">Instituto Mariana Menegardo</h4>
+          <p class="proj-desc">
+            <span class="pt">Landing page de pré-lançamento de uma clínica, com lista VIP, contato por WhatsApp e animações em GSAP, hospedada no Netlify.</span>
+            <!-- EN-REVISAR -->
+            <span class="en">Pre-launch landing page for a clinic, with a VIP waitlist, WhatsApp contact and GSAP animations, hosted on Netlify.</span>
+          </p>
+          <ul class="proj-tags"><li>HTML/CSS/JS</li><li>GSAP</li><li>Netlify</li></ul>
+          <div class="proj-links">
+            <a class="proj-link" href="https://institutomarianamenegardo.com.br/" target="_blank" rel="noopener noreferrer">institutomarianamenegardo.com.br ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card proj-card--small">
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="proj-status proj-status--live"><span class="pt">● no ar</span><span class="en">● live</span></span>
+            <span>Landing page</span>
+          </div>
+          <h4 class="proj-title">Jazz Lourenço</h4>
+          <p class="proj-desc">
+            <span class="pt">Landing page de portfólio com design system próprio, tema escuro e claro, versão PT/EN e um modal de case para cada cliente.</span>
+            <!-- EN-REVISAR -->
+            <span class="en">Portfolio landing page with its own design system, dark and light themes, PT/EN versions and a case-study modal for each client.</span>
+          </p>
+          <ul class="proj-tags"><li>HTML/CSS/JS</li><li>Design system</li><li>i18n</li><li>Dark mode</li></ul>
+          <div class="proj-links">
+            <a class="proj-link" href="https://jazzlo.netlify.app/" target="_blank" rel="noopener noreferrer">jazzlo.netlify.app ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
 </section>
 
 <!-- ══ CONTATO ══ -->

@@ -10,104 +10,6 @@ const DEFAULT_LANG = 'pt';
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 html.setAttribute('data-theme', localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light'));
 
-/* ════════════════════════════════════════════════
-     PROJETOS — adicione novos projetos aqui
-     status: 'live' | 'wip' | 'soon'
-     contact: { type: 'instagram'|'url', handle, url }
-  ════════════════════════════════════════════════ */
-const projects = [
-
-  {
-    name: 'Teuller Moraes Adv',
-    categoryPT: 'Site',
-    categoryEN: 'Website',
-    status: 'live',
-    url: 'https://teuller.com.br/',
-    contact: { type: 'instagram', handle: '@teuller.adv', url: 'https://instagram.com/teuller.adv' },
-    tags: ['HTML/CSS/JS', 'WhatsApp', 'SEO'],
-    mockupName: 'Teuller Moraes Adv',
-    mockupUrl: 'teuller.com.br',
-    mockupAccent: '#002B3C',
-    descPT: 'Dr. Teuller dependia exclusivamente de indicações. Sem site, sem presença digital. Criamos um site que posiciona ele como referência na área — com design que transmite seriedade e um blog que ele mesmo alimenta, sem depender de ninguém.',
-    descEN: 'Dr. Teuller relied entirely on referrals. No site, no digital presence. We built a website that positions him as an authority in his field — with a design that conveys credibility and a blog he manages himself, with full autonomy.',
-    impactLabelWipPT: '// quer saber mais sobre esse projeto?',
-    impactLabelWipEN: '// want to know more about this project?',
-    impactWipPT: 'Entre em contato com o Dr Teuller pelo Instagram e pergunte sobre o projeto que estou desenvolvendo para ele.',
-    impactWipEN: "Contact Dr Teuller on Instagram and ask about the project I'm developing for him.",
-    impactLabelLivePT: '// quer ver o resultado?',
-    impactLabelLiveEN: '// want to see the result?',
-    impactLivePT: 'Acesse o site completo pelo botão abaixo.',
-    impactLiveEN: 'Check out the full website using the button below.',
-  },
-  {
-    name: 'Instituto Mariana Menegardo',
-    categoryPT: 'Landing Page',
-    categoryEN: 'Landing Page',
-    status: 'live',
-    url: 'https://institutomarianamenegardo.com.br/',
-    contact: { type: 'instagram', handle: '@dra.marianamenegardo', url: 'https://instagram.com/dra.marianamenegardo' },
-    tags: ['HTML/CSS/JS', 'GSAP', 'Landing Page', 'Netlify'],
-    mockupName: 'Instituto Mariana Menegardo',
-    mockupUrl: 'institutomarianamenegardo.com.br',
-    mockupAccent: '#C96868',
-    descPT: 'Clínica nova, zero pacientes. Construímos uma landing page de pré-lançamento com lista VIP e WhatsApp — com copy focado na objeção real das pacientes: medo de parecer artificial. Resultado: fila de espera formada ainda antes da inauguração.',
-    descEN: 'Brand new clinic, zero patients. We built a pre-launch landing page with a VIP waitlist and WhatsApp — copy targeting the real patient objection: fear of looking unnatural. Result: a full waitlist before the clinic even opened.',
-    impactLabelWipPT: '// quer saber mais sobre esse projeto?',
-    impactLabelWipEN: '// want to know more about this project?',
-    impactWipPT: 'Entre em contato com a Mariana pelo Instagram e pergunte sobre o site que estou desenvolvendo para ela.',
-    impactWipEN: "Contact Mariana on Instagram and ask about the website I'm developing for her.",
-    impactLabelLivePT: '// quer ver o resultado?',
-    impactLabelLiveEN: '// want to see the result?',
-    impactLivePT: 'Acesse o site completo pelo botão abaixo.',
-    impactLiveEN: 'Check out the full website using the button below.',
-  },
-  {
-    name: 'Jazz Lourenço',
-    categoryPT: 'Landing Page',
-    categoryEN: 'Landing Page',
-    status: 'live',
-    url: 'https://jazzlo.netlify.app/',
-    contact: { type: 'instagram', handle: '@jz.lourenco', url: 'https://www.instagram.com/jz.lourenco/' },
-    tags: ['HTML/CSS/JS', 'Landing Page', 'Design System', 'i18n', 'Dark Mode'],
-    mockupName: 'Jazz Lourenço',
-    mockupUrl: 'https://jazzlo.netlify.app/',
-    mockupAccent: '#C8853A',
-    descPT: 'Jazz atendia 12 clientes mas não tinha onde mostrar isso de forma profissional. Desenvolvemos uma landing page com seu próprio design system, modo escuro/claro, suporte PT/EN e um modal de case para cada cliente. Agora ela tem um portfólio que vende por ela.',
-    descEN: 'Jazz served 12 clients but had nowhere to showcase that professionally. We built a landing page with her own design system, dark/light mode, PT/EN support, and a case modal for each client. Now she has a portfolio that sells for her.',
-    impactLabelWipPT: '// quer saber mais sobre esse projeto?',
-    impactLabelWipEN: '// want to know more about this project?',
-    impactWipPT: 'Entre em contato com a Jazz pelo Instagram e pergunte sobre o site que estou desenvolvendo para ela.',
-    impactWipEN: "Contact Jazz on Instagram and ask about the website I'm developing for her.",
-    impactLabelLivePT: '// quer ver o resultado?',
-    impactLabelLiveEN: '// want to see the result?',
-    impactLivePT: 'Acesse o site completo pelo botão abaixo.',
-    impactLiveEN: 'Check out the full website using the button below.',
-  },
-  // ── adicione o próximo projeto aqui ──
-  // {
-  //   name: "Nome do Cliente",
-  //   categoryPT: "Site + IA",
-  //   categoryEN: "Website + AI",
-  //   status: "live",
-  //   url: "https://cliente.com.br",
-  //   contact: null,
-  //   tags: ["React", "AI Agent"],
-  //   mockupName: "Nome",
-  //   mockupUrl: "cliente.com.br",
-  //   mockupAccent: "#0a1a3d",
-  //   descPT: "...",
-  //   descEN: "...",
-  //   impactLabelWipPT: "// quer saber mais sobre esse projeto?",
-  //   impactLabelWipEN: "// want to know more about this project?",
-  //   impactWipPT: "...",
-  //   impactWipEN: "...",
-  //   impactLabelLivePT: "// quer ver o resultado?",
-  //   impactLabelLiveEN: "// want to see the result?",
-  //   impactLivePT: "Acesse o site completo pelo botão abaixo.",
-  //   impactLiveEN: "Check out the full website using the button below.",
-  // },
-];
-
 /* 2. IDIOMA — aplica o padrão configurado */
 function setLang(lang) {
   html.setAttribute('data-lang', lang);
@@ -115,7 +17,6 @@ function setLang(lang) {
   const btn = document.getElementById('langToggle');
   btn.textContent = lang === 'pt' ? '🇧🇷 PT' : '🇺🇸 EN';
   btn.setAttribute('aria-label', lang === 'pt' ? 'Switch to English' : 'Mudar para Português');
-  if (typeof renderProjects === 'function') renderProjects();
   document.querySelectorAll('.stat-num').forEach((el) => renderStat(el));
 }
 
@@ -324,8 +225,10 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.from('.projects-header', {
       scrollTrigger: { trigger: '#projects', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
     });
-    gsap.from('.projects-carousel-wrap', {
-      scrollTrigger: { trigger: '#projects', start }, y: 28, opacity: fromOpacity, filter: 'blur(4px)', duration, delay: 0.06, ease, clearProps: 'filter',
+    gsap.utils.toArray('.proj-card').forEach((card) => {
+      gsap.from(card, {
+        scrollTrigger: { trigger: card, start }, y: 28, opacity: fromOpacity, duration, ease, clearProps: 'all',
+      });
     });
 
     gsap.from('.contact-heading', {
@@ -337,197 +240,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   };
   window.runHeroReveal = runHeroReveal;
   window.initGsapScrollReveals = initGsapScrollReveals;
-}
-
-/* renderiza os cards dinamicamente */
-function renderProjects() {
-  const container = document.getElementById('projects-list');
-  if (!container) return;
-
-  let slides = '';
-
-  // slides de projetos reais
-  projects.forEach((p) => {
-    let statusBadge = '';
-    if (p.status === 'wip') {
-      statusBadge = `<span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;background:rgba(255,190,0,0.1);color:#febc2e;border:1px solid rgba(255,190,0,0.25);padding:3px 10px;border-radius:100px;">
-            <span class="pt">⚡ em andamento</span><span class="en">⚡ in progress</span>
-           </span>`;
-    } else if (p.status === 'live') {
-      statusBadge = `<span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;background:rgba(40,200,100,0.1);color:#28c864;border:1px solid rgba(40,200,100,0.25);padding:3px 10px;border-radius:100px;">
-            <span class="pt">● ao vivo</span><span class="en">● live</span>
-           </span>`;
-    }
-
-    let ctaLink = '';
-    if (p.status === 'live' && p.url) {
-      ctaLink = `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="project-link">
-            <span class="pt">Ver site ao vivo</span><span class="en">View live site</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-           </a>`;
-    } else if (p.contact) {
-      ctaLink = `<a href="${p.contact.url}" target="_blank" rel="noopener noreferrer" class="project-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-            ${p.contact.handle}
-           </a>`;
-    }
-
-    slides += `
-      <div class="carousel-slide">
-        <div class="project-featured">
-          <div class="project-mockup">
-            <div class="browser-frame">
-              <div class="browser-bar">
-                <div class="browser-dots">
-                  <div class="browser-dot" style="background:#ff5f57"></div>
-                  <div class="browser-dot" style="background:#febc2e"></div>
-                  <div class="browser-dot" style="background:#28c840"></div>
-                </div>
-                <div class="browser-url">${p.mockupUrl}</div>
-              </div>
-              <div class="browser-content">
-                <div class="mock-hero-bar" style="background:linear-gradient(135deg,#1a0a0f,${p.mockupAccent});position:relative;overflow:hidden;">
-                  <span class="mock-hero-text">${p.mockupName}</span>
-                  ${p.status === 'wip' ? '<div style="position:absolute;top:6px;right:8px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;background:rgba(255,190,0,0.15);color:#febc2e;border:1px solid rgba(255,190,0,0.3);padding:2px 8px;border-radius:100px;">em andamento</div>' : ''}
-                </div>
-                <div class="mock-row">
-                  <div class="mock-card"><div class="mock-line accent"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
-                  <div class="mock-card"><div class="mock-line accent"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
-                  <div class="mock-card"><div class="mock-line accent"></div><div class="mock-line"></div><div class="mock-line short"></div></div>
-                </div>
-                <div class="mock-row">
-                  <div class="mock-card" style="flex:2;"><div class="mock-line" style="height:40px;background:rgba(200,80,100,0.15);border-radius:6px;"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <div class="project-category">
-                <span class="pt">${p.categoryPT}</span><span class="en">${p.categoryEN}</span>
-              </div>
-              ${statusBadge}
-            </div>
-            <h3 class="project-title">${p.name}</h3>
-            <p class="project-problem">
-              <span class="pt">${p.descPT}</span>
-              <span class="en">${p.descEN}</span>
-            </p>
-            <div class="project-impact">
-              <div class="project-impact-label">
-                <span class="pt">${p.status === 'live' ? p.impactLabelLivePT : p.impactLabelWipPT}</span>
-                <span class="en">${p.status === 'live' ? p.impactLabelLiveEN : p.impactLabelWipEN}</span>
-              </div>
-              <div class="project-impact-text" style="font-size:13px;font-weight:400;font-family:'DM Mono',monospace;">
-                <span class="pt">${p.status === 'live' ? p.impactLivePT : p.impactWipPT}</span>
-                <span class="en">${p.status === 'live' ? p.impactLiveEN : p.impactWipEN}</span>
-              </div>
-            </div>
-            <div class="project-footer">
-              <div class="project-techs">
-                ${p.tags.map((t) => `<span class="project-tech">${t}</span>`).join('')}
-              </div>
-              ${ctaLink}
-            </div>
-          </div>
-        </div>
-      </div>`;
-  });
-
-  // slide "em breve" — aparece enquanto tiver menos de 3 projetos
-  if (projects.length < 3) {
-    slides += `
-      <div class="carousel-slide">
-        <div class="project-featured project-placeholder">
-          <div class="project-mockup placeholder-mockup">
-            <div class="placeholder-skeleton">
-              <div class="ph-bar"></div>
-              <div class="ph-row">
-                <div class="ph-block"></div>
-                <div class="ph-block"></div>
-                <div class="ph-block"></div>
-              </div>
-              <div class="ph-wide"></div>
-            </div>
-          </div>
-          <div class="project-info">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span class="soon-badge"><span class="pt">em breve</span><span class="en">coming soon</span></span>
-            </div>
-            <div class="soon-title"><span class="pt">Próximo cliente</span><span class="en">Next client</span></div>
-            <p class="project-problem">
-              <span class="pt">Novo case em desenvolvimento. Acompanhe pelo LinkedIn para não perder.</span>
-              <span class="en">New case in development. Follow on LinkedIn so you don't miss it.</span>
-            </p>
-            <div class="project-footer">
-              <div class="project-techs"></div>
-              <a href="https://linkedin.com/in/lucasmlara" target="_blank" rel="noopener noreferrer" class="project-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                LinkedIn
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>`;
-  }
-
-  const totalSlides = projects.length + (projects.length < 3 ? 1 : 0);
-
-  let dotsHtml = '';
-  for (let i = 0; i < totalSlides; i += 1) {
-    dotsHtml += `<button class="carousel-dot${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="Slide ${i + 1}"></button>`;
-  }
-
-  const controlsHtml = totalSlides > 1 ? `
-    <div class="carousel-controls">
-      <button class="carousel-btn" id="carouselPrev" aria-label="Projeto anterior">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="carousel-dots">${dotsHtml}</div>
-      <button class="carousel-btn" id="carouselNext" aria-label="Próximo projeto">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>` : '';
-
-  container.innerHTML = `
-    <div class="projects-carousel-wrap">
-      <div class="projects-carousel-track">
-        <div class="projects-carousel" id="projectsCarousel">${slides}</div>
-      </div>
-      ${controlsHtml}
-    </div>`;
-
-  // carousel logic
-  if (totalSlides > 1) {
-    let current = 0;
-    const carousel = document.getElementById('projectsCarousel');
-    const dots = container.querySelectorAll('.carousel-dot');
-
-    const goTo = (idx) => {
-      current = ((idx % totalSlides) + totalSlides) % totalSlides;
-      carousel.style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === current));
-    };
-
-    document.getElementById('carouselPrev').addEventListener('click', () => goTo(current - 1));
-    document.getElementById('carouselNext').addEventListener('click', () => goTo(current + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
-
-    // swipe support
-    let startX = 0;
-    const track = carousel.parentElement;
-    track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-    track.addEventListener('touchend', (e) => {
-      const diff = startX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 50) goTo(current + (diff > 0 ? 1 : -1));
-    });
-  }
-
-  // re-aplica hover do cursor nos novos elementos
-  container.querySelectorAll('a, button, .project-featured').forEach((el) => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-  });
 }
 
 window.addEventListener('load', () => {
@@ -547,9 +259,99 @@ window.addEventListener('load', () => {
     Promise.all([heroLoader.ready, wait(animateLogo ? 3200 : 0)]),
     wait(6000),
   ]).then(dismissSplash);
-  renderProjects();
   if (typeof window.initGsapScrollReveals === 'function') window.initGsapScrollReveals();
+  initMiniUIs();
 });
+
+/* 8. MINI-INTERFACES DOS PROJETOS — cada card anima a sua; só roda com o card na tela.
+   Sem GSAP ou com reduced-motion fica o estado final, definido no CSS. */
+const miniTimelines = {
+  agenda(card) {
+    const slots = card.querySelectorAll('.ma-slot:not(.ma-new)');
+    const novo = card.querySelector('.ma-new');
+    const toast = card.querySelector('.ma-toast');
+    return gsap.timeline({ repeat: -1, repeatDelay: 0.8 })
+      .fromTo(slots, { scale: 0.6, opacity: 0 }, {
+        scale: 1, opacity: 1, duration: 0.3, stagger: 0.14, ease: 'back.out(2)',
+      })
+      .fromTo(novo, { scale: 0.6, opacity: 0 }, {
+        scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.5)',
+      }, '+=0.3')
+      .fromTo(toast, { y: 14, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.4, ease: 'power2.out',
+      }, '+=0.15')
+      .to({}, { duration: 2 })
+      .to([slots, novo, toast], { opacity: 0, duration: 0.4 });
+  },
+  juridico(card) {
+    const pdf = card.querySelector('.mj-pdf');
+    const scan = card.querySelector('.mj-scan');
+    const rows = card.querySelectorAll('.mj-row:not(.mj-head)');
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
+    tl.fromTo(scan, { y: 0, opacity: 1 }, {
+      y: () => pdf.clientHeight, duration: 2.2, ease: 'none',
+    });
+    rows.forEach((row, i) => {
+      tl.fromTo(row.querySelectorAll('.mj-cell'), { scaleX: 0, opacity: 0.7 }, {
+        scaleX: 1, duration: 0.22, stagger: 0.07, ease: 'power1.out',
+      }, 0.3 + i * 0.4)
+        .fromTo(row.querySelector('.mj-ok'), { opacity: 0, scale: 0.4 }, {
+          opacity: 1, scale: 1, duration: 0.2,
+        }, '>');
+    });
+    return tl.to(scan, { opacity: 0, duration: 0.2 }, '<')
+      .to({}, { duration: 1.6 })
+      .to(card.querySelectorAll('.mj-cell, .mj-ok'), { opacity: 0, duration: 0.4 });
+  },
+  bylink(card) {
+    const longa = card.querySelector('.ml-long');
+    const btn = card.querySelector('.ml-btn');
+    const result = card.querySelector('.ml-result');
+    const bars = card.querySelectorAll('.ml-bars span');
+    const num = card.querySelector('.ml-num');
+    const contador = { v: 0 };
+    return gsap.timeline({ repeat: -1, repeatDelay: 0.8 })
+      .fromTo(longa, { clipPath: 'inset(0 100% 0 0)' }, {
+        clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'steps(36)',
+      })
+      .to(btn, {
+        scale: 0.92, duration: 0.1, yoyo: true, repeat: 1,
+      }, '+=0.2')
+      .fromTo(result, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35 })
+      .fromTo(bars, { scaleY: 0 }, {
+        scaleY: 1, duration: 0.5, stagger: 0.12, ease: 'power2.out',
+      }, '+=0.2')
+      .fromTo(contador, { v: 0 }, {
+        v: 248,
+        duration: 1.4,
+        ease: 'power1.out',
+        onUpdate: () => { num.textContent = Math.round(contador.v); },
+      }, '<')
+      .to({}, { duration: 1.8 })
+      .to([result, bars], { opacity: 0, duration: 0.4 })
+      .set(bars, { opacity: 1 });
+  },
+};
+
+function initMiniUIs() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof gsap === 'undefined' || reduce) return;
+  const ativas = new Map();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const tl = ativas.get(entry.target);
+      if (entry.isIntersecting) tl.play();
+      else tl.pause();
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('[data-mini]').forEach((card) => {
+    const criar = miniTimelines[card.dataset.mini];
+    if (!criar) return;
+    const tl = criar(card).pause(0);
+    ativas.set(card, tl);
+    observer.observe(card);
+  });
+}
 
 /* ── CURSOR ── */
 const dot = document.getElementById('cursorDot');
@@ -572,7 +374,7 @@ function animateRing() {
 }
 animateRing();
 
-document.querySelectorAll('a, button, summary, .project-featured').forEach((el) => {
+document.querySelectorAll('a, button, summary, .proj-card').forEach((el) => {
   el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
   el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
 });
