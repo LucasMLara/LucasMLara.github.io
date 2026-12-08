@@ -681,6 +681,75 @@
       .proj-ui { padding: 24px 18px 30px; }
       .ma-toast { right: 6px; }
     }
+    /* ══ EXPERIENCE ══ */
+    #experience {
+      padding: 120px 40px;
+      position: relative;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      transition: background 0.4s;
+    }
+    .xp-inner { max-width: 1100px; margin: 0 auto; }
+    .xp-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 56px;
+    }
+    .xp-cv { flex-shrink: 0; }
+
+    .xp-timeline { position: relative; padding-left: 44px; }
+    .xp-track {
+      position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+      background: var(--border); border-radius: 2px; overflow: hidden;
+    }
+    .xp-progress {
+      position: absolute; inset: 0; background: linear-gradient(to bottom, var(--accent2), var(--accent));
+      transform-origin: top center;
+    }
+    .xp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 48px; }
+    .xp-item { position: relative; max-width: 760px; }
+    .xp-dot {
+      position: absolute; left: -44px; top: 4px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--accent);
+      box-shadow: 0 0 0 5px rgba(53,117,232,0.18);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    [data-theme="light"] .xp-dot { box-shadow: 0 0 0 5px rgba(91,79,232,0.15); }
+    /* com animação (script.js adiciona .xp-anim): o ponto acende quando a linha chega */
+    .xp-anim .xp-item:not(.is-active) .xp-dot { background: var(--bg); box-shadow: none; }
+    .xp-when {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 8px; font-variant-numeric: tabular-nums;
+    }
+    [data-theme="light"] .xp-when { color: var(--accent); }
+    .xp-role {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(20px, 2.4vw, 26px);
+      line-height: 1.15; color: var(--text); transition: color 0.4s;
+    }
+    .xp-org { margin-top: 6px; font-size: 13px; color: var(--text); opacity: 0.85; }
+    .xp-desc { margin-top: 12px; font-size: 13px; line-height: 1.75; color: var(--muted); }
+    .xp-points { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .xp-points li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .xp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+    .xp-edu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .xp-edu-item {
+      padding: 22px 24px; border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 8px;
+      transition: background 0.4s, border-color 0.25s;
+    }
+    [data-theme="light"] .xp-edu-item { background: #fff; }
+    .xp-edu-item:hover { border-color: var(--accent); }
+    .xp-edu-tag { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+    .xp-edu-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); }
+    .xp-edu-sub { font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+    @media(max-width: 768px) {
+      #experience { padding: 80px 24px; }
+      .xp-timeline { padding-left: 34px; }
+      .xp-dot { left: -34px; }
+      .xp-edu { grid-template-columns: 1fr; }
+    }
+
     /* ══ CONTACT ══ */
     #contact {
       padding: 120px 40px;

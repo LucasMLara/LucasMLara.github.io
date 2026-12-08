@@ -231,6 +231,30 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       });
     });
 
+    // linha do tempo: a linha azul cresce com o scroll e acende cada ponto ao chegar nele
+    const timeline = document.querySelector('.xp-timeline');
+    if (timeline) {
+      timeline.classList.add('xp-anim');
+      gsap.fromTo('.xp-progress', { scaleY: 0 }, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timeline, start: 'top 70%', end: 'bottom 70%', scrub: 0.4,
+        },
+      });
+      gsap.utils.toArray('.xp-item').forEach((item) => {
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 70%',
+          onEnter: () => item.classList.add('is-active'),
+          onLeaveBack: () => item.classList.remove('is-active'),
+        });
+        gsap.from(item, {
+          scrollTrigger: { trigger: item, start }, y: 24, opacity: fromOpacity, duration, ease,
+        });
+      });
+    }
+
     gsap.from('.contact-heading', {
       scrollTrigger: { trigger: '#contact', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
     });
