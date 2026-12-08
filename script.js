@@ -116,6 +116,18 @@ function setLang(lang) {
   btn.textContent = lang === 'pt' ? '🇧🇷 PT' : '🇺🇸 EN';
   btn.setAttribute('aria-label', lang === 'pt' ? 'Switch to English' : 'Mudar para Português');
   if (typeof renderProjects === 'function') renderProjects();
+  document.querySelectorAll('.stat-num').forEach((el) => renderStat(el));
+}
+
+/* números da seção Sobre — formata no idioma ativo (2,5 / 2.5) */
+function renderStat(el, value) {
+  const v = value === undefined ? Number(el.dataset.current ?? el.dataset.count) : value;
+  const decimals = Number(el.dataset.decimals || 0);
+  el.dataset.current = v;
+  el.textContent = v.toLocaleString(html.getAttribute('data-lang') === 'pt' ? 'pt-BR' : 'en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
 }
 setLang(DEFAULT_LANG);
 
@@ -226,10 +238,11 @@ window.addEventListener('scroll', () => {
 });
 
 /* 6. TITLE TAB */
+const originalTitle = document.title;
 document.addEventListener('visibilitychange', () => {
   const lang = html.getAttribute('data-lang');
   const awayTitle = lang === 'pt' ? 'Volte logo! 👋' : 'Come back! 👋';
-  document.title = document.visibilityState === 'visible' ? 'ByLara — Lucas Lara' : awayTitle;
+  document.title = document.visibilityState === 'visible' ? originalTitle : awayTitle;
 });
 
 /* 7. GSAP — hero reveal + scroll-triggered section reveals (respeita prefers-reduced-motion) */
@@ -239,7 +252,7 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   const runHeroReveal = () => {
     const hero = document.querySelector('#home .hero-inner');
     if (!hero) return;
-    const els = hero.querySelectorAll('.hero-label, .hero-brand, .hero-byline, .hero-role, .hero-tagline, .hero-desc, .hero-cta, .hero-visual');
+    const els = hero.querySelectorAll('.hero-label, .hero-title, .hero-desc, .hero-status, .hero-cta, .hero-agent-link, .hero-visual');
     gsap.from(els, {
       y: 28, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', delay: 0.05,
     });
@@ -261,13 +274,22 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       scrollTrigger: { trigger: '#bio', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, delay: 0.08, clearProps: 'filter',
     });
     gsap.from('.skill-tag', {
-      scrollTrigger: { trigger: '.skills-grid', start }, y: 20, opacity: fromOpacity, duration: 0.5, stagger: 0.05, ease,
+      scrollTrigger: { trigger: '.skills-grid', start }, y: 20, opacity: fromOpacity, duration: 0.5, stagger: 0.05, ease, clearProps: 'all',
     });
 
-    gsap.from('.services-heading', {
-      scrollTrigger: { trigger: '#services', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
+    // números contam de 0 até o valor final ao entrar na tela
+    document.querySelectorAll('.stat-num').forEach((el) => {
+      const counter = { v: 0 };
+      renderStat(el, 0);
+      gsap.to(counter, {
+        v: Number(el.dataset.count),
+        duration: 1.4,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.about-stats', start, once: true },
+        onUpdate: () => renderStat(el, counter.v),
+        onComplete: () => renderStat(el, Number(el.dataset.count)),
+      });
     });
-    /* service-card sem GSAP: evita cards ficarem invisíveis (opacity 0); só o título faz reveal */
 
     gsap.from('.projects-header', {
       scrollTrigger: { trigger: '#projects', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
@@ -275,15 +297,9 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.from('.projects-carousel-wrap', {
       scrollTrigger: { trigger: '#projects', start }, y: 28, opacity: fromOpacity, filter: 'blur(4px)', duration, delay: 0.06, ease, clearProps: 'filter',
     });
-    gsap.from('.project-soon-card', {
-      scrollTrigger: { trigger: '#projects', start }, y: 24, opacity: fromOpacity, duration: 0.55, ease,
-    });
 
     gsap.from('.contact-heading', {
       scrollTrigger: { trigger: '#contact', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
-    });
-    gsap.from('.contact-card', {
-      scrollTrigger: { trigger: '#contact', start }, y: 28, opacity: fromOpacity, filter: 'blur(4px)', duration, delay: 0.1, ease, clearProps: 'filter',
     });
     gsap.from('.contact-options', {
       scrollTrigger: { trigger: '#contact', start }, y: 20, opacity: fromOpacity, duration: 0.5, stagger: 0.06, ease,
@@ -449,19 +465,6 @@ function renderProjects() {
         <div class="projects-carousel" id="projectsCarousel">${slides}</div>
       </div>
       ${controlsHtml}
-    </div>
-    <div class="projects-soon">
-      <div class="project-soon-card">
-        <span class="soon-badge"><span class="pt">em breve</span><span class="en">coming soon</span></span>
-        <div class="soon-title"><span class="pt">Quer estar aqui?</span><span class="en">Want to be here?</span></div>
-        <p class="soon-desc">
-          <span class="pt">Seu negócio pode ser o próximo case aqui. Me chama e a gente conversa.</span>
-          <span class="en">Your business could be the next case here. Reach out and let's talk.</span>
-        </p>
-        <a href="#contact" class="btn-primary" style="font-size:12px;padding:10px 20px;">
-          <span class="pt">Quero um site →</span><span class="en">I want a site →</span>
-        </a>
-      </div>
     </div>`;
 
   // carousel logic
@@ -511,21 +514,6 @@ window.addEventListener('load', () => {
   if (typeof window.initGsapScrollReveals === 'function') window.initGsapScrollReveals();
 });
 
-/* ── FAQ ACCORDION ── */
-document.querySelectorAll('.faq-question').forEach((btn) => {
-  const item = btn.closest('.faq-item');
-  const answer = item.querySelector('.faq-answer');
-
-  const toggle = () => {
-    const isOpen = item.classList.contains('is-open');
-    item.classList.toggle('is-open', !isOpen);
-    answer.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
-  };
-
-  btn.addEventListener('click', toggle);
-  btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-});
-
 /* ── CURSOR ── */
 const dot = document.getElementById('cursorDot');
 const ring = document.getElementById('cursorRing');
@@ -547,21 +535,10 @@ function animateRing() {
 }
 animateRing();
 
-document.querySelectorAll('a, button, summary, .service-card, .project-featured').forEach((el) => {
+document.querySelectorAll('a, button, summary, .project-featured').forEach((el) => {
   el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
   el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
 });
 
 document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
 document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '0.6'; });
-
-/* ── WHATSAPP FLOAT — lift above footer ── */
-const waBtn = document.querySelector('.whatsapp-float');
-const footerEl = document.querySelector('footer');
-if (waBtn && footerEl) {
-  new IntersectionObserver(([entry]) => {
-    waBtn.style.bottom = entry.isIntersecting
-      ? `${footerEl.offsetHeight + 16}px`
-      : '24px';
-  }, { threshold: 0 }).observe(footerEl);
-}

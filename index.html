@@ -4,40 +4,39 @@
   <meta charset="UTF-8" />
   <base target="_self" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Site que Gera Clientes | ByLara — Lucas Lara | Serra, ES</title>
-  <meta name="description" content="Chega de site que não converte. Crio sites + automações com IA que agendam, qualificam leads e trazem clientes — 24h por dia, 7 dias por semana. Atendo Serra, ES e todo o Brasil." />
+  <title>Lucas Lara — Full Stack Developer + IA | ByLara</title>
+  <meta name="description" content="Desenvolvedor Full Stack com 5 anos em React, Next.js e TypeScript. Coloco IA para trabalhar dentro do produto: agentes no WhatsApp, automações com n8n e LLMs. Aberto a oportunidades." />
   <meta name="author" content="Lucas Lara" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.lucaslara.dev/" />
 
-  <!-- Hreflang -->
-  <link rel="alternate" hreflang="pt-BR" href="https://www.lucaslara.dev/" />
-  <link rel="alternate" hreflang="en" href="https://www.lucaslara.dev/" />
-  <link rel="alternate" hreflang="x-default" href="https://www.lucaslara.dev/" />
-
   <!-- Open Graph -->
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://www.lucaslara.dev/" />
-  <meta property="og:title" content="Site que Gera Clientes | ByLara — Lucas Lara | Serra, ES" />
-  <meta property="og:description" content="Chega de site que não converte. Crio sites + automações com IA que agendam, qualificam leads e trazem clientes — 24h por dia, 7 dias por semana. Atendo Serra, ES e todo o Brasil." />
+  <meta property="og:title" content="Lucas Lara — Full Stack Developer + IA | ByLara" />
+  <meta property="og:description" content="Desenvolvedor Full Stack com 5 anos em React, Next.js e TypeScript. Coloco IA para trabalhar dentro do produto: agentes no WhatsApp, automações com n8n e LLMs. Aberto a oportunidades." />
   <meta property="og:image" content="https://www.lucaslara.dev/Images/home.png" />
   <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Site que Gera Clientes | ByLara — Lucas Lara | Serra, ES" />
-  <meta name="twitter:description" content="Stop losing clients to a site that doesn't convert. I build websites + AI automations that book, qualify leads, and bring in revenue — 24/7. Serving clients across Brazil and worldwide." />
+  <meta name="twitter:title" content="Lucas Lara — Full Stack Developer + IA | ByLara" />
+  <meta name="twitter:description" content="Desenvolvedor Full Stack com 5 anos em React, Next.js e TypeScript. Coloco IA para trabalhar dentro do produto: agentes no WhatsApp, automações com n8n e LLMs. Aberto a oportunidades." />
   <meta name="twitter:image" content="https://www.lucaslara.dev/Images/home.png" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": ["Person", "ProfessionalService"],
+    "@type": "Person",
     "name": "Lucas Lara",
     "url": "https://www.lucaslara.dev",
-    "jobTitle": "Especialista em Sites de Alta Conversão e Automação com IA",
-    "description": "Crio sites + automações com IA que agendam, qualificam leads e trazem clientes — 24h por dia, 7 dias por semana. Atendo Serra, ES e todo o Brasil.",
+    "email": "mailto:lucasml@live.com",
+    "jobTitle": "Full Stack Developer",
+    "description": "Desenvolvedor Full Stack com 5 anos em React, Next.js e TypeScript. Coloco IA para trabalhar dentro do produto: agentes no WhatsApp, automações com n8n e LLMs.",
+    "knowsAbout": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "n8n", "LLMs", "AI agents"],
+    "knowsLanguage": ["pt-BR", "en"],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Serra",
@@ -138,7 +137,8 @@
     </svg>
 
     <p class="splash-tag" id="splashTag">
-      Sites que Geram Clientes + IA
+      <span class="pt">Full Stack · IA · Automação</span>
+      <span class="en">Full Stack · AI · Automation</span>
     </p>
   </div>
 
@@ -150,7 +150,6 @@
   <ul class="nav-links">
     <li><a href="#home"><span class="pt">Home</span><span class="en">Home</span></a></li>
     <li><a href="#bio"><span class="pt">Sobre</span><span class="en">About</span></a></li>
-    <li><a href="#services"><span class="pt">Serviços</span><span class="en">Services</span></a></li>
     <li><a href="#projects"><span class="pt">Projetos</span><span class="en">Projects</span></a></li>
     <li><a href="#contact"><span class="pt">Contato</span><span class="en">Contact</span></a></li>
     <!-- <li><a href="/encurtador/"><span class="pt">ByLink</span><span class="en">ByLink</span></a></li> -->
@@ -167,7 +166,6 @@
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
   <a href="#home" onclick="toggleMenu()"><span class="pt">Home</span><span class="en">Home</span></a>
   <a href="#bio" onclick="toggleMenu()"><span class="pt">Sobre</span><span class="en">About</span></a>
-  <a href="#services" onclick="toggleMenu()"><span class="pt">Serviços</span><span class="en">Services</span></a>
   <a href="#projects" onclick="toggleMenu()"><span class="pt">Projetos</span><span class="en">Projects</span></a>
   <a href="#contact" onclick="toggleMenu()"><span class="pt">Contato</span><span class="en">Contact</span></a>
   <a href="/encurtador/" onclick="toggleMenu()"><span class="pt">ByLink</span><span class="en">ByLink</span></a>
@@ -182,30 +180,37 @@
   <div class="hero-inner">
     <div>
       <div class="hero-label fade-up d1">
-        <span class="pt">Resultado. Não portfólio.</span>
-        <span class="en">Revenue. Not portfolios.</span>
+        <span class="pt">Oi, eu sou Lucas Lara</span>
+        <!-- EN-REVISAR -->
+        <span class="en">Hi, I'm Lucas Lara</span>
       </div>
-      <h1 class="hero-brand fade-up d2">By<span>Lara</span></h1>
-      <p class="hero-byline fade-up d2">by <strong>Lucas Lara</strong></p>
-      <div class="hero-role fade-up d3"><span class="pt">Especialista em Conversão + IA</span><span class="en">Conversion Specialist + AI</span></div>
-      <h2 class="hero-tagline fade-up d4">
-        <span class="pt">Não vendo site. Vendo <em>clientes novos</em> para o seu negócio.</span>
-        <span class="en">I don't sell websites. I sell <em>new clients</em> for your business.</span>
-      </h2>
-      <p class="hero-desc fade-up d5">
-        <span class="pt">Clínicas, salões e escritórios perdem clientes todo dia por não ter um site que funciona de verdade. Eu crio o site certo — com agente de IA integrado — para você nunca perder um cliente, nem às 23h de sexta.</span>
-        <span class="en">Clinics, salons and offices lose clients every day without a site that actually works. I build the right site — with an integrated AI agent — so you never lose a client, not even at 11pm on a Friday.</span>
+      <h1 class="hero-title fade-up d2">Full Stack <span>Developer</span></h1>
+      <p class="hero-desc fade-up d3">
+        <span class="pt">5 anos construindo aplicações web com React, Next.js e TypeScript. Hoje coloco IA para trabalhar dentro do produto: agentes no WhatsApp, automações com n8n e LLMs.</span>
+        <!-- EN-REVISAR -->
+        <span class="en">5 years building web apps with React, Next.js and TypeScript. These days I put AI to work inside the product: WhatsApp agents, n8n automations and LLMs.</span>
       </p>
-      <div class="hero-cta fade-up d6">
-        <a href="#contact" class="btn-primary">
-          <span class="pt">Quero atrair mais clientes →</span>
-          <span class="en">I want more clients →</span>
-        </a>
-        <a href="#projects" class="btn-ghost">
-          <span class="pt">Ver casos reais</span>
-          <span class="en">See real results</span>
-        </a>
+      <div class="hero-status fade-up d4">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="pt">Aberto a oportunidades</span>
+        <!-- EN-REVISAR -->
+        <span class="en">Open to opportunities</span>
       </div>
+      <div class="hero-cta fade-up d5">
+        <a href="#projects" class="btn-primary">
+          <span class="pt">Ver projetos</span>
+          <!-- EN-REVISAR -->
+          <span class="en">See projects</span>
+        </a>
+        <a href="curriculo-lucas-lara.pdf" download class="btn-ghost pt">Baixar currículo</a>
+        <!-- EN-REVISAR -->
+        <a href="curriculo-lucas-lara-en.pdf" download class="btn-ghost en">Download résumé</a>
+      </div>
+      <a href="#agente" class="hero-agent-link fade-up d6">
+        <span class="pt">Falar com meu agente →</span>
+        <!-- EN-REVISAR -->
+        <span class="en">Talk to my agent →</span>
+      </a>
     </div>
     <div class="hero-visual fade-up d3">
       <div class="hero-photo-wrap">
@@ -215,19 +220,23 @@
           <picture>
             <source type="image/avif" srcset="Images/home-480.avif 480w, Images/home-800.avif 800w" sizes="(max-width: 600px) 80vw, 340px" />
             <source type="image/webp" srcset="Images/home-480.webp 480w, Images/home-800.webp 800w" sizes="(max-width: 600px) 80vw, 340px" />
-            <img src="Images/home.png" width="1024" height="1536" fetchpriority="high" alt="Lucas Lara, desenvolvedor front-end especializado em sites e agentes de IA" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img src="Images/home.png" width="1024" height="1536" fetchpriority="high" alt="Retrato de Lucas Lara em preto e branco" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </picture>
         </div>
         <div class="hero-card">
-          <div class="hero-card-label">
-            <span class="pt">Clientes</span><span class="en">Clients</span>
+          <div class="hero-card-label">Beaufy</div>
+          <div class="hero-card-value">
+            <span class="pt">2,5 meses</span>
+            <!-- EN-REVISAR -->
+            <span class="en">2.5 months</span>
           </div>
-          <div class="hero-card-value">3</div>
           <div class="hero-card-sub">
-            <span class="pt">resultados reais</span><span class="en">real results</span>
+            <span class="pt">SaaS em produção</span>
+            <!-- EN-REVISAR -->
+            <span class="en">SaaS in production</span>
           </div>
         </div>
-        <div class="hero-card-2">
+        <a href="#agente" class="hero-card-2">
           <div class="hero-card-2-inner">
             <div class="card2-icon">
               <svg width="16" height="16" viewBox="0 0 56 56" fill="none">
@@ -237,11 +246,12 @@
               </svg>
             </div>
             <div>
-              <div class="card2-title">AI Agent</div>
-              <div class="card2-sub"><span class="pt">integrado</span><span class="en">integrated</span></div>
+              <div class="card2-title"><span class="pt">Agente de IA</span><span class="en">AI agent</span></div>
+              <!-- EN-REVISAR -->
+              <div class="card2-sub"><span class="pt">pergunte a ele</span><span class="en">ask it anything</span></div>
             </div>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </div>
@@ -292,24 +302,77 @@
       </div>
 
       <h2 class="about-heading">
-        <span class="pt">Não sou desenvolvedor. Sou quem <em>faz o seu negócio crescer online.</em></span>
-        <span class="en">I'm not a developer. I'm the person who <em>makes your business grow online.</em></span>
+        <span class="pt">Do componente ao <em>agente&nbsp;de&nbsp;IA.</em></span>
+        <!-- EN-REVISAR -->
+        <span class="en">From components to <em>AI agents.</em></span>
       </h2>
 
       <p class="about-text">
-        <span class="pt">Em 2021, eu via donos de negócio perdendo dinheiro todo dia — simplesmente por não ter um site que funcionasse. Decidi parar de só observar e comecei a resolver. Larguei minha carreira anterior e fui estudar tudo sobre desenvolvimento e conversão.</span>
-        <span class="en">In 2021, I watched business owners lose money every single day — all because they had no site that actually worked. I stopped watching and started fixing. I left my previous career and went deep into development and conversion strategy.</span>
+        <span class="pt">Saí da formação intensiva da Trybe direto para o front-end da Insi, num e-commerce nacional para clínicas veterinárias. Depois passei 3 anos na Pentago Brasil como único engenheiro front-end, responsável pela arquitetura de uma plataforma de gestão de editais, e também automatizei processos em Bizagi (BPMN).</span>
+        <!-- EN-REVISAR -->
+        <span class="en">I went straight from Trybe's intensive bootcamp to the front-end team at Insi, working on a nationwide e-commerce platform for veterinary clinics. Then I spent 3 years at Pentago Brasil as the sole front-end engineer, owning the architecture of a public-tender management platform, and I also automated processes in Bizagi (BPMN).</span>
       </p>
 
       <p class="about-text" style="margin-top:16px;">
-        <span class="pt">Hoje, depois de 4 anos e clientes reais com resultados reais, entrego uma coisa: um sistema digital que trabalha pelo seu negócio enquanto você dorme — atendendo, qualificando e fechando.</span>
-        <span class="en">Today, with 4 years of experience and real clients with real results, I deliver one thing: a digital system that works for your business while you sleep — welcoming, qualifying, and closing.</span>
+        <span class="pt">Em 2026 criei sozinho o Beaufy, um SaaS multi-tenant para salões com atendente virtual de IA no WhatsApp, do zero à produção em cerca de 2,5 meses. Também entreguei uma automação com IA que lê PDFs de processos judiciais e atualiza a planilha de controle de um escritório de advocacia.</span>
+        <!-- EN-REVISAR -->
+        <span class="en">In 2026 I built Beaufy on my own: a multi-tenant SaaS for salons with an AI receptionist on WhatsApp, taken from zero to production in about 2.5 months. I also delivered an AI automation that reads court case PDFs and updates a law firm's tracking spreadsheet.</span>
       </p>
 
-      <p class="about-text" style="margin-top:16px;font-style:italic;color:var(--muted);">
-        <span class="pt">Seus clientes não vão te perguntar qual tecnologia eu usei. Vão perguntar: "como você achou esse cara?"</span>
-        <span class="en">Your clients won't ask which technology I used. They'll ask: "how did you find this guy?"</span>
+      <p class="about-text" style="margin-top:16px;">
+        <span class="pt">Agora estou me aprofundando em engenharia de IA (Python, RAG e agentes) e procuro um time onde eu possa construir produto com IA de verdade.</span>
+        <!-- EN-REVISAR -->
+        <span class="en">Right now I'm going deeper into AI engineering (Python, RAG and agents), and I'm looking for a team where I can build real AI-powered products.</span>
       </p>
+
+      <p class="about-personal">
+        <span class="pt">Fora do código: pai, gamer, Serra/ES.</span>
+        <!-- EN-REVISAR -->
+        <span class="en">Away from the keyboard: dad, gamer, Serra/ES.</span>
+      </p>
+
+      <!-- números -->
+      <dl class="about-stats">
+        <div class="stat">
+          <dt class="stat-value"><span class="stat-num" data-count="5">5</span> <span class="stat-unit"><span class="pt">anos</span><span class="en">years</span></span></dt>
+          <!-- EN-REVISAR -->
+          <dd class="stat-label"><span class="pt">com front-end</span><span class="en">in front-end</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value"><span class="stat-num" data-count="3">3</span> <span class="stat-unit"><span class="pt">anos</span><span class="en">years</span></span></dt>
+          <!-- EN-REVISAR -->
+          <dd class="stat-label"><span class="pt">único front-end na Pentago</span><span class="en">sole front-end engineer at Pentago</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value"><span class="stat-num" data-count="2.5" data-decimals="1">2,5</span> <span class="stat-unit"><span class="pt">meses</span><span class="en">months</span></span></dt>
+          <!-- EN-REVISAR -->
+          <dd class="stat-label"><span class="pt">do zero ao SaaS em produção</span><span class="en">from zero to a SaaS in production</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value">C<span class="stat-num" data-count="1">1</span></dt>
+          <!-- EN-REVISAR -->
+          <dd class="stat-label"><span class="pt">inglês (EF SET)</span><span class="en">English (EF SET)</span></dd>
+        </div>
+      </dl>
+
+      <!-- stack -->
+      <div class="skills-label">// stack</div>
+      <ul class="skills-grid" aria-label="Stack">
+        <li class="skill-tag">React</li>
+        <li class="skill-tag">Next.js</li>
+        <li class="skill-tag">TypeScript</li>
+        <li class="skill-tag">Tailwind</li>
+        <li class="skill-tag">Zustand</li>
+        <li class="skill-tag">React Hook Form + Zod</li>
+        <li class="skill-tag">Node.js</li>
+        <li class="skill-tag">Hono</li>
+        <li class="skill-tag">Drizzle</li>
+        <li class="skill-tag">PostgreSQL/Supabase (RLS)</li>
+        <li class="skill-tag">Redis</li>
+        <li class="skill-tag">n8n</li>
+        <li class="skill-tag">Claude API</li>
+        <li class="skill-tag">Evolution API</li>
+      </ul>
 
       <!-- links -->
       <div class="about-links">
@@ -327,141 +390,6 @@
         </a>
       </div>
 
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ SERVIÇOS ══ -->
-<section id="services">
-  <div class="services-inner">
-
-    <div class="services-header">
-      <div>
-        <div class="about-label" style="margin-bottom:12px;">
-          <span class="pt">// serviços</span>
-          <span class="en">// services</span>
-        </div>
-        <h2 class="services-heading">
-          <span class="pt">O que você <em>ganha</em> trabalhando comigo.</span>
-          <span class="en">What you <em>get</em> when you work with me.</span>
-        </h2>
-      </div>
-      <a href="#contact" class="services-cta-top">
-        <span class="pt">Receber diagnóstico grátis →</span>
-        <span class="en">Get free diagnosis →</span>
-      </a>
-    </div>
-
-    <div class="services-grid">
-
-      <div class="service-card featured">
-        <div class="featured-badge"><span class="pt">principal</span><span class="en">main</span></div>
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
-          </svg>
-        </div>
-        <div class="service-name"><span class="pt">Site Personalizado</span><span class="en">Custom Website</span></div>
-        <p class="service-desc">
-          <span class="pt">Enquanto seu concorrente tem um site que parece de 2015, o seu trabalha pra você 24h — com design que transmite confiança, carregamento rápido e estrutura feita pra converter visitante em cliente pagante.</span>
-          <span class="en">While your competitors have sites that look like 2015, yours works for you 24/7 — with a design that builds trust, fast loading, and a structure built to turn visitors into paying clients.</span>
-        </p>
-        <div class="service-tags">
-          <span class="service-tag"><span class="pt">Alta conversão</span><span class="en">High conversion</span></span>
-          <span class="service-tag">Google-friendly</span>
-          <span class="service-tag">Mobile first</span>
-        </div>
-      </div>
-
-      <div class="service-card featured">
-        <div class="featured-badge"><span class="pt">destaque</span><span class="en">highlight</span></div>
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
-          </svg>
-        </div>
-        <div class="service-name"><span class="pt">Agente de IA</span><span class="en">AI Agent</span></div>
-        <p class="service-desc">
-          <span class="pt">Cada lead que fica sem resposta é dinheiro que vai pro concorrente. O agente de IA atende na hora — qualquer dia, qualquer hora — filtra os interessados de verdade e entrega pra você só quem está pronto pra fechar.</span>
-          <span class="en">Every lead left unanswered is money going to your competitor. The AI agent responds instantly — any day, any hour — filters genuinely interested prospects, and hands you only the ones ready to close.</span>
-        </p>
-        <div class="service-tags">
-          <span class="service-tag"><span class="pt">Qualificação</span><span class="en">Lead Scoring</span></span>
-          <span class="service-tag">24/7</span>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-          </svg>
-        </div>
-        <div class="service-name"><span class="pt">Integração WhatsApp</span><span class="en">WhatsApp Integration</span></div>
-        <p class="service-desc">
-          <span class="pt">Do clique no site até a mensagem no seu WhatsApp — automático. Você entra na conversa quando o lead já está quente, pronto pra fechar. Sem perder nenhum, sem trabalho manual.</span>
-          <span class="en">From the click on your site to a message in your WhatsApp — automatic. You enter the conversation when the lead is already warm and ready to close. Never miss one, zero manual work.</span>
-        </p>
-        <div class="service-tags"><span class="service-tag">WhatsApp API</span></div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-          </svg>
-        </div>
-        <div class="service-name">SEO</div>
-        <p class="service-desc">
-          <span class="pt">Quando alguém pesquisa "clínica estética em Serra" ou "advogado trabalhista em Vitória", você precisa aparecer. SEO local focado em intenção de compra — apareço onde importa.</span>
-          <span class="en">When someone searches "aesthetics clinic in [city]" or "labor attorney near me", you need to appear. Local SEO focused on buying intent — I show up where it matters.</span>
-        </p>
-        <div class="service-tags">
-          <span class="service-tag">Google</span>
-          <span class="service-tag"><span class="pt">Performance</span><span class="en">Performance</span></span>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-        </div>
-        <div class="service-name"><span class="pt">Manutenção Mensal</span><span class="en">Monthly Maintenance</span></div>
-        <p class="service-desc">
-          <span class="pt">Você cuida do negócio. Eu cuido do site. Atualizações, segurança, velocidade e suporte — sem você precisar entender nada de tecnologia. Pago mensal, previsível, sem surpresa.</span>
-          <span class="en">You run the business. I run the site. Updates, security, speed and support — no tech knowledge needed. Monthly, predictable, no surprises.</span>
-        </p>
-        <div class="service-tags">
-          <span class="service-tag"><span class="pt">Mensalidade</span><span class="en">Monthly</span></span>
-          <span class="service-tag">Suporte</span>
-        </div>
-      </div>
-
-      <div class="service-card" style="align-items:center;justify-content:center;text-align:center;border-style:dashed;gap:20px;">
-        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--text);">
-          <span class="pt">Precisa de algo diferente?</span>
-          <span class="en">Need something different?</span>
-        </div>
-        <p class="service-desc" style="text-align:center;">
-          <span class="pt">Tem um problema específico que precisa de solução sob medida? É exatamente o tipo de desafio que eu gosto.</span>
-          <span class="en">Have a specific problem that needs a custom solution? That's exactly the kind of challenge I enjoy.</span>
-        </p>
-        <a href="#contact" class="btn-primary">
-          <span class="pt">Contar meu desafio →</span>
-          <span class="en">Tell me my challenge →</span>
-        </a>
-      </div>
-
-    </div>
-
-    <div class="services-bottom">
-      <p>
-        <span class="pt">Todos os serviços seguem o modelo <strong style="color:var(--text);">setup + mensalidade</strong> — você paga pelo setup e garante suporte e manutenção contínuos pelo prazo definido em contrato.</span>
-        <span class="en">All services follow the <strong style="color:var(--text);">setup + monthly</strong> model — you pay for the setup and get ongoing support and maintenance for the duration defined in your contract.</span>
-      </p>
     </div>
 
   </div>
@@ -486,79 +414,6 @@
     <div id="projects-list"></div>
 </section>
 
-<!-- ══ FAQ ══ -->
-<section id="faq">
-  <div class="faq-inner">
-    <div class="about-label" style="margin-bottom:12px;">
-      <span class="pt">// perguntas frequentes</span>
-      <span class="en">// frequently asked questions</span>
-    </div>
-    <h2 class="services-heading" style="margin-bottom:40px;">
-      <span class="pt">Antes de <em>começar.</em></span>
-      <span class="en">Before we <em>start.</em></span>
-    </h2>
-    <div class="faq-list">
-
-      <div class="faq-item">
-        <div class="faq-question" role="button" tabindex="0">
-          <span class="pt">Quanto custa?</span>
-          <span class="en">How much does it cost?</span>
-          <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-        <div class="faq-answer" aria-hidden="true">
-          <p class="faq-answer-inner">
-            <span class="pt">Depende do projeto. O diagnóstico é gratuito e te dou um valor exato — sem enrolação.</span>
-            <span class="en">Depends on the project. The diagnosis is free and I'll give you an exact number — no fluff.</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" role="button" tabindex="0">
-          <span class="pt">Demora quanto pra ficar pronto?</span>
-          <span class="en">How long does it take?</span>
-          <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-        <div class="faq-answer" aria-hidden="true">
-          <p class="faq-answer-inner">
-            <span class="pt">Landing pages: entre 7 e 21 dias. Automações e agentes de IA: o prazo varia conforme o escopo — definimos junto antes de começar. Sem surpresa no meio do caminho.</span>
-            <span class="en">Landing pages: 7 to 21 days. Automations and AI agents: timeline varies by scope — we define it together before starting. No surprises along the way.</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" role="button" tabindex="0">
-          <span class="pt">Preciso entender de tecnologia?</span>
-          <span class="en">Do I need to understand technology?</span>
-          <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-        <div class="faq-answer" aria-hidden="true">
-          <p class="faq-answer-inner">
-            <span class="pt">Zero. Você foca no negócio, eu faço tudo o resto.</span>
-            <span class="en">Zero. You focus on the business, I handle everything else.</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" role="button" tabindex="0">
-          <span class="pt">Tenho que assinar contrato longo?</span>
-          <span class="en">Do I have to sign a long-term contract?</span>
-          <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
-        <div class="faq-answer" aria-hidden="true">
-          <p class="faq-answer-inner">
-            <span class="pt">Não. O modelo é setup + mensalidade com aviso de 30 dias. Sem fidelidade forçada.</span>
-            <span class="en">No. The model is setup + monthly with 30-day notice. No forced commitment.</span>
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- ══ CONTATO ══ -->
 <section id="contact">
   <div class="contact-inner">
@@ -569,17 +424,23 @@
         <span class="pt">// contato</span>
         <span class="en">// contact</span>
       </div>
+      <!-- TEXTO PROVISÓRIO: a seção de contato é refeita na Fase 6 -->
       <h2 class="contact-heading">
-        <span class="pt">Pronto para <em>parar de perder clientes</em> online?</span>
-        <span class="en">Ready to <em>stop losing clients</em> online?</span>
+        <span class="pt">Vamos <em>conversar.</em></span>
+        <!-- EN-REVISAR -->
+        <span class="en">Let's <em>talk.</em></span>
       </h2>
       <p class="contact-desc">
-        <span class="pt">Me conta onde está o gargalo: sem aparecer no Google, perdendo leads sem resposta, site que não converte? Respondo em até 24h com um diagnóstico honesto — sem enrolação.</span>
-        <span class="en">Tell me where the bottleneck is: not showing up on Google, losing leads without replies, a site that doesn't convert? I'll get back to you within 24h with an honest diagnosis — no fluff.</span>
+        <span class="pt">Estou aberto a vagas CLT ou PJ, no Brasil ou remoto internacional. Me chama por e-mail ou pelo LinkedIn.</span>
+        <!-- EN-REVISAR -->
+        <span class="en">I'm open to full-time or contract roles, in Brazil or remote worldwide. Reach me by email or on LinkedIn.</span>
       </p>
+    </div>
 
+    <!-- RIGHT -->
+    <div class="contact-right">
       <div class="contact-options">
-        <a href="mailto:bylaradev@gmail.com" class="contact-option">
+        <a href="mailto:lucasml@live.com" class="contact-option">
           <div class="contact-option-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -588,7 +449,7 @@
           </div>
           <div class="contact-option-text">
             <div class="contact-option-label">Email</div>
-            <div class="contact-option-value">bylaradev@gmail.com</div>
+            <div class="contact-option-value">lucasml@live.com</div>
           </div>
         </a>
 
@@ -604,44 +465,6 @@
       </div>
     </div>
 
-    <!-- RIGHT — card briefing WhatsApp -->
-    <div class="contact-card">
-      <div class="contact-card-title">
-        <span class="pt">Me conta o seu problema</span>
-        <span class="en">Tell me your problem</span>
-      </div>
-      <p class="contact-card-sub">
-        <span class="pt">Conta o contexto do seu negócio. Com isso consigo te dar uma resposta certeira — não genérica.</span>
-        <span class="en">Tell me about your business. That's all I need to give you a direct answer — not a generic one.</span>
-      </p>
-
-      <a href="https://wa.me/5527999768885?text=Oi+Lucas%21+Vim+do+seu+site.+Quero+te+contar+onde+est%C3%A1+o+gargalo+no+meu+neg%C3%B3cio+digital%3A+%5Bconta+aqui+o+que+est%C3%A1+travando%5D.+Topa+um+diagn%C3%B3stico%3F" target="_blank" rel="noopener noreferrer" class="contact-whats-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-        <span class="pt">Iniciar diagnóstico no WhatsApp →</span>
-        <span class="en">Start your diagnosis on WhatsApp →</span>
-      </a>
-
-      <div class="contact-expect">
-        <div class="contact-expect-title">
-          <span class="pt">// o que acontece depois</span>
-          <span class="en">// what happens next</span>
-        </div>
-        <div class="expect-list">
-          <div class="expect-item">
-            <span class="pt">Leio tudo com atenção e identifico o maior gargalo do seu negócio</span>
-            <span class="en">I read everything carefully and identify your biggest business bottleneck</span>
-          </div>
-          <div class="expect-item">
-            <span class="pt">Respondo em até 24h com um diagnóstico direto — sem papo de vendedor</span>
-            <span class="en">I reply within 24h with a direct diagnosis — no sales talk</span>
-          </div>
-          <div class="expect-item">
-            <span class="pt">Se fizer sentido pros dois, a gente começa. Sem pressão.</span>
-            <span class="en">If it makes sense for both of us, we start. No pressure.</span>
-          </div>
-        </div>
-      </div>
-    </div>
 
   </div>
 </section>
@@ -670,11 +493,6 @@
     </p>
   </div>
 </footer>
-
-<!-- WhatsApp flutuante -->
-<a href="https://wa.me/5527999768885?text=Oi+Lucas%2C+vi+seu+site+e+quero+saber+como+voc%C3%AA+pode+ajudar+meu+neg%C3%B3cio" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Me chama no WhatsApp! (opens in new tab)">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-</a>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
