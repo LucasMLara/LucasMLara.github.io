@@ -52,7 +52,9 @@
   }
   </script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="no-scroll">
@@ -210,7 +212,11 @@
         <div class="photo-corner corner-tl" aria-hidden="true"></div>
         <div class="photo-corner corner-br" aria-hidden="true"></div>
         <div class="hero-photo">
-          <img src="Images/home.png" alt="Lucas Lara, desenvolvedor front-end especializado em sites e agentes de IA" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <picture>
+            <source type="image/avif" srcset="Images/home-480.avif 480w, Images/home-800.avif 800w" sizes="(max-width: 600px) 80vw, 340px" />
+            <source type="image/webp" srcset="Images/home-480.webp 480w, Images/home-800.webp 800w" sizes="(max-width: 600px) 80vw, 340px" />
+            <img src="Images/home.png" width="1024" height="1536" fetchpriority="high" alt="Lucas Lara, desenvolvedor front-end especializado em sites e agentes de IA" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </picture>
         </div>
         <div class="hero-card">
           <div class="hero-card-label">
@@ -255,7 +261,11 @@
         <div class="photo-corner corner-tl" aria-hidden="true"></div>
         <div class="photo-corner corner-br" aria-hidden="true"></div>
         <div class="about-photo">
-          <img src="Images/about.png" alt="Lucas Lara sorrindo, foto de perfil profissional" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <picture>
+            <source type="image/avif" srcset="Images/about-340.avif 340w, Images/about-566.avif 566w" sizes="(max-width: 600px) 280px, 340px" />
+            <source type="image/webp" srcset="Images/about-340.webp 340w, Images/about-566.webp 566w" sizes="(max-width: 600px) 280px, 340px" />
+            <img src="Images/about.png" width="566" height="698" loading="lazy" decoding="async" alt="Lucas Lara sorrindo, foto de perfil profissional" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </picture>
         </div>
 
         <!-- card flutuante — localização -->
@@ -668,7 +678,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
