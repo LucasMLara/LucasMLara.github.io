@@ -555,18 +555,21 @@
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-status proj-status--proto"><span class="pt">protótipo</span><span class="en">prototype</span></span>
+            <span class="proj-status proj-status--live"><span class="pt">● no ar</span><span class="en">● live</span></span>
             <span>ByLink · 2026</span>
           </div>
           <h3 class="proj-title">ByLink</h3>
           <p class="proj-desc">
-            <span class="pt">Encurtador de links multi-tenant: dashboard, Supabase Edge Function (Deno) e proxy de redirect.</span>
+            <span class="pt">Encurtador de links multi-tenant. Cada usuário entra por magic link, cadastra os próprios domínios e cria links curtos no painel; o isolamento entre contas fica no banco, com Row Level Security no Postgres do Supabase. Quando alguém abre um link /r/…, o Netlify repassa a requisição para uma Edge Function em Deno, que busca o destino por domínio e slug, soma o clique numa função atômica do banco e redireciona.</span>
             <!-- EN-REVISAR -->
-            <span class="en">Multi-tenant link shortener: dashboard, a Supabase Edge Function (Deno) and a redirect proxy.</span>
+            <span class="en">Multi-tenant link shortener. Each user signs in with a magic link, registers their own domains and creates short links in the dashboard; isolation between accounts lives in the database, with Row Level Security on Supabase Postgres. When someone opens a /r/… link, Netlify proxies the request to a Deno Edge Function that looks up the target by domain and slug, counts the click through an atomic database function and redirects.</span>
           </p>
           <ul class="proj-tags">
-            <li>Supabase</li><li>Edge Function (Deno)</li><li>PostgreSQL</li><li>Netlify</li>
+            <li>Supabase (Auth, RLS)</li><li>Edge Function (Deno)</li><li>PostgreSQL</li><li><span class="pt">Netlify redirects</span><span class="en">Netlify redirects</span></li><li>JavaScript</li>
           </ul>
+          <div class="proj-links">
+            <a class="proj-link" href="/encurtador/"><span class="pt">Abrir o ByLink →</span><span class="en">Open ByLink →</span></a>
+          </div>
         </div>
       </article>
 

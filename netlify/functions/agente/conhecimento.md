@@ -57,8 +57,10 @@ Projetos: Beaufy, automação jurídica com IA e sites para pequenos negócios.
 - A automação com IA lê os PDFs dos processos e atualiza a planilha no formato original do cliente (depósitos, acordos, parcelamentos, situação e partes), substituindo a conferência manual processo a processo.
 - Stack: LLM (Claude), extração de PDF, Excel. O nome do cliente não é divulgado.
 
-**ByLink — encurtador de links multi-tenant (protótipo; não está em uso)**
-- Dashboard, Supabase Edge Function (Deno) e proxy de redirect no Netlify.
+**ByLink — encurtador de links multi-tenant (no ar, lucaslara.dev/encurtador/)**
+- Cada usuário entra por magic link (Supabase Auth), cadastra os próprios domínios e cria links curtos no painel.
+- Isolamento entre contas por Row Level Security no Postgres do Supabase.
+- Um link /r/… passa pelo proxy de redirects do Netlify até uma Supabase Edge Function em Deno, que busca o destino por domínio e slug, soma o clique numa função atômica do banco (RPC) e redireciona; slug inexistente vai para uma página "link não encontrado".
 
 **AI Portfolio Lab — chat.lucaslara.dev (no ar)**
 - Chat de IA que responde sobre a trajetória do Lucas, com resposta em streaming. Projeto de estudo e portfólio, separado deste site.
