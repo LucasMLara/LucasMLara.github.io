@@ -414,34 +414,41 @@ function initMiniUIs() {
   });
 }
 
-/* ── CURSOR ── */
-const dot = document.getElementById('cursorDot');
-const ring = document.getElementById('cursorRing');
-let mx = 0; let my = 0; let rx = 0; let
-  ry = 0;
+/* ── CURSOR ── só onde há mouse de verdade (em toque ele nem aparece: não gasta bateria).
+   O anel só anima enquanto persegue o ponteiro; parado, o loop dorme. */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0; let my = 0; let rx = 0; let ry = 0;
+  let anelRodando = false;
 
-document.addEventListener('mousemove', (e) => {
-  mx = e.clientX; my = e.clientY;
-  dot.style.left = `${mx}px`;
-  dot.style.top = `${my}px`;
-});
+  const animateRing = () => {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = `${rx}px`;
+    ring.style.top = `${ry}px`;
+    if (Math.abs(mx - rx) + Math.abs(my - ry) > 0.5) requestAnimationFrame(animateRing);
+    else anelRodando = false;
+  };
 
-function animateRing() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  ring.style.left = `${rx}px`;
-  ring.style.top = `${ry}px`;
-  requestAnimationFrame(animateRing);
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = `${mx}px`;
+    dot.style.top = `${my}px`;
+    if (!anelRodando) {
+      anelRodando = true;
+      requestAnimationFrame(animateRing);
+    }
+  });
+
+  document.querySelectorAll('a, button, summary, .proj-card').forEach((el) => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '0.6'; });
 }
-animateRing();
-
-document.querySelectorAll('a, button, summary, .proj-card').forEach((el) => {
-  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-});
-
-document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
-document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '0.6'; });
 
 /* 9. PERGUNTE AO MEU AGENTE — terminal que conversa com netlify/functions/agente.mjs.
    A chave da API fica só na function. Limites no cliente: 500 caracteres por mensagem,

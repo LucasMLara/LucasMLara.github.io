@@ -26,6 +26,11 @@ const CONFIG = {
   // false: o que a linha já percorreu (acima) vira pontos; abaixo ainda é foto.
   // true: o inverso (acima foto, abaixo pontos).
   scanInvertido: false,
+  // vigia de desempenho: depois da intro, se o aparelho real ficar abaixo disto numa
+  // janela inteira, a cena desliga e volta a foto (24 deixa passar os 30 fps do modo
+  // economia de bateria do iPhone)
+  fpsMinimo: 24,
+  janelaFpsMs: 3000,
 };
 
 const root = document.documentElement;
@@ -51,6 +56,8 @@ function motivoParaFallback() {
   if (!canvas || !hero || !caixa) return 'sem-dom';
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'reduced-motion';
   if (navigator.deviceMemory && navigator.deviceMemory < 4) return 'pouca-memoria';
+  // "economizar dados" ligado (Android/Chrome): não baixa o Three.js nem as texturas
+  if (navigator.connection && navigator.connection.saveData) return 'economia-de-dados';
   const teste = document.createElement('canvas').getContext('webgl2');
   if (!teste) return 'sem-webgl';
   const perder = teste.getExtension('WEBGL_lose_context');
@@ -578,11 +585,28 @@ async function iniciar() {
   let ultimaSaida = -1;
   const fps = { quadros: 0, tempo: 0 };
   window.heroStatus.fps = fps;
+  const janela = { inicio: 0, quadros: 0 }; // vigia de desempenho (ver CONFIG.fpsMinimo)
 
   function quadro(agora) {
     if (falhou || !visivel || document.hidden) {
       rodando = false;
       return;
+    }
+    // vigia de desempenho: só conta depois da intro e da foto aparecerem
+    if (inicioIntro !== null && agora - inicioIntro > CONFIG.introMs + CONFIG.fotoMs) {
+      if (janela.inicio === 0) janela.inicio = agora;
+      janela.quadros += 1;
+      const duracao = agora - janela.inicio;
+      if (duracao >= CONFIG.janelaFpsMs) {
+        const fpsJanela = (janela.quadros * 1000) / duracao;
+        window.heroStatus.fpsUltimaJanela = Math.round(fpsJanela);
+        if (fpsJanela < CONFIG.fpsMinimo) {
+          desistir('fps-baixo');
+          return;
+        }
+        janela.inicio = agora;
+        janela.quadros = 0;
+      }
     }
     const dt = Math.min((agora - ultimo) / 1000, 0.05);
     ultimo = agora;
@@ -638,6 +662,8 @@ async function iniciar() {
     if (rodando || !visivel || document.hidden) return;
     rodando = true;
     ultimo = performance.now();
+    janela.inicio = 0; // pausa (aba oculta, hero fora da tela) não conta como lentidão
+    janela.quadros = 0;
     requestAnimationFrame(quadro);
   }
   new IntersectionObserver(([entrada]) => {
