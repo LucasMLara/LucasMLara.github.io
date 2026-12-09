@@ -57,7 +57,7 @@ Projetos: Beaufy, automação jurídica com IA e sites para pequenos negócios.
 - A automação com IA lê os PDFs dos processos e atualiza a planilha no formato original do cliente (depósitos, acordos, parcelamentos, situação e partes), substituindo a conferência manual processo a processo.
 - Stack: LLM (Claude), extração de PDF, Excel. O nome do cliente não é divulgado.
 
-**ByLink — encurtador de links multi-tenant (no ar, lucaslara.dev/encurtador/)**
+**ByLink — encurtador de links multi-tenant (protótipo; não está em uso)**
 - Dashboard, Supabase Edge Function (Deno) e proxy de redirect no Netlify.
 
 **AI Portfolio Lab — chat.lucaslara.dev (no ar)**
