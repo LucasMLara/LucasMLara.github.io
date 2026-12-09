@@ -120,3 +120,16 @@
   to = "/404"
   status = 404
   force = true
+
+# testes E2E (Playwright)
+[[redirects]]
+  from = "/tests/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/playwright.config.mjs"
+  to = "/404"
+  status = 404
+  force = true

@@ -7,3 +7,5 @@ node_modules
 .playwright-mcp
 scripts/hero/.venv
 __pycache__
+test-results
+playwright-report
