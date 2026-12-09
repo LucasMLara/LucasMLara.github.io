@@ -911,6 +911,49 @@
       font-size: 14px; color: var(--text); transition: color 0.4s;
     }
 
+    /* formulário */
+    .ct-form { display: flex; flex-direction: column; gap: 16px; }
+    .ct-field { display: flex; flex-direction: column; gap: 7px; }
+    .ct-field label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+    .ct-field input, .ct-field textarea {
+      font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; outline: none; resize: vertical;
+      transition: border-color 0.2s, background 0.4s;
+    }
+    [data-theme="light"] .ct-field input, [data-theme="light"] .ct-field textarea { background: #fff; }
+    .ct-field input:focus, .ct-field textarea:focus { border-color: var(--accent); }
+    .ct-field textarea::placeholder { color: var(--muted); opacity: 0.7; }
+    .ct-field [aria-invalid="true"] { border-color: #E5534B; }
+    .ct-erro { font-size: 12px; color: #E5534B; }
+    .ct-erro[hidden] { display: none; }
+    .ct-submit { align-self: flex-start; border: none; cursor: pointer; }
+    .ct-hint { font-size: 11px; color: var(--muted); }
+
+    /* prévia da mensagem como código */
+    .contact-right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .ct-preview {
+      background: #05070D; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    [data-theme="light"] .ct-preview { background: #fff; }
+    .ct-preview-bar {
+      display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+      border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted);
+    }
+    .ct-code {
+      margin: 0; padding: 18px; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.75;
+      color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .tk-k { color: #C678DD; }
+    .tk-v { color: var(--text); }
+    .tk-p { color: var(--accent2); }
+    .tk-s { color: #28C864; }
+    .tk-f { color: #E5C07B; }
+    [data-theme="light"] .tk-k { color: #8A2BB5; }
+    [data-theme="light"] .tk-p { color: var(--accent); }
+    [data-theme="light"] .tk-s { color: #1A8A47; }
+    [data-theme="light"] .tk-f { color: #9A6B00; }
+
     /* ══ FOOTER ══ */
     footer {
       background: var(--surface);

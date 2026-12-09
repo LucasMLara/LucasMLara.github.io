@@ -18,6 +18,10 @@ function setLang(lang) {
   btn.textContent = lang === 'pt' ? '🇧🇷 PT' : '🇺🇸 EN';
   btn.setAttribute('aria-label', lang === 'pt' ? 'Switch to English' : 'Mudar para Português');
   document.querySelectorAll('.stat-num').forEach((el) => renderStat(el));
+  // placeholders com versão PT/EN (data-ph-pt / data-ph-en)
+  document.querySelectorAll('[data-ph-pt]').forEach((el) => {
+    el.setAttribute('placeholder', lang === 'en' ? el.dataset.phEn : el.dataset.phPt);
+  });
 }
 
 /* números da seção Sobre — formata no idioma ativo (2,5 / 2.5) */
@@ -444,12 +448,6 @@ document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.st
   const reduzMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const usadas = () => Number(sessionStorage.getItem(CHAVE_SESSAO) || 0);
 
-  function atualizarPlaceholder() {
-    input.placeholder = input.dataset[idioma() === 'en' ? 'phEn' : 'phPt'];
-  }
-  atualizarPlaceholder();
-  new MutationObserver(atualizarPlaceholder).observe(html, { attributes: true, attributeFilter: ['data-lang'] });
-
   input.addEventListener('input', () => {
     contador.textContent = `${input.value.length}/${MAX_CARACTERES}`;
   });
@@ -567,5 +565,54 @@ document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.st
     chip.addEventListener('click', () => {
       perguntar(chip.dataset[idioma() === 'en' ? 'qEn' : 'qPt']);
     });
+  });
+})();
+
+/* 10. CONTATO — prévia ao vivo como objeto JS e envio via mailto (sem backend) */
+(() => {
+  const form = document.getElementById('ctForm');
+  if (!form) return;
+  const campos = {
+    nome: document.getElementById('ctNome'),
+    email: document.getElementById('ctEmail'),
+    texto: document.getElementById('ctTexto'),
+  };
+  const previa = {
+    nome: document.getElementById('pvNome'),
+    email: document.getElementById('pvEmail'),
+    texto: document.getElementById('pvTexto'),
+  };
+  const erro = document.getElementById('ctErro');
+  const DESTINO = 'lucasml@live.com';
+  const ASSUNTO = 'Contato via lucaslara.dev';
+  const mensagensErro = {
+    pt: { nome: 'Preencha o seu nome.', email: 'Informe um e-mail válido.', texto: 'Conte qual é a vaga ou o projeto.' },
+    en: { nome: 'Please enter your name.', email: 'Please enter a valid email.', texto: 'Tell me about the role or project.' },
+  };
+
+  // a prévia mostra o valor como string JS (aspas e quebras de linha escapadas)
+  const comoString = (valor) => JSON.stringify(valor.length > 400 ? `${valor.slice(0, 400)}…` : valor);
+  Object.keys(campos).forEach((chave) => {
+    campos[chave].addEventListener('input', () => {
+      previa[chave].textContent = comoString(campos[chave].value);
+      campos[chave].removeAttribute('aria-invalid');
+      erro.hidden = true;
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lang = html.getAttribute('data-lang') === 'en' ? 'en' : 'pt';
+    const invalido = Object.keys(campos).find((chave) => !campos[chave].checkValidity()
+      || !campos[chave].value.trim());
+    if (invalido) {
+      campos[invalido].setAttribute('aria-invalid', 'true');
+      erro.textContent = mensagensErro[lang][invalido];
+      erro.hidden = false;
+      campos[invalido].focus();
+      return;
+    }
+    const corpo = `Nome: ${campos.nome.value.trim()}\nE-mail: ${campos.email.value.trim()}\n\n${campos.texto.value.trim()}`;
+    window.location.href = `mailto:${DESTINO}?subject=${encodeURIComponent(ASSUNTO)}&body=${encodeURIComponent(corpo)}`;
   });
 })();
