@@ -69,14 +69,14 @@ test('erro 429 mostra mensagem amigável e libera o campo', async ({ page }) => 
   await expect(page.locator('#agSend')).toBeEnabled();
 });
 
-test('limite de 20 perguntas por sessão é aplicado no navegador', async ({ page }) => {
+test('limite de 6 perguntas por sessão é aplicado no navegador', async ({ page }) => {
   let chamadas = 0;
   await page.route(ENDPOINT, (route) => { chamadas += 1; return route.fulfill({ json: { resposta: 'ok' } }); });
-  await page.evaluate(() => sessionStorage.setItem('agentePerguntas', '20'));
+  await page.evaluate(() => sessionStorage.setItem('agentePerguntas', '6'));
 
   await page.fill('#agInput', 'mais uma');
   await page.press('#agInput', 'Enter');
 
-  await expect(page.locator('.ag-line--erro').last()).toContainText('limite de 20 perguntas');
+  await expect(page.locator('.ag-line--erro').last()).toContainText('limite de 6 perguntas');
   expect(chamadas).toBe(0); // nem chegou a chamar a function
 });

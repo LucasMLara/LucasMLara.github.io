@@ -17,7 +17,7 @@ const API_VERSION = '2026-10-21';
 const MAX_TOKENS = 400;
 const MAX_CARACTERES = 500;
 const MAX_TURNOS = 10; // 10 perguntas + 10 respostas
-const LIMITE_IP = { pedidos: 30, janelaMs: 10 * 60 * 1000 };
+const LIMITE_IP = { pedidos: 12, janelaMs: 60 * 60 * 1000 }; // 12 perguntas por hora por IP
 const MARCA_CONTRATAR = '[[CONTRATAR]]';
 
 // limite simples por IP: vale por instância aquecida da function (melhor esforço)

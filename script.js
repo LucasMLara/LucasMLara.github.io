@@ -452,7 +452,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
 /* 9. PERGUNTE AO MEU AGENTE — terminal que conversa com netlify/functions/agente.mjs.
    A chave da API fica só na function. Limites no cliente: 500 caracteres por mensagem,
-   10 turnos de histórico e 20 perguntas por sessão (sessionStorage). */
+   10 turnos de histórico e MAX_SESSAO perguntas por sessão (sessionStorage). */
 (() => {
   const form = document.getElementById('agForm');
   if (!form) return;
@@ -466,19 +466,19 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const ENDPOINT = '/.netlify/functions/agente';
   const MAX_CARACTERES = 500;
   const MAX_TURNOS = 10;
-  const MAX_SESSAO = 20;
+  const MAX_SESSAO = 6; // perguntas por sessão do navegador; mude aqui e no aviso do index.html
   const CHAVE_SESSAO = 'agentePerguntas';
   const historico = [];
   let ocupado = false;
 
   const textos = {
     pt: {
-      limiteSessao: 'Você chegou ao limite de 20 perguntas nesta sessão. Para continuar, fala direto com o Lucas: lucasml@live.com.',
+      limiteSessao: `Você chegou ao limite de ${MAX_SESSAO} perguntas nesta sessão. Para continuar, fala direto com o Lucas: lucasml@live.com.`,
       erro: 'Não consegui responder agora. Fala direto com o Lucas: lucasml@live.com.',
       longa: `A pergunta passou de ${MAX_CARACTERES} caracteres. Pode resumir?`,
     },
     en: {
-      limiteSessao: "You've reached the limit of 20 questions for this session. "
+      limiteSessao: `You've reached the limit of ${MAX_SESSAO} questions for this session. `
         + 'To keep talking, reach Lucas directly: lucasml@live.com.',
       erro: "I couldn't answer right now. Please reach Lucas directly: lucasml@live.com.",
       longa: `Your question is over ${MAX_CARACTERES} characters. Could you shorten it?`,
