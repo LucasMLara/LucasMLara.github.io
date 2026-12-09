@@ -26,6 +26,16 @@
         {
             "files": ["hero-webgl.js"],
             "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" }
+        },
+        {
+            "files": ["netlify/functions/*.mjs"],
+            "env": { "browser": false, "node": true },
+            "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" },
+            "rules": {
+                "no-console": "off",
+                "import/extensions": "off",
+                "import/no-unresolved": "off"
+            }
         }
     ],
     "rules": {

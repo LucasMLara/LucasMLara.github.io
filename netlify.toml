@@ -2,6 +2,18 @@
   publish = "."
   functions = "netlify/functions"
 
+# base de conhecimento do agente: vai junto com a function (lida em runtime)
+[functions]
+  included_files = ["netlify/functions/agente/conhecimento.md"]
+
+# o código-fonte das functions e a base de conhecimento não são servidos como estático
+# (o endpoint da function é /.netlify/functions/agente, com ponto, e não é afetado)
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+
 # Arquivos de trabalho e de desenvolvimento que ficam no repo mas não devem ir ao ar.
 # force = true faz a regra valer mesmo com o arquivo existindo no deploy.
 

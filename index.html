@@ -155,6 +155,7 @@
     <li><a href="#bio"><span class="pt">Sobre</span><span class="en">About</span></a></li>
     <li><a href="#projects"><span class="pt">Projetos</span><span class="en">Projects</span></a></li>
     <li><a href="#experience"><span class="pt">Experiência</span><span class="en">Experience</span></a></li>
+    <li><a href="#agente"><span class="pt">Agente</span><span class="en">Agent</span></a></li>
     <li><a href="#contact"><span class="pt">Contato</span><span class="en">Contact</span></a></li>
     <!-- <li><a href="/encurtador/"><span class="pt">ByLink</span><span class="en">ByLink</span></a></li> -->
   </ul>
@@ -172,6 +173,7 @@
   <a href="#bio" onclick="toggleMenu()"><span class="pt">Sobre</span><span class="en">About</span></a>
   <a href="#projects" onclick="toggleMenu()"><span class="pt">Projetos</span><span class="en">Projects</span></a>
   <a href="#experience" onclick="toggleMenu()"><span class="pt">Experiência</span><span class="en">Experience</span></a>
+  <a href="#agente" onclick="toggleMenu()"><span class="pt">Agente</span><span class="en">Agent</span></a>
   <a href="#contact" onclick="toggleMenu()"><span class="pt">Contato</span><span class="en">Contact</span></a>
   <a href="/encurtador/" onclick="toggleMenu()"><span class="pt">ByLink</span><span class="en">ByLink</span></a>
 </nav>
@@ -741,6 +743,89 @@
         <div class="xp-edu-sub">63/100</div>
       </li>
     </ul>
+
+  </div>
+</section>
+
+<!-- ══ AGENTE ══ -->
+<section id="agente">
+  <div class="ag-inner">
+
+    <div class="ag-header">
+      <div class="about-label" style="margin-bottom:12px;">
+        <span class="pt">// pergunte ao meu agente</span>
+        <span class="en">// ask my agent</span>
+      </div>
+      <h2 class="services-heading">
+        <span class="pt">Pergunte ao <em>meu agente.</em></span>
+        <!-- EN-REVISAR -->
+        <span class="en">Ask <em>my agent.</em></span>
+      </h2>
+      <p class="ag-desc">
+        <span class="pt">Um agente de IA que responde com base no meu currículo e nos meus projetos. Pergunte o que você perguntaria numa primeira conversa.</span>
+        <!-- EN-REVISAR -->
+        <span class="en">An AI agent that answers from my résumé and my projects. Ask what you'd ask in a first call.</span>
+      </p>
+    </div>
+
+    <div class="ag-term">
+      <div class="ag-bar" aria-hidden="true">
+        <span class="ag-dots"><i></i><i></i><i></i></span>
+        <span class="ag-host">agente@lucaslara.dev</span>
+        <span class="ag-status"><span class="ag-led"></span>claude</span>
+      </div>
+
+      <div class="ag-log" id="agLog" role="log" aria-live="polite" aria-label="Conversa com o agente">
+        <p class="ag-line ag-line--bot">
+          <span class="ag-who">agente&gt;</span>
+          <span class="pt">Oi! Sou o agente do Lucas. Pergunte sobre experiência, projetos ou disponibilidade.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">Hi! I'm Lucas's agent. Ask me about his experience, projects or availability.</span>
+        </p>
+      </div>
+
+      <div class="ag-chips" id="agChips">
+        <button type="button" class="ag-chip"
+          data-q-pt="O que você já construiu com IA?" data-q-en="What have you built with AI?">
+          <span class="pt">O que você já construiu com IA?</span><span class="en">What have you built with AI?</span>
+        </button>
+        <button type="button" class="ag-chip"
+          data-q-pt="Qual sua experiência com React?" data-q-en="What's your experience with React?">
+          <span class="pt">Qual sua experiência com React?</span><span class="en">What's your experience with React?</span>
+        </button>
+        <!-- EN-REVISAR (3 perguntas) -->
+        <button type="button" class="ag-chip"
+          data-q-pt="Você está disponível? CLT ou PJ?" data-q-en="Are you available? Full-time or contract?">
+          <span class="pt">Você está disponível? CLT ou PJ?</span><span class="en">Are you available? Full-time or contract?</span>
+        </button>
+      </div>
+
+      <div class="ag-cta" id="agCta" hidden>
+        <a href="curriculo-lucas-lara.pdf" download class="ag-cta-btn pt">↓ Baixar currículo</a>
+        <a href="curriculo-lucas-lara-en.pdf" download class="ag-cta-btn en">↓ Download résumé</a>
+        <a href="https://linkedin.com/in/lucasmlara" target="_blank" rel="noopener noreferrer" class="ag-cta-btn">LinkedIn ↗</a>
+        <a href="mailto:lucasml@live.com" class="ag-cta-btn">lucasml@live.com</a>
+      </div>
+
+      <form class="ag-form" id="agForm" autocomplete="off">
+        <label for="agInput" class="ag-prompt">
+          <span aria-hidden="true">$</span>
+          <span class="sr-only"><span class="pt">Sua pergunta</span><span class="en">Your question</span></span>
+        </label>
+        <input id="agInput" name="pergunta" type="text" maxlength="500"
+          data-ph-pt="digite sua pergunta…" data-ph-en="type your question…" placeholder="digite sua pergunta…" />
+        <span class="ag-count" id="agCount" aria-hidden="true">0/500</span>
+        <button type="submit" class="ag-send" id="agSend">
+          <span class="pt">enviar</span><span class="en">send</span>
+        </button>
+      </form>
+
+      <p class="ag-note">
+        <span class="pt">Respostas geradas por IA a partir do meu currículo; podem conter erros. Até 20 perguntas por sessão.</span>
+        <!-- EN-REVISAR -->
+        <span class="en">AI-generated answers based on my résumé; they may contain mistakes. Up to 20 questions per session.</span>
+      </p>
+    </div>
 
   </div>
 </section>

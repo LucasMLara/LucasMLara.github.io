@@ -405,3 +405,167 @@ document.querySelectorAll('a, button, summary, .proj-card').forEach((el) => {
 
 document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
 document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '0.6'; });
+
+/* 9. PERGUNTE AO MEU AGENTE — terminal que conversa com netlify/functions/agente.mjs.
+   A chave da API fica só na function. Limites no cliente: 500 caracteres por mensagem,
+   10 turnos de histórico e 20 perguntas por sessão (sessionStorage). */
+(() => {
+  const form = document.getElementById('agForm');
+  if (!form) return;
+  const log = document.getElementById('agLog');
+  const input = document.getElementById('agInput');
+  const contador = document.getElementById('agCount');
+  const enviar = document.getElementById('agSend');
+  const chips = document.querySelectorAll('.ag-chip');
+  const cta = document.getElementById('agCta');
+
+  const ENDPOINT = '/.netlify/functions/agente';
+  const MAX_CARACTERES = 500;
+  const MAX_TURNOS = 10;
+  const MAX_SESSAO = 20;
+  const CHAVE_SESSAO = 'agentePerguntas';
+  const historico = [];
+  let ocupado = false;
+
+  const textos = {
+    pt: {
+      limiteSessao: 'Você chegou ao limite de 20 perguntas nesta sessão. Para continuar, fala direto com o Lucas: lucasml@live.com.',
+      erro: 'Não consegui responder agora. Fala direto com o Lucas: lucasml@live.com.',
+      longa: `A pergunta passou de ${MAX_CARACTERES} caracteres. Pode resumir?`,
+    },
+    en: {
+      limiteSessao: "You've reached the limit of 20 questions for this session. "
+        + 'To keep talking, reach Lucas directly: lucasml@live.com.',
+      erro: "I couldn't answer right now. Please reach Lucas directly: lucasml@live.com.",
+      longa: `Your question is over ${MAX_CARACTERES} characters. Could you shorten it?`,
+    },
+  };
+  const idioma = () => (html.getAttribute('data-lang') === 'en' ? 'en' : 'pt');
+  const reduzMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const usadas = () => Number(sessionStorage.getItem(CHAVE_SESSAO) || 0);
+
+  function atualizarPlaceholder() {
+    input.placeholder = input.dataset[idioma() === 'en' ? 'phEn' : 'phPt'];
+  }
+  atualizarPlaceholder();
+  new MutationObserver(atualizarPlaceholder).observe(html, { attributes: true, attributeFilter: ['data-lang'] });
+
+  input.addEventListener('input', () => {
+    contador.textContent = `${input.value.length}/${MAX_CARACTERES}`;
+  });
+
+  function linha(tipo, quem) {
+    const p = document.createElement('p');
+    p.className = `ag-line ag-line--${tipo}`;
+    const who = document.createElement('span');
+    who.className = 'ag-who';
+    who.textContent = quem;
+    p.appendChild(who);
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+
+  function travar(sim) {
+    ocupado = sim;
+    enviar.disabled = sim;
+    chips.forEach((el) => { el.disabled = sim; });
+    log.setAttribute('aria-busy', sim ? 'true' : 'false');
+  }
+
+  // digitação: o texto completo vai para leitores de tela de uma vez; a animação é só visual
+  function escrever(p, texto) {
+    const leitura = document.createElement('span');
+    leitura.className = 'sr-only';
+    leitura.textContent = texto;
+    p.appendChild(leitura);
+    const visivel = document.createElement('span');
+    visivel.setAttribute('aria-hidden', 'true');
+    p.appendChild(visivel);
+    if (reduzMovimento()) {
+      visivel.textContent = texto;
+      return Promise.resolve();
+    }
+    const caret = document.createElement('span');
+    caret.className = 'ag-caret';
+    p.appendChild(caret);
+    return new Promise((resolve) => {
+      let i = 0;
+      // respostas longas digitam mais rápido
+      const passo = Math.max(1, Math.ceil(texto.length / 220));
+      const timer = setInterval(() => {
+        i = Math.min(texto.length, i + passo);
+        visivel.textContent = texto.slice(0, i);
+        log.scrollTop = log.scrollHeight;
+        if (i >= texto.length) {
+          clearInterval(timer);
+          caret.remove();
+          resolve();
+        }
+      }, 14);
+    });
+  }
+
+  async function perguntar(pergunta) {
+    const t = textos[idioma()];
+    const texto = pergunta.trim();
+    if (!texto || ocupado) return;
+    if (texto.length > MAX_CARACTERES) {
+      escrever(linha('erro', 'agente>'), t.longa);
+      return;
+    }
+    if (usadas() >= MAX_SESSAO) {
+      escrever(linha('erro', 'agente>'), t.limiteSessao);
+      return;
+    }
+
+    const userLine = linha('user', 'você>');
+    userLine.appendChild(document.createTextNode(texto));
+    input.value = '';
+    contador.textContent = `0/${MAX_CARACTERES}`;
+    sessionStorage.setItem(CHAVE_SESSAO, String(usadas() + 1));
+    travar(true);
+
+    const resposta = linha('bot', 'agente>');
+    const pensando = document.createElement('span');
+    pensando.className = 'ag-caret';
+    resposta.appendChild(pensando);
+
+    const mensagens = [...historico, { role: 'user', content: texto }].slice(-MAX_TURNOS * 2);
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ lang: idioma(), mensagens }),
+      });
+      const dados = await r.json().catch(() => ({}));
+      pensando.remove();
+      if (!r.ok || !dados.resposta) {
+        resposta.className = 'ag-line ag-line--erro';
+        await escrever(resposta, dados.erro || t.erro);
+        return;
+      }
+      historico.push({ role: 'user', content: texto }, { role: 'assistant', content: dados.resposta });
+      if (historico.length > MAX_TURNOS * 2) historico.splice(0, historico.length - MAX_TURNOS * 2);
+      await escrever(resposta, dados.resposta);
+      if (dados.contratar) cta.hidden = false;
+    } catch (e) {
+      pensando.remove();
+      resposta.className = 'ag-line ag-line--erro';
+      await escrever(resposta, t.erro);
+    } finally {
+      travar(false);
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    perguntar(input.value);
+  });
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      perguntar(chip.dataset[idioma() === 'en' ? 'qEn' : 'qPt']);
+    });
+  });
+})();
