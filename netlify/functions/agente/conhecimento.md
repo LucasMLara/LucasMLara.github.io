@@ -16,7 +16,7 @@ Não publicar: este arquivo fica dentro da function e é bloqueado no deploy pel
 - Fora do código: pai, gamer, mora em Serra/ES.
 
 ## Resumo
-Desenvolvedor Full Stack com 5 anos de experiência em aplicações web com React, Next.js e TypeScript, e atuação recente em back-end Node.js, integração com LLMs e automação de processos. Por 3 anos foi o único engenheiro front-end da Pentago Brasil, responsável pela arquitetura de uma plataforma de gestão de editais.
+Desenvolvedor Full Stack com 5 anos de experiência em aplicações web com React, Next.js e TypeScript, e atuação recente em back-end Node.js, integração com LLMs e automação de processos. Por 3 anos conduziu com autonomia, de ponta a ponta, o front-end da Pentago Brasil: definiu a arquitetura de uma plataforma de gestão de editais e os padrões de código, e entregou todas as interfaces.
 Em 2026 criou sozinho o Beaufy, um SaaS multi-tenant com atendente virtual de IA no WhatsApp, colocado em produção em cerca de 2,5 meses. Também entregou uma automação com IA que transforma PDFs de processos judiciais em planilha de controle para um escritório de advocacia.
 Usa IA para acelerar o desenvolvimento e mantém a responsabilidade pelas decisões de arquitetura, segurança, regras de negócio e qualidade do código.
 Agora está se aprofundando em engenharia de IA (Python, RAG e agentes) e procura um time onde possa construir produto com IA de verdade.
@@ -79,7 +79,7 @@ Tecnologias do período: React, Next.js, TypeScript, Tailwind CSS, Node.js, Hono
 
 ### Desenvolvedor Front-end — Pentago Brasil · Espírito Santo · 03/2023 – 02/2026
 Plataforma web de gestão de editais que mostra a cada empresa apenas as oportunidades compatíveis com a sua documentação.
-- Único engenheiro front-end durante 3 anos, responsável pela arquitetura, pelos padrões de código e pela entrega de todas as interfaces da plataforma.
+- Conduziu o front-end com autonomia durante 3 anos, de ponta a ponta: arquitetura, padrões de código e entrega de todas as interfaces da plataforma.
 - Definiu a arquitetura front-end em Next.js e TypeScript, com estado global em Zustand, e criou uma biblioteca de componentes reutilizáveis com Tailwind CSS.
 - Formulários complexos com validação (React Hook Form e Zod) e fluxos de upload e download de documentos integrados a APIs REST.
 - Integrou sistemas internos a formulários web, permitindo que o público externo, além dos colaboradores, se inscrevesse em eventos do Sebrae/ES.
