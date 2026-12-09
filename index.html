@@ -55,6 +55,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <!-- sem JavaScript: a splash nunca sairia e o scroll ficaria travado -->
+  <noscript>
+    <style>
+      #splash { display: none !important; }
+      body.no-scroll { overflow: auto !important; }
+    </style>
+  </noscript>
 </head>
 <body class="no-scroll">
 
@@ -1104,6 +1111,16 @@
   </div>
 </dialog>
 
+<script>
+  // Rede de segurança independente do script.js: se ele falhar (404, erro, CDN fora),
+  // a splash não pode cobrir a página para sempre nem travar o scroll.
+  setTimeout(function () {
+    if (window.splashDone) return;
+    var splash = document.getElementById('splash');
+    if (splash) splash.remove();
+    document.body.classList.remove('no-scroll', 'splash-active');
+  }, 9000);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>

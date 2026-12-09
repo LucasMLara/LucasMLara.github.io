@@ -50,8 +50,9 @@ async function resolver(urlPath) {
 createServer(async (req, res) => {
   const arquivo = await resolver(req.url);
   if (!arquivo || !(await existe(arquivo))) {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('404');
+    // como o Netlify: caminho inexistente recebe a 404.html do site, com status 404
+    res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(await readFile(path.join(RAIZ, '404.html')));
     return;
   }
   const corpo = await readFile(arquivo);

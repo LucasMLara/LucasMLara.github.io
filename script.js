@@ -724,7 +724,18 @@ document.querySelectorAll('.cv-tab').forEach((aba) => {
    e volta para quem abriu. Abre por [data-abrir-cv] e pelo link direto #curriculo. */
 (() => {
   const modal = document.getElementById('cvModal');
-  if (!modal || typeof modal.showModal !== 'function') return;
+  if (!modal) return;
+  // navegador sem <dialog>: os botões abrem o PDF do idioma ativo em nova aba
+  if (typeof modal.showModal !== 'function') {
+    document.querySelectorAll('[data-abrir-cv]').forEach((gatilho) => {
+      gatilho.addEventListener('click', (e) => {
+        e.preventDefault();
+        const en = html.getAttribute('data-lang') === 'en';
+        window.open(en ? 'curriculo-lucas-lara-en.pdf' : 'curriculo-lucas-lara.pdf', '_blank', 'noopener');
+      });
+    });
+    return;
+  }
 
   const abrir = () => {
     if (modal.open) return;

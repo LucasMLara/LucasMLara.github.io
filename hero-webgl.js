@@ -386,6 +386,22 @@ async function iniciar() {
   const dpr = Math.min(window.devicePixelRatio || 1, CONFIG.dprMax);
   renderer.setPixelRatio(dpr);
 
+  // ── falha depois de começar (shader que não compila, GPU que perde o contexto,
+  //    erro no render): desliga a cena, solta o pin e devolve a foto estática ──
+  let falhou = false;
+  let gatilhoScroll = null;
+  const desistir = (motivoFalha) => {
+    if (falhou) return;
+    falhou = true;
+    if (gatilhoScroll) gatilhoScroll.kill(true);
+    hero.style.removeProperty('--hero-saida');
+    hero.classList.remove('hero-saindo');
+    usarFallback(motivoFalha);
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  renderer.debug.onShaderError = () => desistir('shader-nao-compilou');
+  canvas.addEventListener('webglcontextlost', () => desistir('contexto-webgl-perdido'));
+
   const cena = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 10000);
   const grupo = new THREE.Group();
@@ -528,7 +544,7 @@ async function iniciar() {
   const ligarScroll = () => {
     const ST = window.ScrollTrigger;
     if (!ST) return;
-    ST.create(mobile
+    gatilhoScroll = ST.create(mobile
       ? {
         // mobile: o scan acompanha o próprio retrato subindo até a barra de navegação
         // (offsetTop ignora scroll e transforms; valores absolutos evitam erro no refresh)
@@ -564,7 +580,7 @@ async function iniciar() {
   window.heroStatus.fps = fps;
 
   function quadro(agora) {
-    if (!visivel || document.hidden) {
+    if (falhou || !visivel || document.hidden) {
       rodando = false;
       return;
     }
@@ -610,7 +626,12 @@ async function iniciar() {
       scanPct.textContent = String(Math.round(s * 100)).padStart(3, '0');
     }
 
-    renderer.render(cena, camera);
+    try {
+      renderer.render(cena, camera);
+    } catch (erro) {
+      desistir('erro-no-render');
+      return;
+    }
     requestAnimationFrame(quadro);
   }
   function retomar() {
@@ -633,6 +654,7 @@ async function iniciar() {
   requestAnimationFrame(() => {
     const ms = performance.now() - inicioMontagem;
     window.heroStatus.primeiroFrameMs = Math.round(ms);
+    if (falhou) return; // shader ou contexto já falharam no primeiro render
     if (ms > CONFIG.limitePrimeiroFrameMs || window.splashDone) {
       renderer.dispose();
       usarFallback(ms > CONFIG.limitePrimeiroFrameMs ? 'primeiro-frame-lento' : 'carregou-tarde');
@@ -649,4 +671,5 @@ async function iniciar() {
   });
 }
 
-iniciar();
+// qualquer erro inesperado na montagem: foto estática e splash liberada
+iniciar().catch(() => usarFallback('erro-inesperado'));

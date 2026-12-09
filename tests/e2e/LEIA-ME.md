@@ -26,6 +26,8 @@ O `playwright.config.mjs` sobe sozinho um servidor estático (`tests/e2e/servido
 | `agente.spec.mjs` | resposta, CTA de contratação, histórico, 429, limite de sessão | `page.route` + `route.fulfill` (mock de API) |
 | `contato.spec.mjs` | validação, foco, prévia escapada | `toBeFocused`, `toHaveAttribute`, `toHaveText` |
 | `navegacao.spec.mjs` | idioma, tema, Tab, menu mobile | `keyboard.press`, `getByRole`, `test.skip` por projeto |
+| `curriculo.spec.mjs` | modal do currículo: abrir, abas, fechar, link direto | `getByRole('dialog')`, foco que volta, `expect.poll` |
+| `resiliencia.spec.mjs` | site quebrado de propósito: CDN fora, JS desligado, GPU caindo, sem `<dialog>`, 404 | `route.abort()`, `newContext({ javaScriptEnabled: false })`, `WEBGL_lose_context` |
 
 ## Conceitos que aparecem aqui
 

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página não encontrada · lucaslara.dev</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" />
+  <script>
+    // tema e idioma antes do primeiro paint (mesma regra da home; idioma pelo navegador)
+    (function () {
+      var html = document.documentElement;
+      var salvo = localStorage.getItem('theme');
+      var escuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      html.setAttribute('data-theme', salvo || (escuro ? 'dark' : 'light'));
+      if (!/^pt/i.test(navigator.language || 'pt')) { html.setAttribute('data-lang', 'en'); html.setAttribute('lang', 'en'); }
+    }());
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- caminhos absolutos: o Netlify serve esta página em qualquer profundidade de URL -->
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    body.pagina-erro { cursor: auto; min-height: 100vh; display: flex; flex-direction: column; }
+    .pagina-erro a, .pagina-erro button { cursor: pointer !important; }
+    .erro { flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 24px 80px; }
+    .erro-inner { max-width: 640px; width: 100%; }
+    .erro-codigo {
+      font-family: 'Syne', sans-serif; font-weight: 800; line-height: 0.9; letter-spacing: -0.04em;
+      font-size: clamp(96px, 22vw, 200px); color: transparent; -webkit-text-stroke: 2px var(--accent);
+    }
+    .erro-titulo { margin-top: 16px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(24px, 4vw, 34px); color: var(--text); }
+    .erro-texto { margin-top: 14px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+    .erro-terminal {
+      margin-top: 28px; padding: 14px 18px; border-radius: 12px; overflow-wrap: anywhere;
+      font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.8;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .erro-terminal .tk-status { color: #F2A65A; }
+    .erro-links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+    .erro-links a:not(.btn-primary) { font-size: 12px; letter-spacing: 0.06em; color: var(--accent-text); text-decoration: none; }
+    .erro-links a:not(.btn-primary):hover { text-decoration: underline; }
+  </style>
+</head>
+<body class="pagina-erro">
+
+<header class="nav">
+  <a href="/" class="nav-brand">By<span>Lara</span></a>
+</header>
+
+<main class="erro">
+  <div class="erro-inner">
+    <div class="about-label"><span class="pt">// erro 404</span><span class="en">// error 404</span></div>
+    <div class="erro-codigo" aria-hidden="true">404</div>
+    <h1 class="erro-titulo">
+      <span class="pt">Essa página não existe.</span>
+      <!-- EN-REVISAR -->
+      <span class="en">This page doesn't exist.</span>
+    </h1>
+    <p class="erro-texto">
+      <span class="pt">O link pode estar errado ou a página mudou de lugar. Os caminhos abaixo levam ao que costuma ser procurado aqui.</span>
+      <!-- EN-REVISAR -->
+      <span class="en">The link may be wrong, or the page has moved. The links below lead to what people usually look for here.</span>
+    </p>
+    <div class="erro-terminal" aria-hidden="true">
+      GET <span id="caminho">/</span> → <span class="tk-status">404 Not Found</span>
+    </div>
+    <nav class="erro-links" aria-label="Atalhos">
+      <a class="btn-primary" href="/"><span class="pt">Ir para o início</span><span class="en">Go to the homepage</span></a>
+      <a href="/#projects"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+      <a href="/#curriculo"><span class="pt">Currículo</span><span class="en">Résumé</span></a>
+      <a href="/#agente"><span class="pt">Perguntar ao agente</span><span class="en">Ask my agent</span></a>
+      <a href="/#contact"><span class="pt">Contato</span><span class="en">Contact</span></a>
+    </nav>
+  </div>
+</main>
+
+<script>
+  // mostra o caminho pedido no "terminal" (textContent: nada do URL vira HTML)
+  document.getElementById('caminho').textContent = window.location.pathname;
+</script>
+</body>
+</html>
