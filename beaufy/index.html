@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beaufy — case técnico | Lucas Lara</title>
+  <meta name="description" content="Case técnico do Beaufy: SaaS multi-tenant para salões com atendente virtual de IA no WhatsApp. Arquitetura, decisões técnicas e stack." />
+  <meta name="author" content="Lucas Lara" />
+  <link rel="canonical" href="https://www.lucaslara.dev/beaufy/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.lucaslara.dev/beaufy/" />
+  <meta property="og:title" content="Beaufy — case técnico | Lucas Lara" />
+  <meta property="og:description" content="SaaS multi-tenant para salões com atendente virtual de IA no WhatsApp: arquitetura, decisões técnicas e stack." />
+  <meta property="og:image" content="https://www.lucaslara.dev/Images/home.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <script>
+    // tema antes do primeiro paint (mesma regra da home)
+    (function () {
+      var salvo = localStorage.getItem('theme');
+      var escuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', salvo || (escuro ? 'dark' : 'light'));
+    }());
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    /* página de case: cursor nativo (a home usa cursor customizado via JS) */
+    body.page-case { cursor: auto; }
+    .page-case a, .page-case button { cursor: pointer !important; }
+
+    .case { max-width: 960px; margin: 0 auto; padding: 140px 40px 100px; }
+    .case-back { display: inline-block; margin-bottom: 48px; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; }
+    .case-back:hover { color: var(--accent); }
+    .case-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(48px, 9vw, 96px); line-height: 0.95; letter-spacing: -0.03em; color: var(--text); }
+    .case-lead { margin-top: 24px; max-width: 640px; font-size: 15px; line-height: 1.8; color: var(--muted); }
+    .case-meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .case-chip { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); border: 1px solid var(--border); border-radius: 100px; padding: 5px 12px; }
+    .case-chip--live { color: #28C864; border-color: rgba(40,200,100,0.3); background: rgba(40,200,100,0.08); }
+    [data-theme="light"] .case-chip--live { color: #1A8A47; }
+    .case-link { font-size: 12px; color: var(--accent2); text-decoration: none; letter-spacing: 0.06em; }
+    [data-theme="light"] .case-link { color: var(--accent); }
+    .case-link:hover { text-decoration: underline; }
+
+    .case-section { margin-top: 96px; }
+    .case-section h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; color: var(--text); margin: 10px 0 20px; }
+    .case-section p { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 720px; }
+    .case-section p + p { margin-top: 14px; }
+
+    .case-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+    .case-list li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+    .case-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+    .diagram-wrap { margin-top: 12px; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow-x: auto; }
+    [data-theme="light"] .diagram-wrap { background: #fff; }
+    .diagram { display: block; width: 100%; min-width: 640px; height: auto; }
+    .dg-box { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+    .dg-box--key { stroke: var(--accent); }
+    .dg-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; fill: var(--text); }
+    .dg-sub { font-family: 'DM Mono', monospace; font-size: 10.5px; fill: var(--muted); }
+    .dg-group { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--accent); }
+    .dg-line { stroke: var(--accent2); stroke-width: 1.5; fill: none; }
+    [data-theme="light"] .dg-line { stroke: var(--accent); }
+    .dg-head { fill: var(--accent2); }
+    [data-theme="light"] .dg-head { fill: var(--accent); }
+    .diagram-caption { margin-top: 14px; font-size: 12px; color: var(--muted); }
+    [data-lang="pt"] .diagram .en, [data-lang="en"] .diagram .pt { display: none; }
+
+    .decisions { margin-top: 12px; display: grid; gap: 14px; }
+    .decision { padding: 24px 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    [data-theme="light"] .decision { background: #fff; }
+    .decision h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; color: var(--text); margin-bottom: 8px; }
+    .decision p { font-size: 13px; }
+    .decision code { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+
+    .case-cta { margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+    .case-cta p { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 22px; color: var(--text); }
+
+    @media (max-width: 768px) {
+      .case { padding: 110px 24px 72px; }
+      .case-section { margin-top: 72px; }
+      .case-list { grid-template-columns: 1fr; }
+      .diagram-wrap { padding: 18px; }
+    }
+  </style>
+</head>
+<body class="page-case">
+
+<a href="#conteudo" class="skip-link">Skip to content</a>
+
+<header class="nav">
+  <a href="/" class="nav-brand">By<span>Lara</span></a>
+  <div class="nav-controls">
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="🇧🇷 PT, switch to English">🇧🇷 PT</button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+  </div>
+</header>
+
+<main class="case" id="conteudo">
+
+  <a href="/#projects" class="case-back"><span class="pt">← voltar para os projetos</span><span class="en">← back to projects</span></a>
+
+  <div class="about-label"><span class="pt">// case técnico</span><span class="en">// technical case</span></div>
+  <h1 class="case-title">Beaufy</h1>
+  <p class="case-lead">
+    <span class="pt">SaaS multi-tenant de gestão para salões, com atendente virtual de IA no WhatsApp. Concebi, arquitetei e coloquei em produção sozinho, em cerca de 2,5 meses.</span>
+    <!-- EN-REVISAR -->
+    <span class="en">A multi-tenant management SaaS for salons, with an AI receptionist on WhatsApp. I designed, architected and shipped it to production on my own, in about 2.5 months.</span>
+  </p>
+  <div class="case-meta">
+    <span class="case-chip case-chip--live"><span class="pt">● no ar</span><span class="en">● live</span></span>
+    <span class="case-chip">SaaS · multi-tenant</span>
+    <span class="case-chip">2026</span>
+    <a class="case-link" href="https://beaufy.com.br" target="_blank" rel="noopener noreferrer">beaufy.com.br ↗</a>
+  </div>
+
+  <!-- PROBLEMA -->
+  <section class="case-section" aria-labelledby="t-problema">
+    <div class="about-label"><span class="pt">// o problema</span><span class="en">// the problem</span></div>
+    <h2 id="t-problema"><span class="pt">Gestão e atendimento num lugar só.</span><span class="en">Management and customer service in one place.</span></h2>
+    <p>
+      <span class="pt">Um salão precisa de agenda, serviços, profissionais, estoque, financeiro, comissões e assinatura, e de alguém respondendo o WhatsApp para marcar e lembrar horários. O Beaufy junta a gestão num SaaS multi-tenant e coloca uma atendente virtual de IA no WhatsApp para automatizar atendimento, agendamentos e lembretes.</span>
+      <!-- EN-REVISAR -->
+      <span class="en">A salon needs scheduling, services, staff, inventory, finances, commissions and subscriptions, plus someone answering WhatsApp to book and remind clients of appointments. Beaufy brings the management side into a multi-tenant SaaS and puts an AI receptionist on WhatsApp to automate customer service, bookings and reminders.</span>
+    </p>
+    <ul class="case-list">
+      <li><span class="pt">Agenda, serviços, profissionais, estoque, financeiro e assinaturas</span><span class="en">Scheduling, services, staff, inventory, finances and subscriptions</span></li>
+      <li><span class="pt">Motor de comissões em cascata</span><span class="en">Cascading commission engine</span></li>
+      <li><span class="pt">Fila por ordem de chegada com QR code e aviso por WhatsApp</span><span class="en">Walk-in queue with QR code and WhatsApp notifications</span></li>
+      <li><span class="pt">Programa de cupons e afiliados</span><span class="en">Coupon and affiliate program</span></li>
+      <li><span class="pt">Atendente virtual de IA no WhatsApp</span><span class="en">AI receptionist on WhatsApp</span></li>
+      <li><span class="pt">Interface em português e inglês (i18n)</span><span class="en">Portuguese and English interface (i18n)</span></li>
+    </ul>
+  </section>
+
+  <!-- ARQUITETURA -->
+  <section class="case-section" aria-labelledby="t-arq">
+    <div class="about-label"><span class="pt">// arquitetura</span><span class="en">// architecture</span></div>
+    <h2 id="t-arq"><span class="pt">Duas peças, um produto.</span><span class="en">Two pieces, one product.</span></h2>
+    <div class="diagram-wrap">
+      <svg class="diagram" viewBox="0 0 760 300" role="img" aria-labelledby="dg-title dg-desc">
+        <title id="dg-title">Arquitetura do Beaufy</title>
+        <desc id="dg-desc">Produto: Next.js chama a API em Hono, que acessa PostgreSQL no Supabase com Row Level Security e JWT customizado. Atendente: Evolution API, n8n, Claude e Redis conectados em sequência, nos dois sentidos.</desc>
+        <defs>
+          <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="dg-head" />
+          </marker>
+        </defs>
+
+        <text x="20" y="24" class="dg-group pt">// produto</text>
+        <text x="20" y="24" class="dg-group en">// product</text>
+
+        <rect x="20" y="40" width="200" height="78" rx="12" class="dg-box" />
+        <text x="38" y="70" class="dg-name">Next.js 15</text>
+        <text x="38" y="92" class="dg-sub">TypeScript · Tailwind</text>
+        <text x="38" y="107" class="dg-sub">shadcn/ui</text>
+
+        <rect x="280" y="40" width="200" height="78" rx="12" class="dg-box" />
+        <text x="298" y="70" class="dg-name">Hono API</text>
+        <text x="298" y="92" class="dg-sub">Node.js · Drizzle ORM</text>
+
+        <rect x="540" y="40" width="200" height="78" rx="12" class="dg-box dg-box--key" />
+        <text x="558" y="70" class="dg-name">PostgreSQL</text>
+        <text x="558" y="92" class="dg-sub">Supabase · RLS</text>
+        <text x="558" y="107" class="dg-sub pt">+ JWT customizado</text>
+        <text x="558" y="107" class="dg-sub en">+ custom JWT</text>
+
+        <line x1="222" y1="79" x2="276" y2="79" class="dg-line" marker-end="url(#seta)" />
+        <line x1="482" y1="79" x2="536" y2="79" class="dg-line" marker-end="url(#seta)" />
+
+        <text x="20" y="194" class="dg-group pt">// atendente virtual no WhatsApp</text>
+        <text x="20" y="194" class="dg-group en">// AI receptionist on WhatsApp</text>
+
+        <rect x="20" y="210" width="160" height="78" rx="12" class="dg-box" />
+        <text x="36" y="240" class="dg-name">Evolution API</text>
+        <text x="36" y="262" class="dg-sub">WhatsApp</text>
+
+        <rect x="213" y="210" width="160" height="78" rx="12" class="dg-box dg-box--key" />
+        <text x="229" y="240" class="dg-name">n8n</text>
+        <text x="229" y="262" class="dg-sub">workflows</text>
+
+        <rect x="406" y="210" width="160" height="78" rx="12" class="dg-box" />
+        <text x="422" y="240" class="dg-name">Claude</text>
+        <text x="422" y="262" class="dg-sub">LLM</text>
+
+        <rect x="599" y="210" width="141" height="78" rx="12" class="dg-box" />
+        <text x="615" y="240" class="dg-name">Redis</text>
+
+        <line x1="184" y1="249" x2="209" y2="249" class="dg-line" marker-start="url(#seta)" marker-end="url(#seta)" />
+        <line x1="377" y1="249" x2="402" y2="249" class="dg-line" marker-start="url(#seta)" marker-end="url(#seta)" />
+        <line x1="570" y1="249" x2="595" y2="249" class="dg-line" marker-start="url(#seta)" marker-end="url(#seta)" />
+      </svg>
+    </div>
+    <p class="diagram-caption">
+      <span class="pt">Em cima, o produto: front-end em Next.js, API em Hono e dados no Postgres do Supabase, isolados por tenant no JWT, na API e com RLS. Embaixo, a atendente: mensagens chegam pela Evolution API e passam pelos workflows do n8n, que usam o Claude e o Redis.</span>
+      <!-- EN-REVISAR -->
+      <span class="en">Top: the product, with a Next.js front end, a Hono API and data in Supabase Postgres, isolated per tenant in the JWT, in the API and with RLS. Bottom: the receptionist, where messages arrive through Evolution API and go through n8n workflows that use Claude and Redis.</span>
+    </p>
+  </section>
+
+  <!-- DECISÕES -->
+  <section class="case-section" aria-labelledby="t-dec">
+    <div class="about-label"><span class="pt">// decisões técnicas</span><span class="en">// technical decisions</span></div>
+    <h2 id="t-dec"><span class="pt">O que eu escolhi, e por quê.</span><span class="en">What I chose, and why.</span></h2>
+    <div class="decisions">
+      <article class="decision">
+        <h3><span class="pt">Isolamento multi-tenant em camadas</span><span class="en">Layered multi-tenant isolation</span></h3>
+        <p>
+          <span class="pt">Cada salão é um tenant, isolado em três camadas: um hook de access token do Supabase injeta <code>tenant_id</code> e <code>app_role</code> no JWT; a API em Hono valida o token e filtra por tenant em cada query; e o Postgres aplica Row Level Security como rede de segurança, ativada por transação. As exceções que contornam a RLS (rotas de admin e tabelas append-only) são explícitas e confinadas, e um teste no CI impede o acesso de admin de vazar para fora das rotas de admin.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">Each salon is a tenant, isolated in three layers: a Supabase access-token hook puts <code>tenant_id</code> and <code>app_role</code> into the JWT; the Hono API validates the token and filters by tenant in every query; and Postgres enforces Row Level Security as a safety net, switched on per transaction. The exceptions that bypass RLS (admin routes and append-only tables) are explicit and contained, and a CI test keeps admin access from leaking outside the admin routes.</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">Agente de IA como add-on, independente do plano</span><span class="en">AI agent as an add-on, independent of the plan</span></h3>
+        <p>
+          <span class="pt">A atendente virtual é contratada à parte: uma flag própria, independente do plano, que pode ser ligada em qualquer tier. Ligar ou desligar o agente não altera plano nem status da assinatura, e o motor de cobrança não lê essa flag. O toggle sincroniza o n8n primeiro e só grava a flag se o workflow aceitar.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">The AI receptionist is sold separately: its own flag, independent of the plan, available on any tier. Turning the agent on or off never changes the plan or the subscription status, and the billing engine doesn't read that flag. The toggle syncs n8n first and only saves the flag if the workflow accepts the change.</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">Cobrança sem cron</span><span class="en">Billing without a cron job</span></h3>
+        <p>
+          <span class="pt">Não há cron no projeto. O estágio da assinatura (em dia, somente leitura ou bloqueado) é calculado a cada requisição por uma função pura, a partir de <code>trial_ends_at</code> / <code>current_period_end</code> e da hora atual. Leituras sempre passam; escritas fora do prazo recebem 402. O status gravado no banco pode ficar desatualizado sem mudar o resultado, porque quem decide é a data.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">There is no cron job in the project. The subscription stage (current, read-only or blocked) is computed on every request by a pure function, from <code>trial_ends_at</code> / <code>current_period_end</code> and the current time. Reads always go through; writes past the deadline get a 402. The status stored in the database can go stale without changing the outcome, because the date decides.</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">Exportação de dados para a LGPD</span><span class="en">Data export for LGPD</span></h3>
+        <p>
+          <span class="pt">O salão consegue exportar os próprios dados, para atender à LGPD (a lei brasileira de proteção de dados).</span>
+          <!-- EN-REVISAR -->
+          <span class="en">Salons can export their own data, to comply with LGPD (Brazil's data protection law).</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">Onboarding do agente a partir de template</span><span class="en">Agent onboarding from a template</span></h3>
+        <p>
+          <span class="pt">Colocar um salão novo no ar parte de um template versionado de 11 workflows n8n: identidade do agente, FAQ, tenant e telefone do dono entram por placeholders. O import, as credenciais da instância de WhatsApp e os IDs de workflow ainda são preenchidos à mão, seguindo um checklist.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">Onboarding a new salon starts from a versioned template of 11 n8n workflows: the agent's identity, FAQ, tenant and owner phone go in through placeholders. The import, the WhatsApp instance credentials and the workflow IDs are still filled in by hand, following a checklist.</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="case-section" aria-labelledby="t-stack">
+    <div class="about-label">// stack</div>
+    <h2 id="t-stack"><span class="pt">Com o que foi feito.</span><span class="en">What it's built with.</span></h2>
+    <ul class="skills-grid" style="margin-top:8px;">
+      <li class="skill-tag">Next.js 15</li>
+      <li class="skill-tag">TypeScript</li>
+      <li class="skill-tag">Tailwind CSS</li>
+      <li class="skill-tag">shadcn/ui</li>
+      <li class="skill-tag">Node.js</li>
+      <li class="skill-tag">Hono</li>
+      <li class="skill-tag">Drizzle ORM</li>
+      <li class="skill-tag">PostgreSQL</li>
+      <li class="skill-tag">Supabase (Auth, RLS)</li>
+      <li class="skill-tag">Redis</li>
+      <li class="skill-tag">n8n</li>
+      <li class="skill-tag">Evolution API</li>
+      <li class="skill-tag">Claude</li>
+    </ul>
+  </section>
+
+  <!-- APRENDIZADOS -->
+  <section class="case-section" aria-labelledby="t-apr">
+    <div class="about-label"><span class="pt">// aprendizados</span><span class="en">// lessons learned</span></div>
+    <h2 id="t-apr"><span class="pt">O que eu levo daqui.</span><span class="en">What I take away.</span></h2>
+    <div class="decisions">
+      <article class="decision">
+        <h3><span class="pt">Derivar estado em vez de agendar jobs</span><span class="en">Derive state instead of scheduling jobs</span></h3>
+        <p>
+          <span class="pt">Calcular cobrança, cupons e cancelamento a partir de datas eliminou jobs para falhar, monitorar e reprocessar, e deixou a regra testável sem banco. O preço: o status gravado fica desatualizado de propósito, então relatórios e avisos precisam filtrar por data, nunca por status.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">Computing billing, coupons and cancellations from dates removed jobs that could fail, need monitoring or need reprocessing, and made the rules testable without a database. The trade-off: the stored status goes stale on purpose, so reports and notices must filter by date, never by status.</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">RLS é rede de segurança, não o único mecanismo</span><span class="en">RLS is a safety net, not the only mechanism</span></h3>
+        <p>
+          <span class="pt">A RLS só vale dentro de uma transação com o tenant ativado, então a API continua filtrando por tenant de forma explícita. Um bug real (o hook sobrescrevia o claim <code>role</code> e anulava a RLS) só apareceu num teste de isolamento entre tenants. A lição: isolamento se prova com teste cruzando tenants, não lendo código.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">RLS only applies inside a transaction with the tenant switched on, so the API still filters by tenant explicitly. A real bug (the hook overwrote the <code>role</code> claim and silently disabled RLS) only showed up in a cross-tenant isolation test. The lesson: isolation is proven by testing across tenants, not by reading code.</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">Sincronizar o sistema externo antes do estado local</span><span class="en">Sync the external system before local state</span></h3>
+        <p>
+          <span class="pt">O toggle do agente chama a API do n8n primeiro e só grava a flag se ela aceitar; com o n8n fora do ar, nada muda. Painel e workflow não divergem depois de uma operação, ao custo de o toggle depender da disponibilidade do n8n.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">The agent toggle calls the n8n API first and only saves the flag if it succeeds; if n8n is down, nothing changes. The dashboard and the workflow never drift apart after an operation, at the cost of the toggle depending on n8n being available.</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <div class="case-cta">
+    <p><span class="pt">Quer conversar sobre o Beaufy?</span><span class="en">Want to talk about Beaufy?</span></p>
+    <a href="/#contact" class="btn-primary"><span class="pt">Falar comigo →</span><span class="en">Get in touch →</span></a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="footer-brand">By<span>Lara</span></a>
+    <p class="footer-copy">© 2026 ByLara · Lucas Lara</p>
+  </div>
+</footer>
+
+<script>
+  // idioma e tema (versão enxuta do script.js da home)
+  (function () {
+    var html = document.documentElement;
+    var langBtn = document.getElementById('langToggle');
+    function setLang(lang) {
+      html.setAttribute('data-lang', lang);
+      html.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
+      langBtn.textContent = lang === 'pt' ? '🇧🇷 PT' : '🇺🇸 EN';
+      langBtn.setAttribute('aria-label', lang === 'pt' ? '🇧🇷 PT, switch to English' : '🇺🇸 EN, mudar para português');
+    }
+    setLang('pt');
+    langBtn.addEventListener('click', function () {
+      setLang(html.getAttribute('data-lang') === 'pt' ? 'en' : 'pt');
+    });
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }());
+</script>
+</body>
+</html>

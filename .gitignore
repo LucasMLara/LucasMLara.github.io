@@ -4,3 +4,8 @@ node_modules
 .claude
 .env.local
 .env*.local
+.playwright-mcp
+scripts/hero/.venv
+__pycache__
+test-results
+playwright-report
