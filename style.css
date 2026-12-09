@@ -748,6 +748,7 @@
     .xp-edu-tag { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
     .xp-edu-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: var(--text); }
     .xp-edu-sub { font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .xp-edu-org { font-size: 12px; color: var(--text); margin-top: -2px; }
 
     @media(max-width: 768px) {
       #experience { padding: 80px 24px; }
