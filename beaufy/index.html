@@ -74,8 +74,6 @@
     .decision p { font-size: 13px; }
     .decision code { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
 
-    .case-confirmar { padding: 20px 24px; border: 1px dashed var(--accent); border-radius: 14px; }
-
     .case-cta { margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
     .case-cta p { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 22px; color: var(--text); }
 
@@ -195,9 +193,9 @@
       </svg>
     </div>
     <p class="diagram-caption">
-      <span class="pt">Em cima, o produto: front-end em Next.js, API em Hono e dados no Postgres do Supabase, isolados por tenant com RLS. Embaixo, a atendente: mensagens chegam pela Evolution API e passam pelos workflows do n8n, que usam o Claude e o Redis.</span>
+      <span class="pt">Em cima, o produto: front-end em Next.js, API em Hono e dados no Postgres do Supabase, isolados por tenant no JWT, na API e com RLS. Embaixo, a atendente: mensagens chegam pela Evolution API e passam pelos workflows do n8n, que usam o Claude e o Redis.</span>
       <!-- EN-REVISAR -->
-      <span class="en">Top: the product, with a Next.js front end, a Hono API and data in Supabase Postgres, isolated per tenant with RLS. Bottom: the receptionist, where messages arrive through Evolution API and go through n8n workflows that use Claude and Redis.</span>
+      <span class="en">Top: the product, with a Next.js front end, a Hono API and data in Supabase Postgres, isolated per tenant in the JWT, in the API and with RLS. Bottom: the receptionist, where messages arrive through Evolution API and go through n8n workflows that use Claude and Redis.</span>
     </p>
   </section>
 
@@ -207,27 +205,27 @@
     <h2 id="t-dec"><span class="pt">O que eu escolhi, e por quê.</span><span class="en">What I chose, and why.</span></h2>
     <div class="decisions">
       <article class="decision">
-        <h3><span class="pt">Isolamento multi-tenant por RLS</span><span class="en">Multi-tenant isolation with RLS</span></h3>
+        <h3><span class="pt">Isolamento multi-tenant em camadas</span><span class="en">Layered multi-tenant isolation</span></h3>
         <p>
-          <span class="pt">Cada salão é um tenant. O isolamento fica no banco, com Row Level Security do PostgreSQL/Supabase e um JWT customizado que carrega o tenant. Uma consulta sem o filtro certo não vaza dados de outro salão, porque quem barra é o banco, não só o código da aplicação.</span>
+          <span class="pt">Cada salão é um tenant, isolado em três camadas: um hook de access token do Supabase injeta <code>tenant_id</code> e <code>app_role</code> no JWT; a API em Hono valida o token e filtra por tenant em cada query; e o Postgres aplica Row Level Security como rede de segurança, ativada por transação. As exceções que contornam a RLS (rotas de admin e tabelas append-only) são explícitas e confinadas, e um teste no CI impede o acesso de admin de vazar para fora das rotas de admin.</span>
           <!-- EN-REVISAR -->
-          <span class="en">Each salon is a tenant. Isolation lives in the database, using PostgreSQL/Supabase Row Level Security and a custom JWT that carries the tenant. A query missing the right filter can't leak another salon's data, because the database blocks it, not just the application code.</span>
+          <span class="en">Each salon is a tenant, isolated in three layers: a Supabase access-token hook puts <code>tenant_id</code> and <code>app_role</code> into the JWT; the Hono API validates the token and filters by tenant in every query; and Postgres enforces Row Level Security as a safety net, switched on per transaction. The exceptions that bypass RLS (admin routes and append-only tables) are explicit and contained, and a CI test keeps admin access from leaking outside the admin routes.</span>
         </p>
       </article>
       <article class="decision">
-        <h3><span class="pt">Agente de IA como add-on, desacoplado do plano</span><span class="en">AI agent as an add-on, decoupled from the plan</span></h3>
+        <h3><span class="pt">Agente de IA como add-on, independente do plano</span><span class="en">AI agent as an add-on, independent of the plan</span></h3>
         <p>
-          <span class="pt">A atendente virtual é contratada à parte. Ligar ou desligar o agente não muda o plano do salão, e o plano não precisa saber dos detalhes do agente.</span>
+          <span class="pt">A atendente virtual é contratada à parte: uma flag própria, independente do plano, que pode ser ligada em qualquer tier. Ligar ou desligar o agente não altera plano nem status da assinatura, e o motor de cobrança não lê essa flag. O toggle sincroniza o n8n primeiro e só grava a flag se o workflow aceitar.</span>
           <!-- EN-REVISAR -->
-          <span class="en">The AI receptionist is purchased separately. Turning the agent on or off doesn't change the salon's plan, and the plan doesn't need to know the agent's details.</span>
+          <span class="en">The AI receptionist is sold separately: its own flag, independent of the plan, available on any tier. Turning the agent on or off never changes the plan or the subscription status, and the billing engine doesn't read that flag. The toggle syncs n8n first and only saves the flag if the workflow accepts the change.</span>
         </p>
       </article>
       <article class="decision">
-        <h3><span class="pt">Trial sem cron</span><span class="en">Trials without a cron job</span></h3>
+        <h3><span class="pt">Cobrança sem cron</span><span class="en">Billing without a cron job</span></h3>
         <p>
-          <span class="pt">O estado do período de teste é derivado de <code>trial_ends_at</code> na hora da leitura, em vez de um job agendado que atualiza status. Menos uma peça para rodar, falhar ou ficar fora de sincronia.</span>
+          <span class="pt">Não há cron no projeto. O estágio da assinatura (em dia, somente leitura ou bloqueado) é calculado a cada requisição por uma função pura, a partir de <code>trial_ends_at</code> / <code>current_period_end</code> e da hora atual. Leituras sempre passam; escritas fora do prazo recebem 402. O status gravado no banco pode ficar desatualizado sem mudar o resultado, porque quem decide é a data.</span>
           <!-- EN-REVISAR -->
-          <span class="en">Trial state is derived from <code>trial_ends_at</code> at read time instead of a scheduled job that updates a status column. One less moving part to run, fail or drift out of sync.</span>
+          <span class="en">There is no cron job in the project. The subscription stage (current, read-only or blocked) is computed on every request by a pure function, from <code>trial_ends_at</code> / <code>current_period_end</code> and the current time. Reads always go through; writes past the deadline get a 402. The status stored in the database can go stale without changing the outcome, because the date decides.</span>
         </p>
       </article>
       <article class="decision">
@@ -239,11 +237,11 @@
         </p>
       </article>
       <article class="decision">
-        <h3><span class="pt">Workflows n8n templatizados</span><span class="en">Templated n8n workflows</span></h3>
+        <h3><span class="pt">Onboarding do agente a partir de template</span><span class="en">Agent onboarding from a template</span></h3>
         <p>
-          <span class="pt">Os workflows da atendente são templates. Colocar um salão novo no ar replica o mesmo fluxo em vez de montar tudo à mão.</span>
+          <span class="pt">Colocar um salão novo no ar parte de um template versionado de 11 workflows n8n: identidade do agente, FAQ, tenant e telefone do dono entram por placeholders. O import, as credenciais da instância de WhatsApp e os IDs de workflow ainda são preenchidos à mão, seguindo um checklist.</span>
           <!-- EN-REVISAR -->
-          <span class="en">The receptionist's workflows are templates. Onboarding a new salon replicates the same flow instead of building it by hand.</span>
+          <span class="en">Onboarding a new salon starts from a versioned template of 11 n8n workflows: the agent's identity, FAQ, tenant and owner phone go in through placeholders. The import, the WhatsApp instance credentials and the workflow IDs are still filled in by hand, following a checklist.</span>
         </p>
       </article>
     </div>
@@ -274,8 +272,32 @@
   <section class="case-section" aria-labelledby="t-apr">
     <div class="about-label"><span class="pt">// aprendizados</span><span class="en">// lessons learned</span></div>
     <h2 id="t-apr"><span class="pt">O que eu levo daqui.</span><span class="en">What I take away.</span></h2>
-    <!-- [CONFIRMAR] Lucas: escrever 2 ou 3 aprendizados reais do projeto (PT e EN) -->
-    <p class="case-confirmar">[CONFIRMAR]</p>
+    <div class="decisions">
+      <article class="decision">
+        <h3><span class="pt">Derivar estado em vez de agendar jobs</span><span class="en">Derive state instead of scheduling jobs</span></h3>
+        <p>
+          <span class="pt">Calcular cobrança, cupons e cancelamento a partir de datas eliminou jobs para falhar, monitorar e reprocessar, e deixou a regra testável sem banco. O preço: o status gravado fica desatualizado de propósito, então relatórios e avisos precisam filtrar por data, nunca por status.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">Computing billing, coupons and cancellations from dates removed jobs that could fail, need monitoring or need reprocessing, and made the rules testable without a database. The trade-off: the stored status goes stale on purpose, so reports and notices must filter by date, never by status.</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">RLS é rede de segurança, não o único mecanismo</span><span class="en">RLS is a safety net, not the only mechanism</span></h3>
+        <p>
+          <span class="pt">A RLS só vale dentro de uma transação com o tenant ativado, então a API continua filtrando por tenant de forma explícita. Um bug real (o hook sobrescrevia o claim <code>role</code> e anulava a RLS) só apareceu num teste de isolamento entre tenants. A lição: isolamento se prova com teste cruzando tenants, não lendo código.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">RLS only applies inside a transaction with the tenant switched on, so the API still filters by tenant explicitly. A real bug (the hook overwrote the <code>role</code> claim and silently disabled RLS) only showed up in a cross-tenant isolation test. The lesson: isolation is proven by testing across tenants, not by reading code.</span>
+        </p>
+      </article>
+      <article class="decision">
+        <h3><span class="pt">Sincronizar o sistema externo antes do estado local</span><span class="en">Sync the external system before local state</span></h3>
+        <p>
+          <span class="pt">O toggle do agente chama a API do n8n primeiro e só grava a flag se ela aceitar; com o n8n fora do ar, nada muda. Painel e workflow não divergem depois de uma operação, ao custo de o toggle depender da disponibilidade do n8n.</span>
+          <!-- EN-REVISAR -->
+          <span class="en">The agent toggle calls the n8n API first and only saves the flag if it succeeds; if n8n is down, nothing changes. The dashboard and the workflow never drift apart after an operation, at the cost of the toggle depending on n8n being available.</span>
+        </p>
+      </article>
+    </div>
   </section>
 
   <div class="case-cta">

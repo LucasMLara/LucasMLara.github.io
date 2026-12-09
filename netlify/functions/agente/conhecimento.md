@@ -40,11 +40,15 @@ Projetos: Beaufy, automação jurídica com IA e sites para pequenos negócios.
 - Atendente virtual de IA no WhatsApp (n8n, Evolution API, Claude e Redis) que automatiza atendimento, agendamentos e lembretes, com workflows templatizados para replicar o onboarding de novos salões.
 - Motor de comissões em cascata, fila por ordem de chegada com QR code e aviso por WhatsApp, programa de cupons e afiliados, suporte ao inglês (i18n).
 - Decisões técnicas (do case no site, lucaslara.dev/beaufy/):
-  - Isolamento multi-tenant por RLS: o banco barra o acesso entre salões, não só o código da aplicação.
-  - Agente de IA como add-on desacoplado do plano do salão.
-  - Trial derivado de trial_ends_at na leitura, sem cron.
+  - Isolamento multi-tenant em camadas: um hook de access token do Supabase injeta tenant_id e app_role no JWT; a API em Hono valida o token e filtra por tenant em cada query; o Postgres aplica Row Level Security como rede de segurança, ativada por transação. Exceções que contornam a RLS (rotas de admin, tabelas append-only) são explícitas e confinadas; um teste no CI impede o acesso de admin de sair das rotas de admin.
+  - Agente de IA como add-on independente do plano: flag própria, disponível em qualquer tier; ligar/desligar não muda plano nem status, e o motor de cobrança não lê essa flag. O toggle sincroniza o n8n primeiro e só grava a flag se o workflow aceitar.
+  - Cobrança sem cron: não há cron no projeto. O estágio da assinatura (em dia, somente leitura ou bloqueado) é calculado a cada requisição por uma função pura a partir de trial_ends_at / current_period_end e da hora atual; leituras sempre passam, escritas fora do prazo recebem 402.
   - Exportação de dados para LGPD.
-  - Workflows n8n templatizados para o onboarding de novos salões.
+  - Onboarding do agente a partir de um template versionado de 11 workflows n8n com placeholders (identidade, FAQ, tenant, telefone do dono); import, credenciais da instância de WhatsApp e IDs de workflow ainda são preenchidos à mão, com checklist.
+- Aprendizados do Beaufy:
+  - Derivar estado em vez de agendar jobs: menos peças para falhar e regra testável sem banco; em troca, o status gravado fica desatualizado de propósito e relatórios filtram por data.
+  - RLS é rede de segurança, não o único mecanismo: a API continua filtrando por tenant. Um bug real (o hook sobrescrevia o claim role e anulava a RLS) só apareceu num teste de isolamento entre tenants.
+  - Sincronizar o sistema externo antes do estado local: o toggle chama o n8n primeiro e só grava se ele aceitar, para painel e workflow não divergirem.
 - Arquitetura: Next.js → API Hono → PostgreSQL no Supabase com RLS + JWT customizado. Atendente: Evolution API ↔ n8n ↔ Claude ↔ Redis.
 - Não existem números públicos de clientes, usuários ou uso do Beaufy. Se perguntarem, diga que o Lucas não divulga essas métricas.
 
