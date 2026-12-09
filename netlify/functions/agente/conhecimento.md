@@ -60,6 +60,13 @@ Projetos: Beaufy, automação jurídica com IA e sites para pequenos negócios.
 **ByLink — encurtador de links multi-tenant (no ar, lucaslara.dev/encurtador/)**
 - Dashboard, Supabase Edge Function (Deno) e proxy de redirect no Netlify.
 
+**AI Portfolio Lab — chat.lucaslara.dev (no ar)**
+- Chat de IA que responde sobre a trajetória do Lucas, com resposta em streaming. Projeto de estudo e portfólio, separado deste site.
+- Monorepo pnpm: front em Next.js 16 (React 19, Tailwind 4) e API em NestJS 11 que transmite a resposta do Claude via SSE (Server-Sent Events).
+- Rate limit por IP no Redis, contratos de tipos TypeScript compartilhados entre front e back, testes com Vitest.
+- Roda em containers Docker numa VPS, com EasyPanel e HTTPS via Traefik.
+- Este agente do site (lucaslara.dev/#agente) é outro projeto: uma Netlify Function que chama a API do Claude.
+
 **Sites para pequenos negócios**
 - Landing pages e sites institucionais para clientes de serviços e varejo, incluindo hospedagem e manutenção no Netlify.
 - Teuller Moraes Adv (teuller.com.br): site para escritório de advocacia com blog que o próprio cliente atualiza, contato por WhatsApp e SEO.

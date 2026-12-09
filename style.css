@@ -550,7 +550,7 @@
     [data-theme="light"] .proj-status--done { color: var(--accent); background: rgba(91,79,232,0.06); border-color: rgba(91,79,232,0.3); }
     .proj-title {
       font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1;
+      font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; overflow-wrap: anywhere;
       color: var(--text); transition: color 0.4s;
     }
     .proj-desc { font-size: 13px; line-height: 1.75; color: var(--muted); transition: color 0.4s; }
@@ -674,6 +674,29 @@
     .ml-bars span { width: 8px; border-radius: 2px 2px 0 0; background: var(--accent2); opacity: 0.8; transform-origin: bottom; }
     [data-theme="light"] .ml-bars span { background: var(--accent); }
 
+    /* card largo com a mini-interface à direita */
+    .proj-card--reverse { flex-direction: row-reverse; }
+    .proj-card--reverse .proj-ui { border-right: none; border-left: 1px solid var(--border); }
+
+    /* AI Portfolio Lab: resposta em streaming + eventos SSE */
+    .mini-chat { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; }
+    .mc-msg { max-width: 88%; padding: 10px 13px; font-size: 12px; line-height: 1.55; border-radius: 12px; }
+    .mc-user {
+      align-self: flex-end; color: #fff; background: var(--accent);
+      border-bottom-right-radius: 3px;
+    }
+    .mc-bot {
+      align-self: flex-start; min-height: 58px; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 3px;
+    }
+    [data-theme="light"] .mc-bot { background: #fff; }
+    .mc-sse {
+      display: flex; flex-direction: column; gap: 3px; padding: 10px 12px;
+      font-size: 10px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px;
+    }
+    .mc-ev::before { content: '← '; color: var(--accent2); }
+    .mc-done { color: #28C864; }
+
     @media(max-width: 900px) {
       .proj-grid--small { grid-template-columns: 1fr; }
     }
@@ -681,7 +704,8 @@
       #projects { padding: 80px 24px; }
       .proj-grid { grid-template-columns: 1fr; }
       .proj-card--wide { flex-direction: column; }
-      .proj-card--wide .proj-ui { border-right: none; border-bottom: 1px solid var(--border); }
+      .proj-card--wide, .proj-card--reverse { flex-direction: column; }
+      .proj-card--wide .proj-ui { border-right: none; border-left: none; border-bottom: 1px solid var(--border); }
       .proj-card--wide .proj-body { padding: 28px 24px; }
       .proj-body { padding: 24px; }
       .proj-ui { padding: 24px 18px 30px; }

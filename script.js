@@ -359,9 +359,41 @@ const miniTimelines = {
       .to([result, bars], { opacity: 0, duration: 0.4 })
       .set(bars, { opacity: 1 });
   },
+  chatlab(card) {
+    const user = card.querySelector('.mc-user');
+    const evs = card.querySelectorAll('.mc-ev');
+    const todosTokens = card.querySelectorAll('.mc-tok');
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 })
+      .fromTo(user, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 })
+      .addLabel('stream', '+=0.4');
+    // PT e EN animam em paralelo: só a versão do idioma ativo está visível
+    card.querySelectorAll('.mc-text').forEach((texto) => {
+      tl.fromTo(texto.querySelectorAll('.mc-tok'), { opacity: 0 }, {
+        opacity: 1, duration: 0.05, stagger: 0.07,
+      }, 'stream');
+    });
+    return tl.fromTo(evs, { opacity: 0, x: -6 }, {
+      opacity: 1, x: 0, duration: 0.2, stagger: 0.35,
+    }, 'stream')
+      .to({}, { duration: 2 })
+      .to([user, todosTokens, evs], { opacity: 0, duration: 0.4 });
+  },
 };
 
+// quebra a resposta do mini-chat em tokens (sempre; sem animação fica o texto inteiro)
+function prepararTokens() {
+  document.querySelectorAll('.mc-text[data-tokens]').forEach((el) => {
+    el.dataset.tokens.split(' ').forEach((palavra) => {
+      const tok = document.createElement('span');
+      tok.className = 'mc-tok';
+      tok.textContent = `${palavra} `;
+      el.appendChild(tok);
+    });
+  });
+}
+
 function initMiniUIs() {
+  prepararTokens();
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (typeof gsap === 'undefined' || reduce) return;
   const ativas = new Map();
