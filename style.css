@@ -277,6 +277,9 @@
     .scan-label{position:absolute;right:calc(100% + 20px);top:0;transform:translateY(-50%);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent2);white-space:nowrap;opacity:0;pointer-events:none;z-index:2;font-variant-numeric:tabular-nums}
     .scan-label::after{content:'';display:inline-block;width:16px;height:1px;margin-left:8px;vertical-align:middle;background:currentColor}
     [data-theme="light"] .scan-label{color:var(--accent)}
+    /* fim do scroll: moldura e cards se dissolvem junto com as partículas (--hero-saida 0→1, hero-webgl.js) */
+    .hero-webgl #home .photo-corner,.hero-webgl #home .hero-card,.hero-webgl #home .hero-card-2{opacity:calc(1 - var(--hero-saida,0) * 1.6);translate:0 calc(var(--hero-saida,0) * 48px);filter:blur(calc(var(--hero-saida,0) * 6px))}
+    #home.hero-saindo .hero-card-2{pointer-events:none}
     @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
     .hero-desc{margin-top:24px;font-size:13px;line-height:1.8;color:var(--muted);max-width:440px;transition:color 0.4s}
     .hero-status{margin-top:24px;display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:100px;border:1px solid rgba(40,200,100,0.3);background:rgba(40,200,100,0.08);color:#28C864;font-size:11px;letter-spacing:0.12em;text-transform:uppercase}
@@ -734,7 +737,7 @@
     .xp-points li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--muted); }
     .xp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
 
-    .xp-edu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .xp-edu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .xp-edu-item {
       padding: 22px 24px; border: 1px solid var(--border); border-radius: 16px;
       background: var(--surface); display: flex; flex-direction: column; gap: 8px;

@@ -83,6 +83,7 @@ Plataforma de e-commerce de alcance nacional para clínicas veterinárias, desen
 Tecnologias: React, TypeScript, JavaScript, Vite, Material UI, styled-components, React Hook Form, APIs REST, NestJS, Git.
 
 ## Formação
+- Ciência da Computação — graduação com início no 1º semestre de 2027 (ainda não começou; instituição não informada nesta base).
 - Trybe — Desenvolvimento Web Full Stack · 2021 – 2022. Formação intensiva de 1 ano, cerca de 1.500 horas (segunda a sexta, das 14h às 20h), cobrindo fundamentos, front-end, back-end e ciência da computação.
 - Certificação: EF SET English Certificate — 63/100 (C1 Avançado).
 

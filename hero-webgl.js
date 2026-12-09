@@ -559,6 +559,7 @@ async function iniciar() {
   let rodando = false;
   let ultimo = performance.now();
   let inicioIntro = null;
+  let ultimaSaida = -1;
   const fps = { quadros: 0, tempo: 0 };
   window.heroStatus.fps = fps;
 
@@ -582,6 +583,13 @@ async function iniciar() {
     const k = 1 - Math.exp(-dt * 10);
     comum.uScan.value += (alvoScroll.scan - comum.uScan.value) * k;
     comum.uDispersao.value += (alvoScroll.dispersao - comum.uDispersao.value) * k;
+    // moldura e cards saem junto com as partículas (sem moldura vazia no fim)
+    const saida = Math.round(comum.uDispersao.value * 1000) / 1000;
+    if (saida !== ultimaSaida) {
+      ultimaSaida = saida;
+      hero.style.setProperty('--hero-saida', saida);
+      hero.classList.toggle('hero-saindo', saida > 0.5);
+    }
     const km = 1 - Math.exp(-dt * 6);
     const mu = matPontos.uniforms;
     if (alvoMouse.ativo) {
