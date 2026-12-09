@@ -26,6 +26,8 @@ test('JavaScript desligado: página legível, sem splash e com scroll', async ({
   expect(await page.evaluate(() => getComputedStyle(document.body).overflowY)).not.toBe('hidden');
   await expect(page.locator('.hero-photo img')).toBeVisible();
   await expect(page.locator('#projects')).toBeAttached();
+  // sem JS o modal não abre, então os botões de currículo são links diretos para o PDF
+  await expect(page.locator('.hero-cta [data-abrir-cv]')).toHaveAttribute('href', 'curriculo-lucas-lara.pdf');
   await contexto.close();
 });
 

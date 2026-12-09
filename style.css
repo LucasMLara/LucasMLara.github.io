@@ -865,7 +865,6 @@
     }
 
     /* botões que abrem o modal */
-    button.btn-ghost { background: none; border: none; padding: 0; font-family: inherit; }
     .btn-ghost--cv::after { content: '→'; }
     .btn-ghost--cv:hover::after { transform: translateX(3px); }
     button.btn-primary { border: none; font-family: 'DM Mono', monospace; }
