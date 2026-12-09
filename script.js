@@ -18,6 +18,7 @@ function setLang(lang) {
   btn.textContent = lang === 'pt' ? '🇧🇷 PT' : '🇺🇸 EN';
   btn.setAttribute('aria-label', lang === 'pt' ? '🇧🇷 PT, switch to English' : '🇺🇸 EN, mudar para português');
   document.querySelectorAll('.stat-num').forEach((el) => renderStat(el));
+  mostrarCurriculo(lang);
   // placeholders com versão PT/EN (data-ph-pt / data-ph-en)
   document.querySelectorAll('[data-ph-pt]').forEach((el) => {
     el.setAttribute('placeholder', lang === 'en' ? el.dataset.phEn : el.dataset.phPt);
@@ -648,3 +649,25 @@ document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.st
     window.location.href = `mailto:${DESTINO}?subject=${encodeURIComponent(ASSUNTO)}&body=${encodeURIComponent(corpo)}`;
   });
 })();
+
+/* 11. CURRÍCULO — abas PT/EN (padrão ARIA de tabs: clique e setas do teclado).
+   Acompanha o idioma do site; o visitante pode trocar a aba à vontade. */
+function mostrarCurriculo(idioma, focar = false) {
+  const abas = document.querySelectorAll('.cv-tab');
+  if (!abas.length) return;
+  abas.forEach((aba) => {
+    const ativa = aba.dataset.cv === idioma;
+    aba.setAttribute('aria-selected', String(ativa));
+    aba.setAttribute('tabindex', ativa ? '0' : '-1');
+    document.getElementById(aba.getAttribute('aria-controls')).hidden = !ativa;
+    if (ativa && focar) aba.focus();
+  });
+}
+document.querySelectorAll('.cv-tab').forEach((aba) => {
+  aba.addEventListener('click', () => mostrarCurriculo(aba.dataset.cv));
+  aba.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    mostrarCurriculo(aba.dataset.cv === 'pt' ? 'en' : 'pt', true);
+  });
+});
