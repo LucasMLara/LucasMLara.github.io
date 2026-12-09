@@ -336,8 +336,8 @@ async function iniciar() {
   try {
     imagens = await Promise.all([
       carregarImagem(mobile ? 'Images/hero/retrato-800.webp' : 'Images/hero/retrato.webp').then(contar),
-      carregarImagem('Images/hero/mascara.png').then(contar),
-      carregarImagem('Images/hero/profundidade.png').then(contar),
+      carregarImagem('Images/hero/mascara.webp').then(contar),
+      carregarImagem('Images/hero/profundidade.webp').then(contar),
     ]);
   } catch (e) {
     usarFallback('assets-nao-carregaram');

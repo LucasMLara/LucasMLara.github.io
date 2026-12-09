@@ -1,8 +1,8 @@
 """Gera os assets do hero WebGL a partir de Images/home.png.
 
 Saídas (mesmo enquadramento nos quatro arquivos):
-  Images/hero/mascara.png       máscara da pessoa (rembg), branco = pessoa
-  Images/hero/profundidade.png  profundidade (Depth Anything V2 Small), perto = claro,
+  Images/hero/mascara.webp      máscara da pessoa (rembg), branco = pessoa
+  Images/hero/profundidade.webp profundidade (Depth Anything V2 Small), perto = claro,
                                 suavizada e com o fundo zerado pela máscara
   Images/hero/retrato.webp      retrato recortado com alfa, até 1400px no lado maior
   Images/hero/retrato-800.webp  o mesmo retrato com 800px no lado maior (mobile)
@@ -105,8 +105,8 @@ def main() -> None:
     retrato.putalpha(mascara_img)
 
     saidas = {
-        "mascara.png": (reduzir(mascara_img, args.lado_mapas), {"optimize": True}),
-        "profundidade.png": (reduzir(prof_img, args.lado_mapas), {"optimize": True}),
+        "mascara.webp": (reduzir(mascara_img, args.lado_mapas), {"lossless": True, "method": 6}),
+        "profundidade.webp": (reduzir(prof_img, args.lado_mapas), {"lossless": True, "method": 6}),
         "retrato.webp": (reduzir(retrato, 1400), {"quality": 80, "alpha_quality": 80, "method": 6}),
         "retrato-800.webp": (reduzir(retrato, 800), {"quality": 78, "alpha_quality": 80, "method": 6}),
     }

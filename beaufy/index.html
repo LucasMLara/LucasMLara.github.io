@@ -94,7 +94,7 @@
 <header class="nav">
   <a href="/" class="nav-brand">By<span>Lara</span></a>
   <div class="nav-controls">
-    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English">🇧🇷 PT</button>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="🇧🇷 PT, switch to English">🇧🇷 PT</button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"></button>
   </div>
 </header>
@@ -301,7 +301,7 @@
       html.setAttribute('data-lang', lang);
       html.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
       langBtn.textContent = lang === 'pt' ? '🇧🇷 PT' : '🇺🇸 EN';
-      langBtn.setAttribute('aria-label', lang === 'pt' ? 'Switch to English' : 'Mudar para Português');
+      langBtn.setAttribute('aria-label', lang === 'pt' ? '🇧🇷 PT, switch to English' : '🇺🇸 EN, mudar para português');
     }
     setLang('pt');
     langBtn.addEventListener('click', function () {

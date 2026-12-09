@@ -16,7 +16,7 @@ function setLang(lang) {
   html.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
   const btn = document.getElementById('langToggle');
   btn.textContent = lang === 'pt' ? '🇧🇷 PT' : '🇺🇸 EN';
-  btn.setAttribute('aria-label', lang === 'pt' ? 'Switch to English' : 'Mudar para Português');
+  btn.setAttribute('aria-label', lang === 'pt' ? '🇧🇷 PT, switch to English' : '🇺🇸 EN, mudar para português');
   document.querySelectorAll('.stat-num').forEach((el) => renderStat(el));
   // placeholders com versão PT/EN (data-ph-pt / data-ph-en)
   document.querySelectorAll('[data-ph-pt]').forEach((el) => {
@@ -169,7 +169,7 @@ window.addEventListener('scroll', () => {
   document.getElementById('nav').style.boxShadow = window.scrollY > 20 ? '0 4px 40px rgba(0,0,0,0.25)' : 'none';
   const docH = document.documentElement.scrollHeight - window.innerHeight;
   const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
-  document.getElementById('scrollProgress').style.width = `${pct}%`;
+  document.getElementById('scrollProgress').style.transform = `scaleX(${pct / 100})`;
 });
 
 /* 6. TITLE TAB */
