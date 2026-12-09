@@ -601,7 +601,8 @@ document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.st
   });
 })();
 
-/* 10. CONTATO — prévia ao vivo como objeto JS e envio via mailto (sem backend) */
+/* 10. CONTATO — prévia ao vivo como objeto JS; envio pela function contato
+   (n8n → WhatsApp), com mailto de reserva */
 (() => {
   const form = document.getElementById('ctForm');
   if (!form) return;
@@ -616,6 +617,20 @@ document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.st
     texto: document.getElementById('pvTexto'),
   };
   const erro = document.getElementById('ctErro');
+  const status = document.getElementById('ctStatus');
+  const botao = form.querySelector('.ct-submit');
+  const textosEnvio = {
+    pt: {
+      enviando: 'Enviando…',
+      ok: 'Mensagem enviada! Recebo na hora e respondo pelo seu e-mail.',
+      fallback: 'Não consegui enviar por aqui. Abrindo o seu e-mail com a mensagem pronta…',
+    },
+    en: {
+      enviando: 'Sending…',
+      ok: "Message sent! I get it right away and I'll reply to your email.",
+      fallback: "Couldn't send it from here. Opening your email app with the message ready…",
+    },
+  };
   const DESTINO = 'lucasml@live.com';
   const ASSUNTO = 'Contato via lucaslara.dev';
   const mensagensErro = {
@@ -645,9 +660,42 @@ document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.st
       campos[invalido].focus();
       return;
     }
-    const corpo = `Nome: ${campos.nome.value.trim()}\nE-mail: ${campos.email.value.trim()}\n\n${campos.texto.value.trim()}`;
-    window.location.href = `mailto:${DESTINO}?subject=${encodeURIComponent(ASSUNTO)}&body=${encodeURIComponent(corpo)}`;
+    enviar(lang);
   });
+
+  // envia pela function (→ n8n → WhatsApp); se falhar, cai no mailto para a mensagem não se perder
+  async function enviar(lang) {
+    const t = textosEnvio[lang];
+    const dados = {
+      nome: campos.nome.value.trim(),
+      email: campos.email.value.trim(),
+      texto: campos.texto.value.trim(),
+      lang,
+      empresa: form.querySelector('[name="empresa"]').value, // honeypot
+    };
+    botao.disabled = true;
+    status.className = 'ct-status';
+    status.textContent = t.enviando;
+    try {
+      const r = await fetch('/.netlify/functions/contato', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(dados),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      status.className = 'ct-status ct-status--ok';
+      status.textContent = t.ok;
+      form.reset();
+      Object.keys(previa).forEach((chave) => { previa[chave].textContent = '""'; });
+    } catch (e) {
+      status.className = 'ct-status ct-status--aviso';
+      status.textContent = t.fallback;
+      const corpo = `Nome: ${dados.nome}\nE-mail: ${dados.email}\n\n${dados.texto}`;
+      window.location.href = `mailto:${DESTINO}?subject=${encodeURIComponent(ASSUNTO)}&body=${encodeURIComponent(corpo)}`;
+    } finally {
+      botao.disabled = false;
+    }
+  }
 })();
 
 /* 11. CURRÍCULO — abas PT/EN (padrão ARIA de tabs: clique e setas do teclado).
@@ -671,3 +719,41 @@ document.querySelectorAll('.cv-tab').forEach((aba) => {
     mostrarCurriculo(aba.dataset.cv === 'pt' ? 'en' : 'pt', true);
   });
 });
+
+/* 12. CURRÍCULO EM MODAL — <dialog> nativo: Esc fecha, foco fica preso dentro
+   e volta para quem abriu. Abre por [data-abrir-cv] e pelo link direto #curriculo. */
+(() => {
+  const modal = document.getElementById('cvModal');
+  if (!modal || typeof modal.showModal !== 'function') return;
+
+  const abrir = () => {
+    if (modal.open) return;
+    mostrarCurriculo(html.getAttribute('data-lang') === 'en' ? 'en' : 'pt');
+    html.classList.add('cv-aberto');
+    modal.showModal();
+  };
+
+  document.querySelectorAll('[data-abrir-cv]').forEach((gatilho) => {
+    gatilho.addEventListener('click', (e) => {
+      e.preventDefault(); // os links do menu têm href="#curriculo": não rola a página
+      abrir();
+    });
+  });
+  document.getElementById('cvFechar').addEventListener('click', () => modal.close());
+  // clique no fundo escurecido (fora da caixa) fecha
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+  modal.addEventListener('close', () => {
+    html.classList.remove('cv-aberto');
+    if (window.location.hash === '#curriculo') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  });
+
+  // link direto: lucaslara.dev/#curriculo abre o modal
+  if (window.location.hash === '#curriculo') window.addEventListener('splash:done', abrir, { once: true });
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#curriculo') abrir();
+  });
+})();

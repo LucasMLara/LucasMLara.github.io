@@ -4,18 +4,21 @@
 import { test, expect } from '@playwright/test';
 import { abrirHome } from './ajuda.mjs';
 
-test('trocar idioma troca textos, lang e o PDF do currículo', async ({ page }) => {
+test('trocar idioma troca textos, lang e o rótulo do botão de currículo', async ({ page }) => {
   await abrirHome(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await expect(page.locator('.hero-cta .btn-ghost.pt')).toBeVisible();
+  // o botão tem as duas versões (spans .pt/.en); o CSS esconde a do outro idioma.
+  // toHaveText leria as duas, então conferimos qual está VISÍVEL.
+  const cv = page.locator('.hero-cta [data-abrir-cv]');
+  await expect(cv.locator('.pt')).toBeVisible();
+  await expect(cv.locator('.en')).toBeHidden();
 
   await page.locator('#langToggle').click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 2, name: /Where I've worked/ })).toBeVisible();
-  const cv = page.locator('.hero-cta .btn-ghost.en');
-  await expect(cv).toBeVisible();
-  await expect(cv).toHaveAttribute('href', 'curriculo-lucas-lara-en.pdf');
+  await expect(cv.locator('.en')).toHaveText('View résumé');
+  await expect(cv.locator('.pt')).toBeHidden();
   // o nome acessível do botão começa pelo texto visível
   await expect(page.locator('#langToggle')).toHaveAttribute('aria-label', /^🇺🇸 EN/);
 });
