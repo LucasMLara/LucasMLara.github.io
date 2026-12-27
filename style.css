@@ -611,6 +611,28 @@
     [data-theme="light"] .ma-toast { background: #DFFBEA; color: #0E3B26; box-shadow: 0 10px 30px rgba(91,79,232,0.15); }
     .ma-check { color: #28C864; font-weight: 500; }
 
+    /* GameHub: notícias espalhadas que viram uma lista */
+    .mini-news { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 8px; }
+    .mn-top { display: flex; justify-content: space-between; align-items: center; }
+    .mn-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; color: var(--text); }
+    .mn-live { font-size: 10px; letter-spacing: 0.08em; color: #E5484D; }
+    .mn-list { display: flex; flex-direction: column; gap: 8px; }
+    .mn-item {
+      display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    }
+    [data-theme="light"] .mn-item { background: #fff; }
+    .mn-tag {
+      flex: 0 0 52px; text-align: center; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #fff; padding: 3px 0; border-radius: 4px;
+    }
+    .mn-tag.ps { background: #1E5FCC; } .mn-tag.xb { background: #1A7F45; }
+    .mn-tag.nt { background: #C2453B; } .mn-tag.pc { background: #56627A; }
+    .mn-lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .mn-lines span { height: 4px; width: 100%; border-radius: 2px; background: var(--muted); opacity: 0.4; }
+    .mn-vote { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .mn-vote b { font-weight: 500; color: var(--text); }
+
     /* Automação jurídica: PDF → planilha */
     .mini-juri { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 380px; }
     .mj-pdf {

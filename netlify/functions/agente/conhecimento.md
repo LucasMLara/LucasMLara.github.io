@@ -31,7 +31,7 @@ Agora está se aprofundando em engenharia de IA (Python, RAG e agentes) e procur
 ## Experiência profissional
 
 ### Fundador e Desenvolvedor Full Stack — ByLara (autônomo) · Serra, ES · 03/2026 – atual
-Projetos: Beaufy, automação jurídica com IA e sites para pequenos negócios.
+Projetos: Beaufy, GameHub, automação jurídica com IA e sites para pequenos negócios.
 
 **Beaufy — SaaS multi-tenant de gestão para salões de beleza (beaufy.com.br), no ar**
 - Concebeu, arquitetou e colocou em produção sozinho, em cerca de 2,5 meses, um SaaS multi-tenant com agenda, serviços, profissionais, estoque, financeiro, comissões e assinaturas.
@@ -51,6 +51,12 @@ Projetos: Beaufy, automação jurídica com IA e sites para pequenos negócios.
   - Sincronizar o sistema externo antes do estado local: o toggle chama o n8n primeiro e só grava se ele aceitar, para painel e workflow não divergirem.
 - Arquitetura: Next.js → API Hono → PostgreSQL no Supabase com RLS + JWT customizado. Atendente: Evolution API ↔ n8n ↔ Claude ↔ Redis.
 - Não existem números públicos de clientes, usuários ou uso do Beaufy. Se perguntarem, diga que o Lucas não divulga essas métricas.
+
+**GameHub — portal de notícias de games (no ar, gamehub.lucaslara.dev)**
+- Junta várias fontes num lugar só, com resumo e tradução por IA (Gemini), votos, reviews por critérios e painel de publicação.
+- Next.js 16, React 19, TypeScript e Tailwind 4; Supabase com login por Twitch ou magic link e Row Level Security.
+- Função agendada no Netlify coleta os feeds RSS; a abertura do site é uma animação em frames controlada pelo scroll (GSAP).
+- Projeto próprio de 2026. Não há números de audiência divulgados.
 
 **Automação com IA para escritório de advocacia (entregue)**
 - O cliente atualizava manualmente, todo mês, uma planilha de controle de cerca de 54 processos trabalhistas consultando o PJe.

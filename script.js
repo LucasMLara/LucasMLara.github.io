@@ -312,6 +312,25 @@ const miniTimelines = {
       .to({}, { duration: 2 })
       .to([slots, novo, toast], { opacity: 0, duration: 0.4 });
   },
+  noticias(card) {
+    const itens = card.querySelectorAll('.mn-item');
+    const live = card.querySelector('.mn-live');
+    // começa tudo espalhado e se junta na lista
+    const espalhado = [[-60, -34, -12], [70, -8, 9], [-46, 22, 7], [58, 40, -10]];
+    return gsap.timeline({ repeat: -1, repeatDelay: 0.6 })
+      .fromTo(itens, {
+        x: (i) => espalhado[i % 4][0], y: (i) => espalhado[i % 4][1], rotation: (i) => espalhado[i % 4][2], opacity: 0,
+      }, { opacity: 0.75, duration: 0.4, stagger: 0.08 })
+      .to(itens, {
+        x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'back.out(1.4)',
+      }, '+=0.35')
+      .fromTo(live, { opacity: 0 }, { opacity: 1, duration: 0.3 })
+      .fromTo(card.querySelectorAll('.mn-vote'), { scale: 1 }, {
+        scale: 1.3, duration: 0.18, stagger: 0.15, yoyo: true, repeat: 1,
+      }, '+=0.2')
+      .to({}, { duration: 1.8 })
+      .to([itens, live], { opacity: 0, duration: 0.4 });
+  },
   juridico(card) {
     const pdf = card.querySelector('.mj-pdf');
     const scan = card.querySelector('.mj-scan');
