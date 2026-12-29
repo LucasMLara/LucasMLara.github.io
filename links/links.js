@@ -29,7 +29,8 @@ rotular();
 
 /* Contagem pelo encurtador: o link vai direto ao destino e /r/<slug> é chamado em paralelo.
    Se o encurtador cair ou o slug não existir, o clique funciona do mesmo jeito.
-   redirect manual = registra o clique sem baixar o destino; keepalive = termina mesmo saindo da página. */
+   redirect manual = registra o clique sem baixar o destino;
+   keepalive = a chamada termina mesmo saindo da página. */
 document.querySelectorAll('a[data-r]').forEach((link) => {
   link.addEventListener('click', () => {
     fetch(`/r/${link.dataset.r}`, { redirect: 'manual', keepalive: true, cache: 'no-store' })
