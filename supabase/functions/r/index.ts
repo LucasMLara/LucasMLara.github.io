@@ -27,7 +27,7 @@ Deno.serve(async (req: Request) => {
   if (error || !link) {
     return new Response(null, {
       status: 302,
-      headers: { Location: "https://lucaslara.dev/encurtador/nao-encontrado" },
+      headers: { Location: "https://www.lucaslara.dev/encurtador/nao-encontrado" },
     });
   }
 
