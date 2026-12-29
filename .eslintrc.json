@@ -24,7 +24,7 @@
     ],
     "overrides": [
         {
-            "files": ["hero-webgl.js"],
+            "files": ["hero-webgl.js", "nuvem.js"],
             "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" }
         },
         {

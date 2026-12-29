@@ -922,7 +922,10 @@
       border-top: 1px solid var(--border);
     }
     [data-theme="light"] #agente { background: #EDEAFF; }
-    .ag-inner { max-width: 860px; margin: 0 auto; }
+    /* nuvem de areia atrás do terminal (nuvem.js); sem ela a seção fica igual */
+    .ag-nuvem { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s; }
+    .ag-nuvem.ativa { opacity: 1; }
+    .ag-inner { max-width: 860px; margin: 0 auto; position: relative; }
     .ag-header { margin-bottom: 40px; }
     .ag-desc { margin-top: 18px; max-width: 560px; font-size: 14px; line-height: 1.8; color: var(--muted); }
 
