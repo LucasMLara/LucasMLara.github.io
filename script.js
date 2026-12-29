@@ -44,32 +44,32 @@ function runLogoAnimation() {
   const wmStroke = document.getElementById('wm-stroke');
   const tag = document.getElementById('splashTag');
 
-  // fase 1 — desenha contornos devagar (começa 500ms após load)
+  // fase 1 — desenha os contornos (começa 150ms após load)
   setTimeout(() => {
-    // ícone: cada traço com delay escalonado, bem devagar
+    // ícone: cada traço com delay escalonado
     strokeIds.forEach((id, i) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.style.transition = `stroke-dashoffset 1.4s cubic-bezier(.6,0,.4,1) ${i * 0.25}s,
-                               filter 1.4s ease ${i * 0.25}s`;
+      el.style.transition = `stroke-dashoffset 0.9s cubic-bezier(.6,0,.4,1) ${i * 0.15}s,
+                               filter 0.9s ease ${i * 0.15}s`;
       el.style.strokeDashoffset = '0';
       el.style.filter = 'drop-shadow(0 0 8px var(--glow))';
     });
     // wordmark: começa junto mas mais devagar
     if (wmStroke) {
-      wmStroke.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.5,0,.3,1) 0.3s';
+      wmStroke.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.5,0,.3,1) 0.15s';
       wmStroke.style.strokeDashoffset = '0';
     }
-  }, 500);
+  }, 150);
 
   // fase 2 — fill começa a aparecer enquanto stroke ainda está visível
   // (começa quando o contorno do ícone está ~70% feito)
   setTimeout(() => {
     fills.forEach((f, i) => {
-      f.style.transition = `opacity 1.2s ease ${i * 0.08}s`;
+      f.style.transition = `opacity 0.7s ease ${i * 0.06}s`;
       f.style.opacity = '1';
     });
-  }, 1800);
+  }, 950);
 
   // fase 3 — strokes somem suavemente (fill já está aparente)
   setTimeout(() => {
@@ -84,10 +84,10 @@ function runLogoAnimation() {
       wmStroke.style.transition = 'opacity 0.8s ease';
       wmStroke.style.opacity = '0';
     }
-  }, 2900);
+  }, 1500);
 
   // fase 4 — tagline aparece (a splash sai quando o hero estiver pronto, ver LOADER)
-  setTimeout(() => { tag.classList.add('show'); }, 2600);
+  setTimeout(() => { tag.classList.add('show'); }, 1200);
 }
 
 // visitas repetidas e reduced-motion: logo já desenhada, sem animação
@@ -97,6 +97,45 @@ function showLogoStatic() {
   document.getElementById('splashTag').classList.add('show');
 }
 
+// 1ª visita: o wordmark da splash viaja até o "ByLara" do menu enquanto o fundo abre
+// e as partículas do hero começam a juntar. Só transform e opacity (leve no celular).
+const LOGO_MS = 2100; // tempo mínimo da logo na tela
+const VOO_MS = 850;
+let logoAnimada = false;
+function voarLogoParaMenu(splash) {
+  const svg = document.getElementById('logo-svg');
+  const wordmark = document.getElementById('wm-fill');
+  const marca = document.querySelector('.nav-brand');
+  if (!svg || !wordmark || !marca || typeof svg.animate !== 'function') return false;
+
+  const alvo = document.createRange();
+  alvo.selectNodeContents(marca);
+  const destino = alvo.getBoundingClientRect();
+  const origem = wordmark.getBoundingClientRect();
+  const caixa = svg.getBoundingClientRect();
+  if (!destino.width || !origem.width) return false;
+
+  // leva o centro do wordmark ao centro da marca do menu, já na escala final
+  const escala = destino.width / origem.width;
+  const centro = (r) => [r.left + r.width / 2, r.top + r.height / 2];
+  const [ox, oy] = centro(origem);
+  const [dx, dy] = centro(destino);
+  const x = dx - caixa.left - (ox - caixa.left) * escala;
+  const y = dy - caixa.top - (oy - caixa.top) * escala;
+
+  splash.classList.add('voando');
+  marca.style.opacity = '0';
+  svg.style.transformOrigin = '0 0';
+  const voo = svg.animate(
+    [{ transform: 'none' }, { transform: `translate(${x}px, ${y}px) scale(${escala})` }],
+    { duration: VOO_MS, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' },
+  );
+  const pousar = () => { marca.style.opacity = ''; splash.remove(); };
+  voo.onfinish = pousar;
+  setTimeout(pousar, VOO_MS + 400); // aba em segundo plano pode segurar o onfinish
+  return true;
+}
+
 let splashDismissed = false;
 function dismissSplash() {
   if (splashDismissed) return;
@@ -104,11 +143,12 @@ function dismissSplash() {
   const splash = document.getElementById('splash');
   document.body.classList.remove('no-scroll');
   document.body.classList.remove('splash-active');
-  splash.classList.add('fade-out');
+  const voou = logoAnimada && voarLogoParaMenu(splash);
+  if (!voou) splash.classList.add('fade-out');
   if (typeof window.runHeroReveal === 'function') window.runHeroReveal();
   window.splashDone = true;
   window.dispatchEvent(new Event('splash:done'));
-  setTimeout(() => splash.remove(), 700);
+  if (!voou) setTimeout(() => splash.remove(), 700);
 }
 
 /* 3b. LOADER — a splash mostra "carregando · 00%" e espera a cena do hero
@@ -185,10 +225,61 @@ document.addEventListener('visibilitychange', () => {
 if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 
+  // títulos letra a letra: divide só durante a animação e devolve o HTML original no fim,
+  // então leitor de tela, seleção de texto e troca de idioma seguem com o título inteiro
+  const dividirEmLetras = (raiz) => {
+    const nos = [];
+    const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) if (walker.currentNode.data.trim()) nos.push(walker.currentNode);
+    nos.forEach((no) => {
+      const frag = document.createDocumentFragment();
+      no.data.split(/([ \n]+)/).forEach((parte) => {
+        if (!parte.trim()) { frag.append(parte); return; }
+        const palavra = document.createElement('span');
+        palavra.className = 'tl-palavra';
+        [...parte].forEach((c) => {
+          const letra = document.createElement('span');
+          letra.className = 'tl-letra';
+          letra.textContent = c;
+          palavra.append(letra);
+        });
+        frag.append(palavra);
+      });
+      no.replaceWith(frag);
+    });
+  };
+
+  const animarLetras = (alvos, delay = 0) => {
+    const originais = alvos.map((el) => el.innerHTML);
+    alvos.forEach(dividirEmLetras);
+    // só o idioma visível entra na contagem do stagger
+    const letras = alvos.flatMap((el) => [...el.querySelectorAll('.tl-letra')])
+      .filter((l) => l.offsetParent !== null);
+    const celular = window.matchMedia('(max-width: 768px)').matches;
+    const de = { x: celular ? -28 : -70, y: celular ? -12 : -28, opacity: 0 };
+    if (!celular) de.filter = 'blur(14px)'; // blur pesa no celular
+    gsap.from(letras, {
+      ...de,
+      duration: 1.1,
+      ease: 'expo.out',
+      stagger: 0.045,
+      delay,
+      onComplete: () => alvos.forEach((el, i) => { el.innerHTML = originais[i]; }),
+    });
+  };
+
   const runHeroReveal = () => {
     const hero = document.querySelector('#home .hero-inner');
     if (!hero) return;
-    const els = hero.querySelectorAll('.hero-label, .hero-title, .hero-desc, .hero-status, .hero-cta, .hero-agent-link, .hero-visual');
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const titulo = hero.querySelector('.hero-title');
+    if (titulo && !semMovimento) {
+      titulo.classList.add('por-letras');
+      animarLetras([...titulo.querySelectorAll('.title-l1, .title-l2')], 0.3);
+    }
+    const els = hero.querySelectorAll(
+      '.hero-label, .hero-title:not(.por-letras), .hero-desc, .hero-status, .hero-cta, .hero-agent-link, .hero-visual',
+    );
     gsap.from(els, {
       y: 28, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', delay: 0.05,
     });
@@ -203,8 +294,17 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     const ease = 'power2.out';
     const start = 'top 88%';
 
-    gsap.from('.about-heading', {
-      scrollTrigger: { trigger: '#bio', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
+    gsap.utils.toArray('.about-heading, .services-heading, .contact-heading').forEach((titulo) => {
+      gsap.set(titulo, { opacity: 0 });
+      ScrollTrigger.create({
+        trigger: titulo,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          gsap.set(titulo, { clearProps: 'opacity' });
+          animarLetras([titulo]);
+        },
+      });
     });
     gsap.from('.about-photo-wrap', {
       scrollTrigger: { trigger: '#bio', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, delay: 0.08, clearProps: 'filter',
@@ -227,9 +327,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       });
     });
 
-    gsap.from('.projects-header', {
-      scrollTrigger: { trigger: '#projects', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
-    });
     gsap.utils.toArray('.proj-card').forEach((card) => {
       gsap.from(card, {
         scrollTrigger: { trigger: card, start }, y: 28, opacity: fromOpacity, duration, ease, clearProps: 'all',
@@ -260,9 +357,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       });
     }
 
-    gsap.from('.contact-heading', {
-      scrollTrigger: { trigger: '#contact', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
-    });
     gsap.from('.contact-options', {
       scrollTrigger: { trigger: '#contact', start }, y: 20, opacity: fromOpacity, duration: 0.5, stagger: 0.06, ease,
     });
@@ -278,14 +372,20 @@ window.addEventListener('load', () => {
   if (animateLogo) {
     sessionStorage.setItem('splashSeen', '1');
     document.body.classList.add('splash-active');
+    logoAnimada = true;
     runLogoAnimation();
   } else {
     showLogoStatic();
   }
+  // o contador só aparece se o carregamento passar do tempo da logo
+  const mostrarContador = setTimeout(() => {
+    document.getElementById('splashProgress')?.classList.add('show');
+  }, animateLogo ? LOGO_MS : 400);
+  heroLoader.ready.then(() => clearTimeout(mostrarContador));
   // sai quando o hero estiver pronto (e a logo tiver tempo de aparecer na 1ª visita);
   // teto de 6s caso o módulo do hero não carregue
   Promise.race([
-    Promise.all([heroLoader.ready, wait(animateLogo ? 3200 : 0)]),
+    Promise.all([heroLoader.ready, wait(animateLogo ? LOGO_MS : 0)]),
     wait(6000),
   ]).then(dismissSplash);
   if (typeof window.initGsapScrollReveals === 'function') window.initGsapScrollReveals();
