@@ -18,14 +18,15 @@ body.pagina-links { cursor: auto; }
 
 .lk { position: relative; z-index: 2; }
 
-/* ── TOPO: retrato de ponta a ponta, escuro nos dois temas ── */
-.lk-topo { position: relative; height: clamp(250px, 42svh, 400px); overflow: hidden; background: #000; }
-.lk-topo picture { display: block; height: 100%; }
-.lk-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; animation: lkRevela 0.9s cubic-bezier(.4,0,.2,1) both; }
-.lk-topo::before {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 42%, transparent 65%);
+/* ── FANTASMA: retrato fixo atrás da página toda. No topo aparece inteiro; o véu do conteúdo o apaga ao rolar ── */
+.lk { --veu: color-mix(in srgb, var(--bg) 80%, transparent); --veu-nome: 94%; }
+[data-theme="light"] .lk { --veu: color-mix(in srgb, var(--bg) 86%, transparent); --veu-nome: 74%; }
+.lk-fantasma {
+  position: fixed; z-index: -1; top: -26vw; left: 50%; width: 122vw; max-width: none; height: auto; translate: -50% 0;
+  pointer-events: none; animation: lkRevela 0.9s cubic-bezier(.4,0,.2,1) both;
+  mask-image: linear-gradient(#000 78%, transparent);
 }
+.lk-topo { position: relative; height: clamp(260px, 44svh, 420px); background: linear-gradient(transparent 42%, var(--veu) var(--veu-nome)); }
 /* linha de varredura: passa uma vez, junto com a foto (mesma ideia do scan do hero) */
 .lk-topo::after {
   content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: 1; height: 2px;
@@ -35,26 +36,26 @@ body.pagina-links { cursor: auto; }
 @keyframes lkRevela { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes lkVarre { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 
-.lk-controles { position: absolute; top: 14px; right: 16px; z-index: 2; display: flex; align-items: center; gap: 4px; }
-.lk-controles .lang-toggle { min-width: 44px; min-height: 44px; border: 0; color: #fff; font-size: 13px; }
+.lk-controles { position: absolute; top: 14px; right: 16px; z-index: 2; display: flex; align-items: center; gap: 10px; }
+.lk-controles .lang-toggle { min-width: 44px; min-height: 32px; border-color: var(--border); background: var(--bg); color: var(--text); font-size: 13px; }
 /* área de toque de 44px sem mudar o desenho do botão da home */
-.lk-controles .theme-toggle { background: rgba(6,8,15,0.7); border-color: rgba(255,255,255,0.35); }
-.lk-controles .theme-toggle::before { content: ''; position: absolute; inset: -12px -4px; }
-.lk-controles .theme-toggle::after { background: #fff; }
-.lk-controles :focus-visible { outline-color: #fff; }
+.lk-controles .theme-toggle { height: 32px; width: 52px; background: var(--bg); }
+.lk-controles .theme-toggle::after { top: 8px; left: 9px; }
+.lk-controles .lang-toggle { position: relative; }
+.lk-controles button::before { content: ''; position: absolute; inset: -6px -4px; }
 
 .lk-nome {
   position: absolute; left: 20px; bottom: 14px; z-index: 2;
-  font-family: 'Syne', sans-serif; font-weight: 800; color: #F0F4FF;
+  font-family: 'Syne', sans-serif; font-weight: 800; color: var(--text);
   font-size: clamp(50px, 15.5vw, 76px); line-height: 0.88; letter-spacing: -0.04em;
 }
 .lk-nome span { display: block; }
 
 /* ── CORPO ── */
-.lk-corpo { padding: 20px 20px 28px; }
+.lk-corpo { padding: 20px 20px 28px; background: var(--veu); }
 .lk-bio { font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 46ch; }
 .pagina-links .hero-status { margin-top: 14px; text-transform: none; letter-spacing: 0; font-size: 13px; }
-[data-theme="light"] .pagina-links .hero-status { color: #12693A; }
+[data-theme="light"] .pagina-links .hero-status { color: #0F5A31; }
 
 .lk-lista { list-style: none; margin-top: 22px; }
 .lk-item {
@@ -81,7 +82,7 @@ a.lk-item--principal::after, a.lk-item--contato::after { right: 22px; }
 .lk-item--principal .lk-titulo { font-weight: 800; font-size: 34px; }
 .lk-item--principal .lk-sub { color: #fff; }
 a.lk-item--principal::after { background: #fff; }
-.lk-item--contato { margin-top: 20px; background: var(--surface); }
+.lk-item--contato { margin-top: 20px; background: color-mix(in srgb, var(--surface) 80%, transparent); }
 
 .lk-item--cv { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding-right: 0; }
 .lk-cv { display: flex; gap: 8px; }
@@ -97,16 +98,23 @@ footer.lk-rodape { padding: 0; background: none; border: 0; }
 .lk-rodape .footer-brand span { color: var(--accent2); }
 .lk-rodape .footer-brand { font-size: 17px; padding: 10px 0; }
 
-/* ── DESKTOP: retrato fixo à esquerda, lista à direita ── */
+/* ── DESKTOP: retrato forte à esquerda, sumindo por baixo da lista à direita ── */
 @media (min-width: 900px) {
   .lk { display: grid; grid-template-columns: 45vw 1fr; min-height: 100vh; }
-  .lk-topo { position: sticky; top: 0; height: 100vh; }
+  .lk-fantasma { top: 0; left: 0; width: max(60vw, 68vh); translate: 0; }
+  .lk-topo { position: sticky; top: 0; height: 100vh; background: none; }
+  /* um véu só para a tela toda: sem emenda entre as colunas */
+  .lk::after {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to right, transparent 30vw, var(--veu) 45vw), linear-gradient(transparent 44%, var(--veu) var(--veu-nome));
+  }
   .lk-nome { left: 48px; bottom: 44px; font-size: clamp(64px, 7.6vw, 132px); }
-  .lk-corpo { align-self: center; width: 100%; max-width: 620px; padding: 32px 56px; }
+  .lk-corpo { padding: 32px 56px; background: none; }
+  .lk-corpo > * { max-width: 508px; }
   .lk-controles { top: 24px; left: 44px; right: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lk-foto, .lk-topo::after, .pagina-links .status-dot::after { animation: none; }
+  .lk-fantasma, .lk-topo::after, .pagina-links .status-dot::after { animation: none; }
   a.lk-item::after { transition: none; }
 }
