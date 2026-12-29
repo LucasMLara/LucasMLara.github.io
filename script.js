@@ -225,10 +225,61 @@ document.addEventListener('visibilitychange', () => {
 if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 
+  // títulos letra a letra: divide só durante a animação e devolve o HTML original no fim,
+  // então leitor de tela, seleção de texto e troca de idioma seguem com o título inteiro
+  const dividirEmLetras = (raiz) => {
+    const nos = [];
+    const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) if (walker.currentNode.data.trim()) nos.push(walker.currentNode);
+    nos.forEach((no) => {
+      const frag = document.createDocumentFragment();
+      no.data.split(/([ \n]+)/).forEach((parte) => {
+        if (!parte.trim()) { frag.append(parte); return; }
+        const palavra = document.createElement('span');
+        palavra.className = 'tl-palavra';
+        [...parte].forEach((c) => {
+          const letra = document.createElement('span');
+          letra.className = 'tl-letra';
+          letra.textContent = c;
+          palavra.append(letra);
+        });
+        frag.append(palavra);
+      });
+      no.replaceWith(frag);
+    });
+  };
+
+  const animarLetras = (alvos, delay = 0) => {
+    const originais = alvos.map((el) => el.innerHTML);
+    alvos.forEach(dividirEmLetras);
+    // só o idioma visível entra na contagem do stagger
+    const letras = alvos.flatMap((el) => [...el.querySelectorAll('.tl-letra')])
+      .filter((l) => l.offsetParent !== null);
+    const celular = window.matchMedia('(max-width: 768px)').matches;
+    const de = { x: celular ? -28 : -70, y: celular ? -12 : -28, opacity: 0 };
+    if (!celular) de.filter = 'blur(14px)'; // blur pesa no celular
+    gsap.from(letras, {
+      ...de,
+      duration: 1.1,
+      ease: 'expo.out',
+      stagger: 0.045,
+      delay,
+      onComplete: () => alvos.forEach((el, i) => { el.innerHTML = originais[i]; }),
+    });
+  };
+
   const runHeroReveal = () => {
     const hero = document.querySelector('#home .hero-inner');
     if (!hero) return;
-    const els = hero.querySelectorAll('.hero-label, .hero-title, .hero-desc, .hero-status, .hero-cta, .hero-agent-link, .hero-visual');
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const titulo = hero.querySelector('.hero-title');
+    if (titulo && !semMovimento) {
+      titulo.classList.add('por-letras');
+      animarLetras([...titulo.querySelectorAll('.title-l1, .title-l2')], 0.3);
+    }
+    const els = hero.querySelectorAll(
+      '.hero-label, .hero-title:not(.por-letras), .hero-desc, .hero-status, .hero-cta, .hero-agent-link, .hero-visual',
+    );
     gsap.from(els, {
       y: 28, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', delay: 0.05,
     });
@@ -243,8 +294,17 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     const ease = 'power2.out';
     const start = 'top 88%';
 
-    gsap.from('.about-heading', {
-      scrollTrigger: { trigger: '#bio', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
+    gsap.utils.toArray('.about-heading, .services-heading, .contact-heading').forEach((titulo) => {
+      gsap.set(titulo, { opacity: 0 });
+      ScrollTrigger.create({
+        trigger: titulo,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          gsap.set(titulo, { clearProps: 'opacity' });
+          animarLetras([titulo]);
+        },
+      });
     });
     gsap.from('.about-photo-wrap', {
       scrollTrigger: { trigger: '#bio', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, delay: 0.08, clearProps: 'filter',
@@ -267,9 +327,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       });
     });
 
-    gsap.from('.projects-header', {
-      scrollTrigger: { trigger: '#projects', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
-    });
     gsap.utils.toArray('.proj-card').forEach((card) => {
       gsap.from(card, {
         scrollTrigger: { trigger: card, start }, y: 28, opacity: fromOpacity, duration, ease, clearProps: 'all',
@@ -300,9 +357,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       });
     }
 
-    gsap.from('.contact-heading', {
-      scrollTrigger: { trigger: '#contact', start }, y: fromY, opacity: fromOpacity, filter: 'blur(4px)', duration, ease, clearProps: 'filter',
-    });
     gsap.from('.contact-options', {
       scrollTrigger: { trigger: '#contact', start }, y: 20, opacity: fromOpacity, duration: 0.5, stagger: 0.06, ease,
     });

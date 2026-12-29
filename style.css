@@ -272,6 +272,10 @@
     .hero-label::before{content:'';display:block;width:24px;height:1px;background:var(--accent);transition:background 0.4s}
     .hero-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,5.4vw,68px);line-height:0.95;letter-spacing:-0.03em;color:var(--text);transition:color 0.4s}
     .hero-title .title-l1,.hero-title .title-l2{display:block}
+    /* títulos letra a letra (script.js) */
+    .hero-title.por-letras{animation:none;opacity:1;transform:none}
+    .tl-palavra{display:inline-block;white-space:nowrap}
+    .tl-letra{display:inline-block}
     .hero-title .title-l2{color:var(--accent);transition:color 0.4s}
     /* 3ª linha: "+ Automação" / "+ Agentes de IA", troca com o scroll só no modo WebGL */
     .title-l3{display:none}
