@@ -146,6 +146,12 @@
       100% { opacity:0; pointer-events:none; }
     }
 
+    /* saída da 1ª visita: o fundo abre e só o wordmark segue até o menu */
+    #splash.voando { background:transparent; pointer-events:none; transition:background-color 0.6s ease; }
+    #splash.voando .splash-tag, #splash.voando .splash-progress { opacity:0; animation:none; transition:opacity 0.2s ease; }
+    #splash.voando #f-bl, #splash.voando #f-bolt, #splash.voando #f-br { opacity:0 !important; transition:opacity 0.25s ease !important; }
+    #splash.voando #logo-svg { will-change:transform; }
+
     /* logo svg */
     #logo-svg { width:clamp(200px,45vw,320px); overflow:visible; }
 
@@ -173,7 +179,9 @@
     .splash-progress {
       font-size:11px; letter-spacing:0.18em; text-transform:lowercase;
       color:var(--accent2); font-variant-numeric:tabular-nums;
+      opacity:0; transition:opacity 0.3s ease;
     }
+    .splash-progress.show { opacity:1; }
     [data-theme="light"] .splash-progress { color:var(--accent); }
 
     /* location card */

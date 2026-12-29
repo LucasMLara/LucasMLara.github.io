@@ -44,32 +44,32 @@ function runLogoAnimation() {
   const wmStroke = document.getElementById('wm-stroke');
   const tag = document.getElementById('splashTag');
 
-  // fase 1 — desenha contornos devagar (começa 500ms após load)
+  // fase 1 — desenha os contornos (começa 150ms após load)
   setTimeout(() => {
-    // ícone: cada traço com delay escalonado, bem devagar
+    // ícone: cada traço com delay escalonado
     strokeIds.forEach((id, i) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.style.transition = `stroke-dashoffset 1.4s cubic-bezier(.6,0,.4,1) ${i * 0.25}s,
-                               filter 1.4s ease ${i * 0.25}s`;
+      el.style.transition = `stroke-dashoffset 0.9s cubic-bezier(.6,0,.4,1) ${i * 0.15}s,
+                               filter 0.9s ease ${i * 0.15}s`;
       el.style.strokeDashoffset = '0';
       el.style.filter = 'drop-shadow(0 0 8px var(--glow))';
     });
     // wordmark: começa junto mas mais devagar
     if (wmStroke) {
-      wmStroke.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.5,0,.3,1) 0.3s';
+      wmStroke.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.5,0,.3,1) 0.15s';
       wmStroke.style.strokeDashoffset = '0';
     }
-  }, 500);
+  }, 150);
 
   // fase 2 — fill começa a aparecer enquanto stroke ainda está visível
   // (começa quando o contorno do ícone está ~70% feito)
   setTimeout(() => {
     fills.forEach((f, i) => {
-      f.style.transition = `opacity 1.2s ease ${i * 0.08}s`;
+      f.style.transition = `opacity 0.7s ease ${i * 0.06}s`;
       f.style.opacity = '1';
     });
-  }, 1800);
+  }, 950);
 
   // fase 3 — strokes somem suavemente (fill já está aparente)
   setTimeout(() => {
@@ -84,10 +84,10 @@ function runLogoAnimation() {
       wmStroke.style.transition = 'opacity 0.8s ease';
       wmStroke.style.opacity = '0';
     }
-  }, 2900);
+  }, 1500);
 
   // fase 4 — tagline aparece (a splash sai quando o hero estiver pronto, ver LOADER)
-  setTimeout(() => { tag.classList.add('show'); }, 2600);
+  setTimeout(() => { tag.classList.add('show'); }, 1200);
 }
 
 // visitas repetidas e reduced-motion: logo já desenhada, sem animação
@@ -97,6 +97,45 @@ function showLogoStatic() {
   document.getElementById('splashTag').classList.add('show');
 }
 
+// 1ª visita: o wordmark da splash viaja até o "ByLara" do menu enquanto o fundo abre
+// e as partículas do hero começam a juntar. Só transform e opacity (leve no celular).
+const LOGO_MS = 2100; // tempo mínimo da logo na tela
+const VOO_MS = 850;
+let logoAnimada = false;
+function voarLogoParaMenu(splash) {
+  const svg = document.getElementById('logo-svg');
+  const wordmark = document.getElementById('wm-fill');
+  const marca = document.querySelector('.nav-brand');
+  if (!svg || !wordmark || !marca || typeof svg.animate !== 'function') return false;
+
+  const alvo = document.createRange();
+  alvo.selectNodeContents(marca);
+  const destino = alvo.getBoundingClientRect();
+  const origem = wordmark.getBoundingClientRect();
+  const caixa = svg.getBoundingClientRect();
+  if (!destino.width || !origem.width) return false;
+
+  // leva o centro do wordmark ao centro da marca do menu, já na escala final
+  const escala = destino.width / origem.width;
+  const centro = (r) => [r.left + r.width / 2, r.top + r.height / 2];
+  const [ox, oy] = centro(origem);
+  const [dx, dy] = centro(destino);
+  const x = dx - caixa.left - (ox - caixa.left) * escala;
+  const y = dy - caixa.top - (oy - caixa.top) * escala;
+
+  splash.classList.add('voando');
+  marca.style.opacity = '0';
+  svg.style.transformOrigin = '0 0';
+  const voo = svg.animate(
+    [{ transform: 'none' }, { transform: `translate(${x}px, ${y}px) scale(${escala})` }],
+    { duration: VOO_MS, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' },
+  );
+  const pousar = () => { marca.style.opacity = ''; splash.remove(); };
+  voo.onfinish = pousar;
+  setTimeout(pousar, VOO_MS + 400); // aba em segundo plano pode segurar o onfinish
+  return true;
+}
+
 let splashDismissed = false;
 function dismissSplash() {
   if (splashDismissed) return;
@@ -104,11 +143,12 @@ function dismissSplash() {
   const splash = document.getElementById('splash');
   document.body.classList.remove('no-scroll');
   document.body.classList.remove('splash-active');
-  splash.classList.add('fade-out');
+  const voou = logoAnimada && voarLogoParaMenu(splash);
+  if (!voou) splash.classList.add('fade-out');
   if (typeof window.runHeroReveal === 'function') window.runHeroReveal();
   window.splashDone = true;
   window.dispatchEvent(new Event('splash:done'));
-  setTimeout(() => splash.remove(), 700);
+  if (!voou) setTimeout(() => splash.remove(), 700);
 }
 
 /* 3b. LOADER — a splash mostra "carregando · 00%" e espera a cena do hero
@@ -278,14 +318,20 @@ window.addEventListener('load', () => {
   if (animateLogo) {
     sessionStorage.setItem('splashSeen', '1');
     document.body.classList.add('splash-active');
+    logoAnimada = true;
     runLogoAnimation();
   } else {
     showLogoStatic();
   }
+  // o contador só aparece se o carregamento passar do tempo da logo
+  const mostrarContador = setTimeout(() => {
+    document.getElementById('splashProgress')?.classList.add('show');
+  }, animateLogo ? LOGO_MS : 400);
+  heroLoader.ready.then(() => clearTimeout(mostrarContador));
   // sai quando o hero estiver pronto (e a logo tiver tempo de aparecer na 1ª visita);
   // teto de 6s caso o módulo do hero não carregue
   Promise.race([
-    Promise.all([heroLoader.ready, wait(animateLogo ? 3200 : 0)]),
+    Promise.all([heroLoader.ready, wait(animateLogo ? LOGO_MS : 0)]),
     wait(6000),
   ]).then(dismissSplash);
   if (typeof window.initGsapScrollReveals === 'function') window.initGsapScrollReveals();
