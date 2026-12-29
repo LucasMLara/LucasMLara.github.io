@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Lara · Links</title>
+  <meta name="description" content="Portfólio, currículo, GitHub, LinkedIn e contato de Lucas Lara, desenvolvedor Full Stack com 5 anos em React, Next.js e TypeScript." />
+  <link rel="canonical" href="https://www.lucaslara.dev/links/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://www.lucaslara.dev/links/" />
+  <meta property="og:title" content="Lucas Lara · Links" />
+  <meta property="og:description" content="Portfólio, currículo, GitHub, LinkedIn e contato." />
+  <meta property="og:image" content="https://www.lucaslara.dev/Images/home.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/Images/apple-touch-icon.png" />
+  <script>
+    // tema e idioma antes do primeiro paint: o tema é o mesmo da home (localStorage 'theme')
+    (function () {
+      var html = document.documentElement;
+      var salvo = null;
+      try { salvo = localStorage.getItem('theme'); } catch (e) { /* navegador sem storage */ }
+      var escuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      html.setAttribute('data-theme', salvo || (escuro ? 'dark' : 'light'));
+      if (!/^pt/i.test(navigator.language || 'pt')) { html.setAttribute('data-lang', 'en'); html.setAttribute('lang', 'en'); }
+    }());
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- tokens, nav e botões vêm do portfólio; links.css só acrescenta o que é desta página -->
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/links/links.css" />
+</head>
+<body class="pagina-links">
+
+<div class="noise-overlay" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<main class="lk">
+  <header class="lk-topo">
+    <picture>
+      <source type="image/avif" srcset="/Images/home-480.avif 480w, /Images/home-800.avif 800w" sizes="(min-width: 900px) 45vw, 100vw" />
+      <source type="image/webp" srcset="/Images/home-480.webp 480w, /Images/home-800.webp 800w" sizes="(min-width: 900px) 45vw, 100vw" />
+      <img class="lk-foto" src="/Images/home.png" width="1024" height="1536" fetchpriority="high" alt="Retrato de Lucas Lara em preto e branco" />
+    </picture>
+    <div class="lk-controles">
+      <button type="button" class="lang-toggle" id="lkIdioma">PT</button>
+      <button type="button" class="theme-toggle" id="lkTema" aria-label="Trocar tema"></button>
+    </div>
+    <h1 class="lk-nome"><span>Lucas</span> <span>Lara</span></h1>
+  </header>
+
+  <div class="lk-corpo">
+    <p class="lk-bio">
+      <span class="pt">Full Stack Developer. 5 anos com React, Next.js e TypeScript, hoje colocando IA para trabalhar dentro do produto.</span>
+      <!-- EN-REVISAR -->
+      <span class="en">Full Stack Developer. 5 years with React, Next.js and TypeScript, now putting AI to work inside the product.</span>
+    </p>
+    <p class="hero-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="pt">Aberto a oportunidades</span>
+      <span class="en">Open to opportunities</span>
+    </p>
+
+    <nav aria-label="Links">
+      <ul class="lk-lista">
+        <li>
+          <a class="lk-item lk-item--principal" href="/">
+            <span class="lk-titulo"><span class="pt">Portfólio</span><span class="en">Portfolio</span></span>
+            <span class="lk-sub"><span class="pt">Projetos, experiência e meu agente de IA</span><span class="en">Projects, experience and my AI agent</span></span>
+          </a>
+        </li>
+        <li class="lk-item lk-item--cv">
+          <span class="lk-titulo" id="lkCv"><span class="pt">Currículo</span><span class="en">Résumé</span></span>
+          <span class="lk-cv" role="group" aria-labelledby="lkCv">
+            <a href="/curriculo-lucas-lara.pdf" hreflang="pt-BR" lang="pt-BR">Português</a>
+            <a href="/curriculo-lucas-lara-en.pdf" hreflang="en" lang="en">English</a>
+          </span>
+        </li>
+        <li>
+          <a class="lk-item" href="https://github.com/LucasMLara">
+            <span class="lk-titulo">GitHub</span>
+            <span class="lk-sub">LucasMLara</span>
+          </a>
+        </li>
+        <li>
+          <a class="lk-item" href="https://linkedin.com/in/lucasmlara">
+            <span class="lk-titulo">LinkedIn</span>
+            <span class="lk-sub">in/lucasmlara</span>
+          </a>
+        </li>
+        <li>
+          <a class="lk-item" href="https://gamehub.lucaslara.dev">
+            <span class="lk-titulo">GameHub</span>
+            <span class="lk-sub"><span class="pt">Meu portal de notícias de games, com resumo por IA</span><span class="en">My gaming news portal, with AI summaries</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="lk-item lk-item--contato" href="/#contact">
+            <span class="lk-titulo"><span class="pt">Contato</span><span class="en">Contact</span></span>
+            <span class="lk-sub"><span class="pt">Conta qual é a vaga ou o projeto. Chega direto para mim.</span><span class="en">Tell me about the role or the project. It reaches me directly.</span></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <footer class="lk-rodape">
+      <span class="pt">Desenvolvido por</span><span class="en">Built by</span>
+      <a href="/" class="footer-brand">By<span>Lara</span></a>
+    </footer>
+  </div>
+</main>
+
+<script src="/links/links.js"></script>
+</body>
+</html>

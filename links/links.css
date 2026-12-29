@@ -1,0 +1,112 @@
+/* Página /links (bio do Instagram). Herda tokens e componentes de /style.css. */
+
+/* tema claro em azul: o claro da home usa violeta, aqui a marca fica no azul nos dois temas */
+[data-theme="light"] {
+  --bg:      #F4F7FD;
+  --surface: #E4EBF8;
+  --accent:  #1E5FCC;
+  --accent2: #174FAE;
+  --text:    #0A1020;
+  --muted:   #485A7D;
+  --border:  rgba(30,95,204,0.24);
+  --glow:    rgba(30,95,204,0.35);
+}
+
+/* sem o cursor customizado da home */
+body.pagina-links { cursor: auto; }
+.pagina-links a, .pagina-links button { cursor: pointer !important; }
+
+.lk { position: relative; z-index: 2; }
+
+/* ── TOPO: retrato de ponta a ponta, escuro nos dois temas ── */
+.lk-topo { position: relative; height: clamp(250px, 42svh, 400px); overflow: hidden; background: #000; }
+.lk-topo picture { display: block; height: 100%; }
+.lk-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; animation: lkRevela 0.9s cubic-bezier(.4,0,.2,1) both; }
+.lk-topo::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.25) 42%, transparent 65%);
+}
+/* linha de varredura: passa uma vez, junto com a foto (mesma ideia do scan do hero) */
+.lk-topo::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: 1; height: 2px;
+  background: var(--accent2); box-shadow: 0 0 24px 4px var(--glow); opacity: 0;
+  animation: lkVarre 0.9s cubic-bezier(.4,0,.2,1);
+}
+@keyframes lkRevela { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes lkVarre { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+.lk-controles { position: absolute; top: 14px; right: 16px; z-index: 2; display: flex; align-items: center; gap: 4px; }
+.lk-controles .lang-toggle { min-width: 44px; min-height: 44px; border: 0; color: #fff; font-size: 13px; }
+/* área de toque de 44px sem mudar o desenho do botão da home */
+.lk-controles .theme-toggle { background: rgba(6,8,15,0.7); border-color: rgba(255,255,255,0.35); }
+.lk-controles .theme-toggle::before { content: ''; position: absolute; inset: -12px -4px; }
+.lk-controles .theme-toggle::after { background: #fff; }
+.lk-controles :focus-visible { outline-color: #fff; }
+
+.lk-nome {
+  position: absolute; left: 20px; bottom: 14px; z-index: 2;
+  font-family: 'Syne', sans-serif; font-weight: 800; color: #F0F4FF;
+  font-size: clamp(50px, 15.5vw, 76px); line-height: 0.88; letter-spacing: -0.04em;
+}
+.lk-nome span { display: block; }
+
+/* ── CORPO ── */
+.lk-corpo { padding: 20px 20px 28px; }
+.lk-bio { font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 46ch; }
+.pagina-links .hero-status { margin-top: 14px; text-transform: none; letter-spacing: 0; font-size: 13px; }
+[data-theme="light"] .pagina-links .hero-status { color: #12693A; }
+
+.lk-lista { list-style: none; margin-top: 22px; }
+.lk-item {
+  display: block; position: relative; padding: 17px 44px 17px 0;
+  border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none;
+}
+.lk-titulo { display: block; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 25px; line-height: 1.1; letter-spacing: -0.02em; }
+.lk-sub { display: block; margin-top: 5px; font-size: 13px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
+
+/* seta: máscara SVG para herdar a cor do tema */
+a.lk-item::after {
+  content: ''; position: absolute; right: 6px; top: 50%; width: 16px; height: 16px;
+  background: var(--accent-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M2 14 14 2M4 2h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: translateY(-50%); transition: translate 0.2s;
+}
+a.lk-item:hover::after, a.lk-item:active::after { translate: 3px -3px; }
+
+/* os dois extremos da lista têm peso: portfólio abre, contato fecha */
+.lk-item--principal, .lk-item--contato { margin: 0 -8px; padding: 20px 52px 20px 20px; border: 0; border-radius: 8px; }
+a.lk-item--principal::after, a.lk-item--contato::after { right: 22px; }
+.lk-item--principal { background: #1E5FCC; color: #fff; transition: background 0.2s; }
+.lk-item--principal:hover { background: #2A6BDA; }
+.lk-item--principal .lk-titulo { font-weight: 800; font-size: 34px; }
+.lk-item--principal .lk-sub { color: #fff; }
+a.lk-item--principal::after { background: #fff; }
+.lk-item--contato { margin-top: 20px; background: var(--surface); }
+
+.lk-item--cv { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding-right: 0; }
+.lk-cv { display: flex; gap: 8px; }
+.lk-cv a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--accent); color: var(--text); font-size: 13px; text-decoration: none; transition: background 0.2s, color 0.2s;
+}
+.lk-cv a:hover, .lk-cv a:active { background: #1E5FCC; color: #fff; }
+
+.lk-rodape { margin-top: 28px; display: flex; align-items: baseline; justify-content: center; gap: 8px; font-size: 13px; color: var(--muted); }
+/* o footer da home tem fundo e borda próprios */
+footer.lk-rodape { padding: 0; background: none; border: 0; }
+.lk-rodape .footer-brand span { color: var(--accent2); }
+.lk-rodape .footer-brand { font-size: 17px; padding: 10px 0; }
+
+/* ── DESKTOP: retrato fixo à esquerda, lista à direita ── */
+@media (min-width: 900px) {
+  .lk { display: grid; grid-template-columns: 45vw 1fr; min-height: 100vh; }
+  .lk-topo { position: sticky; top: 0; height: 100vh; }
+  .lk-nome { left: 48px; bottom: 44px; font-size: clamp(64px, 7.6vw, 132px); }
+  .lk-corpo { align-self: center; width: 100%; max-width: 620px; padding: 32px 56px; }
+  .lk-controles { top: 24px; left: 44px; right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-foto, .lk-topo::after, .pagina-links .status-dot::after { animation: none; }
+  a.lk-item::after { transition: none; }
+}
