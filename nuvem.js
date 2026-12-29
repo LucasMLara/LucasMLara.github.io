@@ -2,7 +2,8 @@
   NUVEM DO AGENTE — WebGL2 puro, sem biblioteca
 
   Grãos numa casca esférica deformada por ruído que anda no tempo, saindo
-  de trás do terminal. Quando o agente está respondendo, a nuvem se agita.
+  de trás do terminal. Cada tecla digitada dá um tranco de ruído nos grãos e,
+  quando o agente está respondendo, a nuvem se agita.
   Só liga quando a seção chega perto e só desenha enquanto está na tela.
 
   Sem nuvem (a seção fica como sempre foi) quando: sem WebGL2,
@@ -21,6 +22,7 @@ const CONFIG = {
 const secao = document.getElementById('agente');
 const canvas = document.getElementById('agNuvem');
 const terminal = document.querySelector('#agente .ag-term');
+const campo = document.getElementById('agInput');
 const enviar = document.getElementById('agSend');
 const mobile = window.matchMedia('(max-width: 768px)').matches;
 
@@ -32,6 +34,7 @@ const VERT = /* glsl */`#version 300 es
   uniform float uTempo;
   uniform float uIntro;
   uniform float uAgito;
+  uniform float uTecla;   // 0 parado, 1 digitando rápido
   uniform float uPonto;
   uniform float uForca;
   uniform vec4 uTextos[2]; // título e descrição: esquerda, topo, direita, base
@@ -83,13 +86,19 @@ const VERT = /* glsl */`#version 300 es
     vec3 p = (n + dobra * 0.22) * raio;
     p.y += solto * vida * 0.2;
 
+    // tranco da tecla: chiado fino no relevo e faixas que escorregam para o lado
+    float chiado = ruido(n * 7.0 + 30.0 + uTempo * 5.0);
+    float faixa = hash3(vec3(floor(p.y * 9.0) + 50.0, floor(uTempo * 14.0), 3.0)) - 0.5;
+    p += n * chiado * 0.55 * uTecla;
+    p.x += faixa * step(0.28, abs(faixa)) * 0.9 * uTecla;
+
     float junta = 1.0 - pow(1.0 - clamp(uIntro * 1.2 - aRnd.x * 0.2, 0.0, 1.0), 3.0);
     p *= mix(1.9, 1.0, junta);
 
     float topo = smoothstep(-0.9, 0.9, n.y + dobra.y * 0.4);
     vLuz = smoothstep(0.3, 0.95, crista) * (0.4 + 0.6 * topo);
     vAlpha = mix(0.24 + 0.76 * vLuz, 0.7 * (1.0 - vida), solto) * junta * uForca;
-    vAlpha *= 1.0 + 0.5 * uAgito;
+    vAlpha *= 1.0 + 0.5 * uAgito + 0.45 * uTecla;
 
     float perto = 1.0 / (1.6 - p.z * 0.35);
     vec2 px = uCentro + vec2(p.x * 1.18, -p.y) * uRaio * perto * 1.6;
@@ -167,7 +176,9 @@ function ligar() {
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const u = (nome) => gl.getUniformLocation(programa, nome);
-  const locais = { tempo: u('uTempo'), intro: u('uIntro'), agito: u('uAgito') };
+  const locais = {
+    tempo: u('uTempo'), intro: u('uIntro'), agito: u('uAgito'), tecla: u('uTecla'),
+  };
 
   const medir = () => {
     const s = secao.getBoundingClientRect();
@@ -214,6 +225,7 @@ function ligar() {
   let tempo = 40;
   let intro = 0;
   let agito = 0;
+  let tecla = 0;
   let janela = null;
 
   const parar = (motivo) => {
@@ -231,11 +243,13 @@ function ligar() {
     anterior = agora;
     // agente pensando: o botão de enviar fica travado enquanto a resposta não termina
     agito += ((enviar && enviar.disabled ? 1 : 0) - agito) * Math.min(1, dt * 3);
-    tempo += dt * (1 + agito * 3);
+    tecla *= Math.exp(-dt * 4.5); // o tranco morre em cerca de meio segundo
+    tempo += dt * (1 + agito * 3 + tecla * 2);
     intro = Math.min(1, intro + dt / 1.8);
     gl.uniform1f(locais.tempo, tempo);
     gl.uniform1f(locais.intro, intro);
     gl.uniform1f(locais.agito, agito);
+    gl.uniform1f(locais.tecla, tecla);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, total);
 
@@ -252,6 +266,12 @@ function ligar() {
     quadro = requestAnimationFrame(desenhar);
   };
 
+  if (campo) {
+    campo.addEventListener('input', () => {
+      tecla = Math.min(1, tecla + 0.5);
+      canvas.dataset.trancos = Number(canvas.dataset.trancos || 0) + 1;
+    });
+  }
   canvas.addEventListener('webglcontextlost', () => parar('contexto-perdido'));
   canvas.classList.add('ativa');
   window.nuvemStatus = 'ligada';

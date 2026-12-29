@@ -14,6 +14,12 @@ test('nuvem só liga quando a seção do agente chega perto e não cobre o chat'
   expect(['ligada', 'fps-baixo', 'sem-webgl']).toContain(await page.evaluate(() => window.nuvemStatus));
   await page.locator('#agInput').click();
   await expect(page.locator('#agInput')).toBeFocused();
+  // cada tecla dá um tranco na nuvem (se o WebGL2 existir) e o texto entra normal
+  await page.keyboard.type('oi!');
+  await expect(page.locator('#agInput')).toHaveValue('oi!');
+  if (await page.evaluate(() => window.nuvemStatus) !== 'sem-webgl') {
+    await expect(page.locator('#agNuvem')).toHaveAttribute('data-trancos', '3');
+  }
 });
 
 test('com movimento reduzido a nuvem não liga', async ({ page }) => {
