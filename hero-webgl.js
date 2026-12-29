@@ -23,6 +23,9 @@ const CONFIG = {
   fotoMs: 700,
   pinVh: 2.2, // duração do pin em alturas de tela
   tamanhoPonto: 1.35,
+  // nuvem de areia que respira atrás do retrato
+  nuvemDesktop: 90000,
+  nuvemMobile: 18000,
   // false: o que a linha já percorreu (acima) vira pontos; abaixo ainda é foto.
   // true: o inverso (acima foto, abaixo pontos).
   scanInvertido: false,
@@ -221,6 +224,114 @@ const FRAG_PONTOS = /* glsl */`
     float brilho = mix(0.3 + 0.95 * vLum + vQuente + vEsc * 0.45, 1.0, uClaro);
     float a = borda * vAlpha * mix(0.75, 0.4 + 0.6 * vLum, uClaro);
     gl_FragColor = vec4(cor * brilho, a);
+  }
+`;
+
+// ── nuvem de areia: grãos numa casca esférica deformada por ruído que anda no tempo.
+//    Tudo é calculado na GPU a partir de uma direção e dois sorteios; não usa vídeo nem modelo 3D.
+function semearNuvem(total) {
+  const direcao = new Float32Array(total * 3);
+  const sorteio = new Float32Array(total * 2);
+  for (let i = 0; i < total; i += 1) {
+    const y = Math.random() * 2 - 1;
+    const ang = Math.random() * Math.PI * 2;
+    const raio = Math.sqrt(1 - y * y);
+    direcao.set([Math.cos(ang) * raio, y, Math.sin(ang) * raio], i * 3);
+    sorteio.set([Math.random(), Math.random()], i * 2);
+  }
+  return { direcao, sorteio };
+}
+
+const VERT_NUVEM = /* glsl */`
+  uniform vec2 uBox;
+  uniform float uTempo;
+  uniform float uIntro;
+  uniform float uScan;
+  uniform float uDispersao;
+  uniform vec2 uMouse;
+  uniform float uMouseAtivo;
+  uniform float uTamanho;
+  uniform float uFocal;
+  attribute vec2 aRnd;
+  varying float vLuz;
+  varying float vAlpha;
+
+  float hash3(vec3 p) {
+    p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
+  }
+  // ruído de valor 3D, de -1 a 1
+  float ruido(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = mix(
+      mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x),
+          mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+      mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x),
+          mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+    return a * 2.0 - 1.0;
+  }
+
+  void main() {
+    float t = uTempo * 0.16;
+    vec3 n = position;
+
+    // dobra a direção antes de medir o relevo: é o que dá cara de tecido, e não de bola
+    vec3 q = n * 1.7 + 20.0;
+    vec3 dobra = vec3(ruido(q + t), ruido(q.yzx - t), ruido(q.zxy + t * 0.7));
+    vec3 m = n * 2.1 + dobra * 1.1 + 40.0;
+    float crista = 1.0 - abs(ruido(m + vec3(0.0, -t, t)));
+    crista *= crista;
+    float volume = ruido(n * 1.1 + 60.0 + t * 0.8);
+
+    float raio = 0.66 + crista * 0.34 + volume * 0.28;
+    // parte dos grãos se solta da casca e sobe em volta
+    float solto = step(0.86, aRnd.x);
+    float vida = fract(aRnd.y + uTempo * (0.03 + aRnd.x * 0.03));
+    raio += solto * vida * 0.55;
+
+    vec3 p = (n + dobra * 0.22) * raio;
+    p.y += solto * vida * 0.2;
+
+    // nasce espalhada junto com o retrato e abre no fim do scroll
+    float junta = 1.0 - pow(1.0 - clamp(uIntro * 1.2 - aRnd.x * 0.2, 0.0, 1.0), 3.0);
+    p *= mix(2.4, 1.0, junta) * (1.0 + uDispersao * (0.5 + aRnd.y));
+    p *= vec3(1.18, 1.0, 0.8) * uBox.x;
+    p.z -= uBox.x * 0.55;
+
+    vec2 dm = p.xy - uMouse;
+    float forca = uMouseAtivo * smoothstep(0.42 * uBox.x, 0.0, length(dm));
+    p.xy += normalize(dm + 0.0001) * forca * 0.2 * uBox.x;
+
+    // luz de cima: cristas viradas para o alto acendem, vales somem
+    float topo = smoothstep(-0.9, 0.9, n.y + dobra.y * 0.4);
+    vLuz = smoothstep(0.3, 0.95, crista) * (0.4 + 0.6 * topo);
+    vAlpha = mix(0.24 + 0.76 * vLuz, 0.7 * (1.0 - vida), solto) * junta * (1.0 - uDispersao);
+    vAlpha *= 1.0 - 0.5 * uScan; // no scan o protagonista é o rosto
+    #ifdef CELULAR
+      vAlpha *= smoothstep(-0.62, -0.42, p.y / uBox.y); // não passa por cima do texto
+    #endif
+
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_PointSize = uTamanho * (1.15 + 1.25 * vLuz + aRnd.y * 0.5) * (uFocal / -mv.z);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
+const FRAG_NUVEM = /* glsl */`
+  uniform vec3 uCor;
+  uniform vec3 uNucleo;
+  uniform float uClaro;
+  varying float vLuz;
+  varying float vAlpha;
+
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    if (d > 0.5) discard;
+    vec3 cor = mix(uCor, uNucleo, vLuz * vLuz * 0.45 * (1.0 - uClaro));
+    gl_FragColor = vec4(cor, smoothstep(0.5, 0.15, d) * vAlpha * mix(1.0, 0.6, uClaro));
   }
 `;
 
@@ -472,6 +583,27 @@ async function iniciar() {
   pontos.renderOrder = 1;
   grupo.add(pontos);
 
+  // a nuvem fica fora do grupo inclinado e é desenhada antes do retrato
+  const semente = semearNuvem(mobile ? CONFIG.nuvemMobile : CONFIG.nuvemDesktop);
+  const geoNuvem = new THREE.BufferGeometry();
+  geoNuvem.setAttribute('position', new THREE.BufferAttribute(semente.direcao, 3));
+  geoNuvem.setAttribute('aRnd', new THREE.BufferAttribute(semente.sorteio, 2));
+  const matNuvem = new THREE.ShaderMaterial({
+    vertexShader: VERT_NUVEM,
+    fragmentShader: FRAG_NUVEM,
+    defines: mobile ? { CELULAR: 1 } : {},
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    blending: matPontos.blending,
+    // mesmos objetos de uniform dos pontos do retrato: cursor, intro e tema andam juntos
+    uniforms: matPontos.uniforms,
+  });
+  const nuvem = new THREE.Points(geoNuvem, matNuvem);
+  nuvem.frustumCulled = false;
+  nuvem.renderOrder = -1;
+  cena.add(nuvem);
+
   // ── layout: o grupo acompanha a caixa da foto dentro do canvas ──
   let largura = 0;
   let altura = 0;
@@ -497,6 +629,7 @@ async function iniciar() {
       (c.top + c.height / 2) - (caixaRect.top + caixaRect.height / 2),
       0,
     );
+    nuvem.position.copy(grupo.position);
   }
 
   // ── tema ──
@@ -507,6 +640,8 @@ async function iniciar() {
     matPontos.uniforms.uClaro.value = t.claro ? 1 : 0;
     matPontos.blending = t.claro ? THREE.NormalBlending : THREE.AdditiveBlending;
     matPontos.needsUpdate = true;
+    matNuvem.blending = matPontos.blending;
+    matNuvem.needsUpdate = true;
   }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   // ── interação: cursor (desktop) e giroscópio (só onde não pede permissão) ──
@@ -601,8 +736,13 @@ async function iniciar() {
         const fpsJanela = (janela.quadros * 1000) / duracao;
         window.heroStatus.fpsUltimaJanela = Math.round(fpsJanela);
         if (fpsJanela < CONFIG.fpsMinimo) {
-          desistir('fps-baixo');
-          return;
+          // aparelho fraco: tira a nuvem primeiro; só desliga a cena se não bastar
+          if (!nuvem.visible) {
+            desistir('fps-baixo');
+            return;
+          }
+          nuvem.visible = false;
+          window.heroStatus.nuvem = 'desligada-fps';
         }
         janela.inicio = agora;
         janela.quadros = 0;
