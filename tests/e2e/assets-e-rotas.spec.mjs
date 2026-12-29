@@ -35,6 +35,7 @@ for (const pagina of PAGINAS) {
 test('assets carregados pelo hero existem', async ({ request }) => {
   const arquivos = [
     '/hero-webgl.js',
+    '/nuvem.js',
     '/Images/hero/retrato.webp',
     '/Images/hero/retrato-800.webp',
     '/Images/hero/mascara.webp',
