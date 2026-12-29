@@ -862,9 +862,20 @@
 
 <!-- ══ AGENTE ══ -->
 <section id="agente">
+  <!-- cena ligada ao scroll (rede.js); sem JS fica a imagem parada -->
+  <div class="rede" id="redePalco">
+    <div class="rede-fundo" aria-hidden="true">
+      <picture>
+        <source media="(min-aspect-ratio: 27/20)" srcset="Images/rede/paisagem/65.webp" />
+        <img src="Images/rede/retrato/65.webp" alt="" width="640" height="1138" loading="lazy" decoding="async" />
+      </picture>
+      <canvas></canvas>
+    </div>
+  </div>
   <div class="ag-inner">
 
     <div class="ag-header">
+      <div class="ag-titulo">
       <div class="about-label" style="margin-bottom:12px;">
         <span class="pt">// pergunte ao meu agente</span>
         <span class="en">// ask my agent</span>
@@ -874,6 +885,7 @@
         <!-- EN-REVISAR -->
         <span class="en">Ask <em>my agent.</em></span>
       </h2>
+      </div>
       <p class="ag-desc">
         <span class="pt">Um agente de IA que responde com base no meu currículo e nos meus projetos. Pergunte o que você perguntaria numa primeira conversa.</span>
         <!-- EN-REVISAR -->
@@ -1176,6 +1188,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
+<script src="rede.js"></script>
 <script type="module" src="hero-webgl.js"></script>
 </body>
 </html>

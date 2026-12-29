@@ -49,6 +49,7 @@
       background:var(--bg); color:var(--text);
       font-family:'DM Mono',monospace;
       overflow-x:hidden;
+      overflow-x:clip; /* hidden criaria um scroll próprio no body e quebraria o position: sticky */
       cursor: none;
     }
     body.no-scroll { overflow:hidden; }
@@ -910,7 +911,7 @@
       border-top: 1px solid var(--border);
     }
     [data-theme="light"] #agente { background: #EDEAFF; }
-    .ag-inner { max-width: 860px; margin: 0 auto; }
+    .ag-inner { max-width: 860px; margin: 0 auto; position: relative; }
     .ag-header { margin-bottom: 40px; }
     .ag-desc { margin-top: 18px; max-width: 560px; font-size: 14px; line-height: 1.8; color: var(--muted); }
 
@@ -994,6 +995,42 @@
       .ag-log { padding: 16px; max-height: 360px; }
       .ag-chips, .ag-cta, .ag-note { padding-left: 16px; padding-right: 16px; }
       .ag-count { display: none; }
+    }
+
+    /* ── cena de rede (rede.js) ── */
+    .rede { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: inherit; --chat: 1; }
+    .rede-fundo {
+      position: absolute; inset: 0; mix-blend-mode: screen;
+      opacity: calc(1 - 0.62 * var(--chat));
+      -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+      mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+    }
+    [data-theme="light"] .rede-fundo { filter: invert(1) hue-rotate(200deg) saturate(1.15); mix-blend-mode: multiply; }
+    .rede-fundo img, .rede-fundo canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .rede-fundo canvas { opacity: 0; }
+    .rede-pronta .rede-fundo canvas { opacity: 1; }
+    .rede-pronta .rede-fundo img { visibility: hidden; }
+    /* véu na cor do fundo, só atrás do título */
+    .rede::after {
+      content: ''; position: absolute; inset: 0; opacity: 0.8;
+      background: radial-gradient(ellipse 62% 40% at 36% 22%, var(--bg) 25%, transparent 100%);
+    }
+    .rede .ag-titulo {
+      position: absolute; z-index: 1; top: 14vh; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 80px); max-width: 860px;
+    }
+
+    /* --chegada: scroll dentro da seção em que o chat está pronto (é onde o link #agente para) */
+    #agente.com-rede { --chegada: 155vh; padding: 0; min-height: calc(var(--chegada) + 100vh); scroll-margin-top: calc(-1 * var(--chegada)); }
+    .com-rede .rede { position: sticky; inset: 0 auto auto; height: 100vh; --chat: 0; }
+    .com-rede .ag-inner { margin-top: 92vh; max-width: 940px; padding: 0 40px 96px; }
+    .com-rede .ag-header { margin-bottom: 24px; }
+    .com-rede .ag-desc { margin-top: 0; color: color-mix(in srgb, var(--muted) 45%, var(--text)); }
+    @media(max-width: 768px) {
+      #agente.com-rede { --chegada: 167vh; }
+      .com-rede .ag-inner { padding: 0 16px 32px; }
+      .rede .ag-titulo { top: 96px; width: calc(100% - 32px); }
+      .rede::after { background: linear-gradient(var(--bg) 22%, transparent 42%); }
     }
 
     /* ══ CONTACT ══ */
